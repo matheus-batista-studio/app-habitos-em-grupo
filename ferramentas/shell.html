@@ -3,26 +3,26 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>junto, protótipo navegável</title>
+<title>juntas, protótipo navegável</title>
 <meta name="robots" content="noindex">
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@1,500;1,600;1,700&display=swap" rel="stylesheet">
 <style>
 html,body{height:100%;margin:0}
-body{background:#0E1526;overflow:hidden}
-#barra{position:fixed;top:0;left:0;right:0;height:44px;z-index:5;box-sizing:border-box;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:0 12px;background:#0E1526;color:#B8C2D9;font:600 13px Figtree,system-ui,sans-serif}
-#barra button,#menu button{font:700 14px Figtree,system-ui,sans-serif;cursor:pointer}
-#abrir{min-height:36px;padding:0 14px;border-radius:18px;border:2px solid #B8C2D9;background:transparent;color:#FFFFFF}
+body{background:#3D0316;overflow:hidden}
+#barra{position:fixed;top:0;left:0;right:0;height:44px;z-index:5;box-sizing:border-box;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:0 12px;background:#3D0316;color:#F3CFD6;font:600 13px Poppins,system-ui,sans-serif}
+#barra button,#menu button{font:700 14px Poppins,system-ui,sans-serif;cursor:pointer}
+#abrir{min-height:36px;padding:0 14px;border-radius:18px;border:2px solid #F3CFD6;background:transparent;color:#FFFFFF}
 #palco{position:absolute;top:44px;left:0;right:0;bottom:0;display:flex;justify-content:center;align-items:flex-start;overflow:hidden}
-#tela{width:390px;height:844px;flex:none;transform-origin:top center;overflow:hidden;border-radius:28px;background:#EDF0F5}
+#tela{width:390px;height:844px;flex:none;transform-origin:top center;overflow:hidden;border-radius:28px;background:#FCF3F4}
 body.pagina #palco{display:block;overflow:auto}
 body.pagina #tela{width:auto;height:auto;transform:none!important;border-radius:0}
-#menu{position:fixed;top:44px;left:0;right:0;bottom:0;z-index:6;display:none;flex-direction:column;gap:8px;padding:16px;box-sizing:border-box;overflow:auto;background:#0E1526}
+#menu{position:fixed;top:44px;left:0;right:0;bottom:0;z-index:6;display:none;flex-direction:column;gap:8px;padding:16px;box-sizing:border-box;overflow:auto;background:#3D0316}
 #menu.aberto{display:flex}
-#menu button{min-height:48px;padding:0 16px;border-radius:14px;border:0;background:#1F2B4A;color:#FFFFFF;text-align:left}
-#menu h2{margin:10px 0 0;font:700 12px Figtree,system-ui,sans-serif;color:#B8C2D9;letter-spacing:.04em;text-transform:uppercase}
-#menu button.atual{background:#F26B1D;color:#16203A}
-#menu button#zerar{margin-top:8px;background:transparent;border:2px solid #B8C2D9;text-align:center}
-#barra button:focus-visible,#menu button:focus-visible{outline:3px solid #7FB0FF;outline-offset:2px}
+#menu button{min-height:48px;padding:0 16px;border-radius:14px;border:0;background:#7E1535;color:#FFFFFF;text-align:left}
+#menu h2{margin:10px 0 0;font:700 12px Poppins,system-ui,sans-serif;color:#F3CFD6;letter-spacing:.04em;text-transform:uppercase}
+#menu button.atual{background:#E8B7C2;color:#670626}
+#menu button#zerar{margin-top:8px;background:transparent;border:2px solid #F3CFD6;text-align:center}
+#barra button:focus-visible,#menu button:focus-visible{outline:3px solid #F08CA6;outline-offset:2px}
 </style>
 <style id="css-tela"></style>
 </head>

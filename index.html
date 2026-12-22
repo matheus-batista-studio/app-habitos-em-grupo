@@ -3,26 +3,26 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>junto, protótipo navegável</title>
+<title>juntas, protótipo navegável</title>
 <meta name="robots" content="noindex">
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@1,500;1,600;1,700&display=swap" rel="stylesheet">
 <style>
 html,body{height:100%;margin:0}
-body{background:#0E1526;overflow:hidden}
-#barra{position:fixed;top:0;left:0;right:0;height:44px;z-index:5;box-sizing:border-box;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:0 12px;background:#0E1526;color:#B8C2D9;font:600 13px Figtree,system-ui,sans-serif}
-#barra button,#menu button{font:700 14px Figtree,system-ui,sans-serif;cursor:pointer}
-#abrir{min-height:36px;padding:0 14px;border-radius:18px;border:2px solid #B8C2D9;background:transparent;color:#FFFFFF}
+body{background:#3D0316;overflow:hidden}
+#barra{position:fixed;top:0;left:0;right:0;height:44px;z-index:5;box-sizing:border-box;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:0 12px;background:#3D0316;color:#F3CFD6;font:600 13px Poppins,system-ui,sans-serif}
+#barra button,#menu button{font:700 14px Poppins,system-ui,sans-serif;cursor:pointer}
+#abrir{min-height:36px;padding:0 14px;border-radius:18px;border:2px solid #F3CFD6;background:transparent;color:#FFFFFF}
 #palco{position:absolute;top:44px;left:0;right:0;bottom:0;display:flex;justify-content:center;align-items:flex-start;overflow:hidden}
-#tela{width:390px;height:844px;flex:none;transform-origin:top center;overflow:hidden;border-radius:28px;background:#EDF0F5}
+#tela{width:390px;height:844px;flex:none;transform-origin:top center;overflow:hidden;border-radius:28px;background:#FCF3F4}
 body.pagina #palco{display:block;overflow:auto}
 body.pagina #tela{width:auto;height:auto;transform:none!important;border-radius:0}
-#menu{position:fixed;top:44px;left:0;right:0;bottom:0;z-index:6;display:none;flex-direction:column;gap:8px;padding:16px;box-sizing:border-box;overflow:auto;background:#0E1526}
+#menu{position:fixed;top:44px;left:0;right:0;bottom:0;z-index:6;display:none;flex-direction:column;gap:8px;padding:16px;box-sizing:border-box;overflow:auto;background:#3D0316}
 #menu.aberto{display:flex}
-#menu button{min-height:48px;padding:0 16px;border-radius:14px;border:0;background:#1F2B4A;color:#FFFFFF;text-align:left}
-#menu h2{margin:10px 0 0;font:700 12px Figtree,system-ui,sans-serif;color:#B8C2D9;letter-spacing:.04em;text-transform:uppercase}
-#menu button.atual{background:#F26B1D;color:#16203A}
-#menu button#zerar{margin-top:8px;background:transparent;border:2px solid #B8C2D9;text-align:center}
-#barra button:focus-visible,#menu button:focus-visible{outline:3px solid #7FB0FF;outline-offset:2px}
+#menu button{min-height:48px;padding:0 16px;border-radius:14px;border:0;background:#7E1535;color:#FFFFFF;text-align:left}
+#menu h2{margin:10px 0 0;font:700 12px Poppins,system-ui,sans-serif;color:#F3CFD6;letter-spacing:.04em;text-transform:uppercase}
+#menu button.atual{background:#E8B7C2;color:#670626}
+#menu button#zerar{margin-top:8px;background:transparent;border:2px solid #F3CFD6;text-align:center}
+#barra button:focus-visible,#menu button:focus-visible{outline:3px solid #F08CA6;outline-offset:2px}
 </style>
 <style id="css-tela"></style>
 </head>
@@ -48,104 +48,106 @@ body.pagina #tela{width:auto;height:auto;transform:none!important;border-radius:
 <button type="button" id="zerar">Recomeçar do zero</button>
 </nav>
 <template id="t-Main">
-<div style="width: 390px; height: 844px; box-sizing: border-box; background: #16203A; color: #FFFFFF; display: flex; flex-direction: column">
-<div style="padding: 28px 28px 0; display: flex; flex-direction: column; gap: 26px; flex: 1">
-<div style="font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 24px; letter-spacing: -0.02em">junto</div>
+<div style="width: 390px; height: 844px; box-sizing: border-box; background: #670626; color: #FFFFFF; display: flex; flex-direction: column">
+<div aria-hidden="true" class="listras" style="height: 20px; flex: none"></div>
+<div style="padding: 24px 28px 0; display: flex; flex-direction: column; gap: 24px; flex: 1">
+<div style="font-family: 'Playfair Display', serif; font-style: italic; font-weight: 700; font-size: 30px; line-height: 1">juntas</div>
 <div style="display: flex; flex-direction: column; gap: 6px">
-<p style="margin: 0; font-size: 16px; color: #B8C2D9">Nicolle te chamou para a</p>
-<h1 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 46px; line-height: 1.05; letter-spacing: -0.02em">Turma das 6h</h1>
+<p style="margin: 0; font-size: 16px; color: #F3CFD6">Nicolle te chamou para a</p>
+<h1 style="margin: 0; font-family: Poppins, sans-serif; font-weight: 800; font-size: 46px; line-height: 1.05; letter-spacing: -0.02em">Turma das 6h</h1>
 </div>
 <div style="display: flex; align-items: center; gap: 12px">
 <div class="av" style="display: flex" aria-hidden="true">
-<span style="width: 36px; height: 36px; border-radius: 50%; background: #FF8A3D; color: #16203A; font-weight: 700; font-size: 14px; display: flex; align-items: center; justify-content: center; border: 2px solid #16203A">N</span>
-<span style="width: 36px; height: 36px; border-radius: 50%; background: #7FB0FF; color: #16203A; font-weight: 700; font-size: 14px; display: flex; align-items: center; justify-content: center; border: 2px solid #16203A; margin-left: -10px">B</span>
-<span style="width: 36px; height: 36px; border-radius: 50%; background: #FFFFFF; color: #16203A; font-weight: 700; font-size: 14px; display: flex; align-items: center; justify-content: center; border: 2px solid #16203A; margin-left: -10px">R</span>
-<span style="width: 36px; height: 36px; border-radius: 50%; background: #FF8A3D; color: #16203A; font-weight: 700; font-size: 14px; display: flex; align-items: center; justify-content: center; border: 2px solid #16203A; margin-left: -10px">C</span>
-<span style="width: 36px; height: 36px; border-radius: 50%; background: #7FB0FF; color: #16203A; font-weight: 700; font-size: 14px; display: flex; align-items: center; justify-content: center; border: 2px solid #16203A; margin-left: -10px">L</span>
+<span style="width: 36px; height: 36px; border-radius: 50%; background: #FFFFFF; color: #670626; font-weight: 700; font-size: 14px; display: flex; align-items: center; justify-content: center; border: 2px solid #670626">N</span>
+<span style="width: 36px; height: 36px; border-radius: 50%; background: #F08CA6; color: #670626; font-weight: 700; font-size: 14px; display: flex; align-items: center; justify-content: center; border: 2px solid #670626; margin-left: -10px">B</span>
+<span style="width: 36px; height: 36px; border-radius: 50%; background: #FFFFFF; color: #670626; font-weight: 700; font-size: 14px; display: flex; align-items: center; justify-content: center; border: 2px solid #670626; margin-left: -10px">R</span>
+<span style="width: 36px; height: 36px; border-radius: 50%; background: #FFFFFF; color: #670626; font-weight: 700; font-size: 14px; display: flex; align-items: center; justify-content: center; border: 2px solid #670626; margin-left: -10px">C</span>
+<span style="width: 36px; height: 36px; border-radius: 50%; background: #F08CA6; color: #670626; font-weight: 700; font-size: 14px; display: flex; align-items: center; justify-content: center; border: 2px solid #670626; margin-left: -10px">L</span>
 </div>
-<p style="margin: 0; font-size: 14px; color: #B8C2D9">5 pessoas já estão no grupo</p>
+<p style="margin: 0; font-size: 14px; color: #F3CFD6">5 pessoas já estão no grupo</p>
 </div>
 <ul style="margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 18px">
 <li style="display: flex; gap: 14px; align-items: flex-start">
-<span style="width: 40px; height: 40px; flex: none; border-radius: 12px; background: #FF8A3D; color: #16203A; display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h3l2-3h6l2 3h3v11H4z"></path><circle cx="12" cy="13" r="3.5"></circle></svg></span>
+<span style="width: 40px; height: 40px; flex: none; border-radius: 12px; background: #FFFFFF; color: #670626; display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h3l2-3h6l2 3h3v11H4z"></path><circle cx="12" cy="13" r="3.5"></circle></svg></span>
 <div style="display: flex; flex-direction: column; gap: 2px">
 <strong style="font-size: 16px; font-weight: 700">Treinou? Mande uma foto.</strong>
-<span style="font-size: 14px; color: #B8C2D9">Vale 1 ponto de treino por dia.</span>
+<span style="font-size: 14px; color: #F3CFD6">Vale 1 ponto de treino por dia.</span>
 </div>
 </li>
 <li style="display: flex; gap: 14px; align-items: flex-start">
-<span style="width: 40px; height: 40px; flex: none; border-radius: 12px; background: #7FB0FF; color: #16203A; display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3s6 6.5 6 11a6 6 0 0 1-12 0c0-4.500 6-11 6-11z"></path></svg></span>
+<span style="width: 40px; height: 40px; flex: none; border-radius: 12px; background: #F08CA6; color: #670626; display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3s6 6.5 6 11a6 6 0 0 1-12 0c0-4.500 6-11 6-11z"></path></svg></span>
 <div style="display: flex; flex-direction: column; gap: 2px">
 <strong style="font-size: 16px; font-weight: 700">Bebeu sua água? Um toque.</strong>
-<span style="font-size: 14px; color: #B8C2D9">Vale 1 ponto de água por dia.</span>
+<span style="font-size: 14px; color: #F3CFD6">Vale 1 ponto de água por dia.</span>
 </div>
 </li>
 <li style="display: flex; gap: 14px; align-items: flex-start">
-<span style="width: 40px; height: 40px; flex: none; border-radius: 12px; background: #FFFFFF; color: #16203A; display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"></circle><path d="M2.5 20c0-3.600 2.900-6 6.500-6s6.500 2.400 6.500 6"></path><path d="M16 5a3.500 3.500 0 0 1 0 6.500M18 14.500c2.200.7 3.500 2.600 3.500 5.500"></path></svg></span>
+<span style="width: 40px; height: 40px; flex: none; border-radius: 12px; background: #FFFFFF; color: #670626; display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"></circle><path d="M2.5 20c0-3.600 2.900-6 6.500-6s6.500 2.400 6.500 6"></path><path d="M16 5a3.500 3.500 0 0 1 0 6.500M18 14.500c2.200.7 3.500 2.600 3.500 5.500"></path></svg></span>
 <div style="display: flex; flex-direction: column; gap: 2px">
-<strong style="font-size: 16px; font-weight: 700">Os pontos de todos se somam.</strong>
-<span style="font-size: 14px; color: #B8C2D9">A meta da semana é do grupo, não só sua.</span>
+<strong style="font-size: 16px; font-weight: 700">Os pontos de todas se somam.</strong>
+<span style="font-size: 14px; color: #F3CFD6">A meta da semana é do grupo, não só sua.</span>
 </div>
 </li>
 </ul>
 </div>
-<div style="background: #FFFFFF; color: #16203A; border-radius: 28px 28px 0 0; padding: 24px 28px 32px; display: flex; flex-direction: column; gap: 12px">
+<div style="background: #FFFFFF; color: #670626; border-radius: 28px 28px 0 0; padding: 24px 28px 32px; display: flex; flex-direction: column; gap: 12px">
 <label for="apelido" style="font-size: 15px; font-weight: 700">Como o grupo te chama?</label>
-<input id="apelido" type="text" autocomplete="nickname" onInput="{{ digitar }}" placeholder="Seu nome ou apelido" style="box-sizing: border-box; width: 100%; height: 52px; border: 2px solid #C5CCDA; border-radius: 14px; padding: 0 16px; font-size: 16px; color: #16203A; background: #FFFFFF">
-<a href="Home.dc.html" style="display: flex; align-items: center; justify-content: center; min-height: 56px; border-radius: 16px; background: #F26B1D; color: #16203A; font-weight: 700; font-size: 17px">{{ rotulo }}</a>
-<p style="margin: 0; font-size: 13px; line-height: 1.4; color: #55607A; text-align: center">Sem senha agora. Você cria sua conta depois do primeiro check-in.</p>
+<input id="apelido" type="text" autocomplete="nickname" onInput="{{ digitar }}" placeholder="Seu nome ou apelido" style="box-sizing: border-box; width: 100%; height: 52px; border: 2px solid #E3C3CA; border-radius: 14px; padding: 0 16px; font-size: 16px; color: #670626; background: #FFFFFF">
+<a href="Home.dc.html" style="display: flex; align-items: center; justify-content: center; min-height: 56px; border-radius: 16px; background: #670626; color: #FFFFFF; font-weight: 700; font-size: 17px">{{ rotulo }}</a>
+<p style="margin: 0; font-size: 13px; line-height: 1.4; color: #7A4A55; text-align: center">Sem senha agora. Você cria sua conta depois do primeiro check-in.</p>
 </div>
 </div>
 </template>
 <template id="t-Home">
-<div style="width: 390px; height: 844px; box-sizing: border-box; background: #EDF0F5; color: #16203A; display: flex; flex-direction: column">
+<div style="width: 390px; height: 844px; box-sizing: border-box; background: #FCF3F4; color: #670626; display: flex; flex-direction: column">
 <header style="padding: 18px 20px 0; display: flex; align-items: center; justify-content: space-between">
 <div style="display: flex; flex-direction: column; gap: 2px">
-<p style="margin: 0; font-size: 13px; font-weight: 600; color: #55607A">Seu grupo, 6 pessoas</p>
-<h1 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 26px; letter-spacing: -0.02em">Turma das 6h</h1>
+<p style="margin: 0; font-size: 13px; font-weight: 600; color: #7A4A55">Seu grupo, 6 pessoas</p>
+<h1 style="margin: 0; font-family: Poppins, sans-serif; font-weight: 800; font-size: 26px; letter-spacing: -0.02em">Turma das 6h</h1>
 </div>
 <a href="Convidar.dc.html" aria-label="Convidar pessoas" style="width: 44px; height: 44px; border-radius: 50%; background: #FFFFFF; display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="8" r="3.5"></circle><path d="M3 20c0-3.600 3-6 7-6 1.500 0 2.800.3 3.900.9"></path><path d="M18 14v6M15 17h6"></path></svg></a>
 </header>
 <main style="padding: 14px 20px; display: flex; flex-direction: column; gap: 14px; flex: 1">
-<section style="background: #16203A; color: #FFFFFF; border-radius: 24px; padding: 18px 20px; display: flex; flex-direction: column; gap: 12px">
+<section style="background: #670626; color: #FFFFFF; border-radius: 24px; padding: 18px 20px; overflow: hidden; display: flex; flex-direction: column; gap: 12px">
+<div aria-hidden="true" class="listras" style="height: 20px; margin: -18px -20px 0"></div>
 <div style="display: flex; justify-content: space-between; align-items: center; min-height: 24px">
-<h2 style="margin: 0; font-size: 15px; font-weight: 600; color: #B8C2D9">Meta do grupo nesta semana</h2>
-<sc-if value="{{ pending }}" hint-placeholder-val="{{ true }}"><span style="font-size: 13px; color: #B8C2D9">até domingo</span></sc-if>
-<sc-if value="{{ done }}" hint-placeholder-val="{{ false }}"><span class="pop" style="font-size: 12px; font-weight: 800; padding: 4px 10px; border-radius: 12px; background: #7FB0FF; color: #16203A">+1 agora</span></sc-if>
+<h2 style="margin: 0; font-size: 14px; font-weight: 600; color: #F3CFD6; white-space: nowrap">Meta do grupo nesta semana</h2>
+<sc-if value="{{ pending }}" hint-placeholder-val="{{ true }}"><span style="font-size: 12px; color: #F3CFD6; white-space: nowrap">até domingo</span></sc-if>
+<sc-if value="{{ done }}" hint-placeholder-val="{{ false }}"><span class="pop" style="font-size: 12px; font-weight: 800; padding: 4px 10px; border-radius: 12px; background: #F08CA6; color: #670626">+1 agora</span></sc-if>
 </div>
-<p style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 56px; line-height: 1; letter-spacing: -0.03em"><sc-if value="{{ pending }}" hint-placeholder-val="{{ true }}"><span>{{ total }}</span></sc-if><sc-if value="{{ done }}" hint-placeholder-val="{{ false }}"><span class="pop">{{ total }}</span></sc-if> <span style="font-size: 20px; font-weight: 500; letter-spacing: 0; color: #B8C2D9">de 48 pontos</span></p>
+<p style="margin: 0; font-family: Poppins, sans-serif; font-weight: 800; font-size: 56px; line-height: 1; letter-spacing: -0.03em"><sc-if value="{{ pending }}" hint-placeholder-val="{{ true }}"><span>{{ total }}</span></sc-if><sc-if value="{{ done }}" hint-placeholder-val="{{ false }}"><span class="pop">{{ total }}</span></sc-if> <span style="font-size: 20px; font-weight: 500; letter-spacing: 0; color: #F3CFD6">de 48 pontos</span></p>
 <div role="img" aria-label="Treino {{treinoPts}} pontos, água {{aguaPts}} pontos, meta de 48" style="display: flex; height: 14px; border-radius: 7px; overflow: hidden; background: rgba(255,255,255,0.16)">
-<div style="width: {{treinoW}}; background: #FF8A3D"></div>
-<div style="width: {{aguaW}}; background: #7FB0FF; transition: width 500ms cubic-bezier(.3,1.4,.5,1)"></div>
+<div style="width: {{treinoW}}; background: #FFFFFF"></div>
+<div style="width: {{aguaW}}; background: #F08CA6; transition: width 500ms cubic-bezier(.3,1.4,.5,1)"></div>
 </div>
 <div style="display: flex; align-items: center; gap: 14px; font-size: 13px">
-<span style="display: flex; align-items: center; gap: 6px"><span style="width: 10px; height: 10px; border-radius: 3px; background: #FF8A3D"></span>Treino {{treinoPts}}</span>
-<span style="display: flex; align-items: center; gap: 6px"><span style="width: 10px; height: 10px; border-radius: 50%; background: #7FB0FF"></span>Água {{aguaPts}}</span>
-<span style="margin-left: auto; color: #B8C2D9">Faltam {{faltam}}</span>
+<span style="display: flex; align-items: center; gap: 6px"><span style="width: 10px; height: 10px; border-radius: 3px; background: #FFFFFF"></span>Treino {{treinoPts}}</span>
+<span style="display: flex; align-items: center; gap: 6px"><span style="width: 10px; height: 10px; border-radius: 50%; background: #F08CA6"></span>Água {{aguaPts}}</span>
+<span style="margin-left: auto; color: #F3CFD6">Faltam {{faltam}}</span>
 </div>
 </section>
 <section style="display: flex; flex-direction: column; gap: 8px">
 <h2 style="margin: 0; font-size: 16px; font-weight: 700">Seu dia</h2>
 <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px">
 <div style="background: #FFFFFF; border-radius: 20px; padding: 14px; display: flex; flex-direction: column; gap: 6px">
-<span style="width: 36px; height: 36px; border-radius: 10px; background: #FDE7D8; color: #B4410B; display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 9v6M6 6v12M18 6v12M21 9v6M6 12h12"></path></svg></span>
+<span style="width: 36px; height: 36px; border-radius: 10px; background: #F1D9DE; color: #670626; display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 9v6M6 6v12M18 6v12M21 9v6M6 12h12"></path></svg></span>
 <strong style="font-size: 16px">Treino</strong>
-<span style="font-size: 13px; line-height: 1.3; color: #55607A; min-height: 34px">{{treinoMsg}}</span>
-<a href="CheckinTreino.dc.html" style="display: flex; align-items: center; justify-content: center; min-height: 44px; border-radius: 12px; background: #F26B1D; color: #16203A; font-weight: 700; font-size: 14px; text-align: center">Registrar com foto</a>
+<span style="font-size: 13px; line-height: 1.3; color: #7A4A55; min-height: 34px">{{treinoMsg}}</span>
+<a href="CheckinTreino.dc.html" style="display: flex; align-items: center; justify-content: center; min-height: 44px; border-radius: 12px; background: #670626; color: #FFFFFF; font-weight: 700; font-size: 13px; text-align: center; white-space: nowrap">Registrar com foto</a>
 </div>
 <div style="position: relative; overflow: hidden; background: #FFFFFF; border-radius: 20px; padding: 14px; display: flex; flex-direction: column; gap: 6px">
-<span style="width: 36px; height: 36px; border-radius: 10px; background: #DCE7FD; color: #1D4FC4; display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3s6 6.500 6 11a6 6 0 0 1-12 0c0-4.500 6-11 6-11z"></path></svg></span>
+<span style="width: 36px; height: 36px; border-radius: 10px; background: #FCE4EC; color: #B02A5B; display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3s6 6.500 6 11a6 6 0 0 1-12 0c0-4.500 6-11 6-11z"></path></svg></span>
 <strong style="font-size: 16px">Água</strong>
 <sc-if value="{{ pending }}" hint-placeholder-val="{{ true }}">
-<span style="font-size: 13px; line-height: 1.3; color: #55607A; min-height: 34px">Um toque e pronto</span>
-<button type="button" onClick="{{ beber }}" style="min-height: 44px; border: 0; border-radius: 12px; background: #1D4FC4; color: #FFFFFF; font-weight: 700; font-size: 14px">Bebi minha água</button>
+<span style="font-size: 13px; line-height: 1.3; color: #7A4A55; min-height: 34px">Um toque e pronto</span>
+<button type="button" onClick="{{ beber }}" style="min-height: 44px; border: 0; border-radius: 12px; background: #E8B7C2; color: #670626; font-weight: 700; font-size: 13px; white-space: nowrap">Bebi minha água</button>
 </sc-if>
 <sc-if value="{{ done }}" hint-placeholder-val="{{ false }}">
 <span aria-hidden="true" class="bo" style="right: 16px; top: 14px; width: 14px; height: 14px"></span>
 <span aria-hidden="true" class="bo" style="right: 38px; top: 26px; width: 8px; height: 8px; animation-delay: .12s"></span>
 <span aria-hidden="true" class="bo" style="right: 22px; top: 40px; width: 10px; height: 10px; animation-delay: .22s"></span>
-<span style="font-size: 13px; line-height: 1.3; color: #1D4FC4; font-weight: 700; min-height: 34px">Hidratou! +1 para o grupo</span>
-<button type="button" onClick="{{ desfazer }}" style="min-height: 44px; border: 2px solid #C5CCDA; border-radius: 12px; background: #FFFFFF; color: #16203A; font-weight: 700; font-size: 14px">Desfazer</button>
+<span style="font-size: 13px; line-height: 1.3; color: #B02A5B; font-weight: 700; min-height: 34px">Hidratou! +1 para o grupo</span>
+<button type="button" onClick="{{ desfazer }}" style="min-height: 44px; border: 2px solid #E3C3CA; border-radius: 12px; background: #FFFFFF; color: #670626; font-weight: 700; font-size: 14px">Desfazer</button>
 </sc-if>
 </div>
 </div>
@@ -155,45 +157,45 @@ body.pagina #tela{width:auto;height:auto;transform:none!important;border-radius:
 <div style="background: #FFFFFF; border-radius: 20px; padding: 2px 14px; display: flex; flex-direction: column">
 <sc-for list="{{ feed }}" as="f" hint-placeholder-count="2">
 <div style="display: flex; align-items: center; gap: 10px; min-height: 58px; border-bottom: {{ f.linha }}">
-<span aria-hidden="true" style="width: 32px; height: 32px; flex: none; border-radius: 50%; background: {{ f.cor }}; color: #16203A; font-weight: 700; font-size: 13px; display: flex; align-items: center; justify-content: center">{{ f.inicial }}</span>
-<span style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 1px; font-size: 14px"><span><strong>{{ f.nome }}</strong> {{ f.verbo }}</span><span style="font-size: 12px; color: #55607A">{{ f.detalhe }}</span></span>
+<span aria-hidden="true" style="width: 32px; height: 32px; flex: none; border-radius: 50%; background: {{ f.cor }}; color: #670626; font-weight: 700; font-size: 13px; display: flex; align-items: center; justify-content: center">{{ f.inicial }}</span>
+<span style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 1px; font-size: 14px"><span><strong>{{ f.nome }}</strong> {{ f.verbo }}</span><span style="font-size: 12px; color: #7A4A55">{{ f.detalhe }}</span></span>
 <button type="button" aria-pressed="{{ f.on }}" onClick="{{ f.forca }}" style="min-height: 44px; padding: 0 12px; border-radius: 22px; font-size: 13px; font-weight: 700; white-space: nowrap; background: {{ f.bg }}; color: {{ f.fg }}; border: 2px solid {{ f.bd }}">{{ f.rotulo }}</button>
 </div>
 </sc-for>
 </div>
 </section>
-<a href="Ranking.dc.html" style="display: flex; align-items: center; justify-content: space-between; min-height: 44px; padding: 0 16px; border-radius: 16px; border: 1px solid #C5CCDA; font-size: 14px; font-weight: 600">{{posMsg}}<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"></path></svg></a>
+<a href="Ranking.dc.html" style="display: flex; align-items: center; justify-content: space-between; min-height: 44px; padding: 0 16px; border-radius: 16px; border: 1px solid #E3C3CA; font-size: 14px; font-weight: 600">{{posMsg}}<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"></path></svg></a>
 </main>
-<nav aria-label="Principal" style="display: flex; background: #FFFFFF; border-top: 1px solid #DDE2EC; padding: 6px 12px 16px">
-<a href="Home.dc.html" aria-current="page" style="flex: 1; display: flex; flex-direction: column; align-items: center; gap: 3px; padding: 6px 0; min-height: 44px; font-size: 12px; font-weight: 700; color: #16203A"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"></circle><path d="M2.500 20c0-3.600 2.900-6 6.500-6s6.500 2.400 6.500 6"></path><path d="M16 5a3.500 3.500 0 0 1 0 6.500M18 14.500c2.200.7 3.500 2.600 3.500 5.500"></path></svg>Grupo</a>
-<a href="Ranking.dc.html" style="flex: 1; display: flex; flex-direction: column; align-items: center; gap: 3px; padding: 6px 0; min-height: 44px; font-size: 12px; font-weight: 600; color: #55607A"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 20V11M12 20V4M19 20v-6"></path></svg>Ranking</a>
-<a href="Voce.dc.html" style="flex: 1; display: flex; flex-direction: column; align-items: center; gap: 3px; padding: 6px 0; min-height: 44px; font-size: 12px; font-weight: 600; color: #55607A"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"></circle><path d="M4 21c0-4 3.600-7 8-7s8 3 8 7"></path></svg>Você</a>
+<nav aria-label="Principal" style="display: flex; background: #FFFFFF; border-top: 1px solid #F1DDE2; padding: 6px 12px 16px">
+<a href="Home.dc.html" aria-current="page" style="flex: 1; display: flex; flex-direction: column; align-items: center; gap: 3px; padding: 6px 0; min-height: 44px; font-size: 12px; font-weight: 700; color: #670626"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"></circle><path d="M2.500 20c0-3.600 2.900-6 6.500-6s6.500 2.400 6.500 6"></path><path d="M16 5a3.500 3.500 0 0 1 0 6.500M18 14.500c2.200.7 3.500 2.600 3.500 5.500"></path></svg>Grupo</a>
+<a href="Ranking.dc.html" style="flex: 1; display: flex; flex-direction: column; align-items: center; gap: 3px; padding: 6px 0; min-height: 44px; font-size: 12px; font-weight: 600; color: #7A4A55"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 20V11M12 20V4M19 20v-6"></path></svg>Ranking</a>
+<a href="Voce.dc.html" style="flex: 1; display: flex; flex-direction: column; align-items: center; gap: 3px; padding: 6px 0; min-height: 44px; font-size: 12px; font-weight: 600; color: #7A4A55"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"></circle><path d="M4 21c0-4 3.600-7 8-7s8 3 8 7"></path></svg>Você</a>
 </nav>
 </div>
 </template>
 <template id="t-CheckinTreino">
-<div style="width: 390px; height: 844px; box-sizing: border-box; background: #EDF0F5; color: #16203A; display: flex; flex-direction: column; padding: 12px 20px 28px; gap: 16px">
+<div style="width: 390px; height: 844px; box-sizing: border-box; background: #FCF3F4; color: #670626; display: flex; flex-direction: column; padding: 12px 20px 28px; gap: 16px">
 <header style="display: flex; align-items: center; gap: 8px">
 <a href="Home.dc.html" aria-label="Voltar ao grupo" style="width: 44px; height: 44px; margin-left: -10px; display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"></path></svg></a>
-<h1 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 24px; letter-spacing: -0.02em">Registrar treino</h1>
+<h1 style="margin: 0; font-family: Poppins, sans-serif; font-weight: 800; font-size: 24px; letter-spacing: -0.02em">Registrar <em class="it">treino</em></h1>
 </header>
-<div style="position: relative; height: 420px; border-radius: 24px; background: #16203A; color: #FFFFFF; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; padding: 20px; box-sizing: border-box; gap: 16px">
-<span aria-hidden="true" style="position: absolute; top: 20px; left: 20px; width: 28px; height: 28px; border-top: 3px solid #FF8A3D; border-left: 3px solid #FF8A3D; border-radius: 8px 0 0 0"></span>
-<span aria-hidden="true" style="position: absolute; top: 20px; right: 20px; width: 28px; height: 28px; border-top: 3px solid #FF8A3D; border-right: 3px solid #FF8A3D; border-radius: 0 8px 0 0"></span>
+<div style="position: relative; height: 420px; border-radius: 24px; background: #670626; color: #FFFFFF; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; padding: 20px; box-sizing: border-box; gap: 16px">
+<span aria-hidden="true" style="position: absolute; top: 20px; left: 20px; width: 28px; height: 28px; border-top: 3px solid #FFFFFF; border-left: 3px solid #FFFFFF; border-radius: 8px 0 0 0"></span>
+<span aria-hidden="true" style="position: absolute; top: 20px; right: 20px; width: 28px; height: 28px; border-top: 3px solid #FFFFFF; border-right: 3px solid #FFFFFF; border-radius: 0 8px 0 0"></span>
 <sc-if value="{{ semFoto }}" hint-placeholder-val="{{ true }}">
 <div style="flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; text-align: center; padding: 0 24px">
-<svg aria-hidden="true" width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#B8C2D9" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h3l2-3h6l2 3h3v11H4z"></path><circle cx="12" cy="13" r="3.5"></circle></svg>
+<svg aria-hidden="true" width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#F3CFD6" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h3l2-3h6l2 3h3v11H4z"></path><circle cx="12" cy="13" r="3.5"></circle></svg>
 <p style="margin: 0; font-size: 15px; font-weight: 600">A câmera abre aqui</p>
-<p style="margin: 0; font-size: 13px; line-height: 1.4; color: #B8C2D9">Na primeira vez, o celular pede acesso à câmera. A foto é tirada na hora, sem galeria.</p>
+<p style="margin: 0; font-size: 13px; line-height: 1.4; color: #F3CFD6">Na primeira vez, o celular pede acesso à câmera. A foto é tirada na hora, sem galeria.</p>
 </div>
-<button type="button" aria-label="Tirar foto" onClick="{{ tirar }}" style="width: 68px; height: 68px; border-radius: 50%; border: 4px solid #FFFFFF; background: #FF8A3D; padding: 0"></button>
+<button type="button" aria-label="Tirar foto" onClick="{{ tirar }}" style="width: 68px; height: 68px; border-radius: 50%; border: 4px solid #FFFFFF; background: #FFFFFF; padding: 0"></button>
 </sc-if>
 <sc-if value="{{ comFoto }}" hint-placeholder-val="{{ false }}">
 <span aria-hidden="true" class="flash"></span>
 <div style="flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; text-align: center">
-<span class="pop" style="width: 76px; height: 76px; border-radius: 50%; background: #FF8A3D; color: #16203A; display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.500l4.500 4.500L19 7.500"></path></svg></span>
-<p style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 26px">Foto pronta</p>
-<p style="margin: 0; font-size: 13px; color: #B8C2D9">Ficou a sua cara. Agora é só publicar.</p>
+<span class="pop" style="width: 76px; height: 76px; border-radius: 50%; background: #FFFFFF; color: #670626; display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.500l4.500 4.500L19 7.500"></path></svg></span>
+<p style="margin: 0; font-family: Poppins, sans-serif; font-weight: 800; font-size: 26px">Foto pronta</p>
+<p style="margin: 0; font-size: 13px; color: #F3CFD6">Ficou a sua cara. Agora é só publicar.</p>
 </div>
 <button type="button" onClick="{{ refazer }}" style="min-height: 44px; padding: 0 18px; border-radius: 22px; border: 2px solid #FFFFFF; background: transparent; color: #FFFFFF; font-weight: 700; font-size: 14px">Tirar outra</button>
 </sc-if>
@@ -206,168 +208,161 @@ body.pagina #tela{width:auto;height:auto;transform:none!important;border-radius:
 </sc-for>
 </div>
 </section>
-<p style="margin: 0; font-size: 13px; line-height: 1.45; color: #55607A">Vale 1 ponto de treino hoje. Se treinar de novo no mesmo dia, o grupo vê, mas o ponto continua 1. Assim ninguém dispara na frente.</p>
+<p style="margin: 0; font-size: 13px; line-height: 1.45; color: #7A4A55">Vale 1 ponto de treino hoje. Se treinar de novo no mesmo dia, o grupo vê, mas o ponto continua 1. Assim ninguém dispara na frente.</p>
 <sc-if value="{{ semFoto }}" hint-placeholder-val="{{ true }}">
-<span style="margin-top: auto; display: flex; align-items: center; justify-content: center; min-height: 56px; border-radius: 16px; border: 2px dashed #9AA4B8; color: #55607A; font-weight: 700; font-size: 16px">Tire a foto para publicar</span>
+<span style="margin-top: auto; display: flex; align-items: center; justify-content: center; min-height: 56px; border-radius: 16px; border: 2px dashed #B88D97; color: #7A4A55; font-weight: 700; font-size: 16px">Tire a foto para publicar</span>
 </sc-if>
 <sc-if value="{{ comFoto }}" hint-placeholder-val="{{ false }}">
-<a class="pop" href="Feito.dc.html" style="margin-top: auto; display: flex; align-items: center; justify-content: center; min-height: 56px; border-radius: 16px; background: #F26B1D; color: #16203A; font-weight: 700; font-size: 17px">Publicar no grupo</a>
+<a class="pop" href="Feito.dc.html" style="margin-top: auto; display: flex; align-items: center; justify-content: center; min-height: 56px; border-radius: 16px; background: #670626; color: #FFFFFF; font-weight: 700; font-size: 17px">Publicar no grupo</a>
 </sc-if>
 </div>
 </template>
 <template id="t-Feito">
-<div style="width: 390px; height: 844px; box-sizing: border-box; position: relative; overflow: hidden; background: #F26B1D; color: #16203A; display: flex; flex-direction: column; padding: 56px 24px 28px; gap: 24px">
-<span aria-hidden="true" class="cf" style="left: 140px; top: 40px; background: #16203A; transform: rotate(18deg)"></span>
+<div style="width: 390px; height: 844px; box-sizing: border-box; position: relative; overflow: hidden; background: #E8B7C2; color: #670626; display: flex; flex-direction: column; padding: 56px 24px 28px; gap: 24px">
+<div aria-hidden="true" class="listras" style="position: absolute; left: 0; right: 0; top: 0; height: 22px"></div>
+<span aria-hidden="true" class="cf" style="left: 140px; top: 40px; background: #670626; transform: rotate(18deg)"></span>
 <span aria-hidden="true" class="cf" style="left: 178px; top: 92px; background: #FFFFFF; transform: rotate(-30deg); animation-delay: .08s"></span>
-<span aria-hidden="true" class="cf" style="left: 214px; top: 36px; background: #7FB0FF; transform: rotate(40deg); animation-delay: .15s; height: 10px; border-radius: 50%"></span>
-<span aria-hidden="true" class="cf" style="left: 246px; top: 110px; background: #16203A; transform: rotate(-12deg); animation-delay: .05s"></span>
+<span aria-hidden="true" class="cf" style="left: 214px; top: 36px; background: #C2255C; transform: rotate(40deg); animation-delay: .15s; height: 10px; border-radius: 50%"></span>
+<span aria-hidden="true" class="cf" style="left: 246px; top: 110px; background: #670626; transform: rotate(-12deg); animation-delay: .05s"></span>
 <span aria-hidden="true" class="cf" style="left: 272px; top: 58px; background: #FFFFFF; transform: rotate(64deg); animation-delay: .2s"></span>
-<span aria-hidden="true" class="cf" style="left: 304px; top: 124px; background: #FFD9BF; transform: rotate(-48deg); animation-delay: .12s; height: 10px; border-radius: 50%"></span>
-<span aria-hidden="true" class="cf" style="left: 322px; top: 34px; background: #16203A; transform: rotate(25deg); animation-delay: .26s"></span>
-<span aria-hidden="true" class="cf" style="left: 346px; top: 84px; background: #7FB0FF; transform: rotate(-20deg); animation-delay: .18s"></span>
-<span aria-hidden="true" class="cf" style="left: 196px; top: 136px; background: #FFD9BF; transform: rotate(70deg); animation-delay: .3s"></span>
-<span class="pop" style="width: 72px; height: 72px; border-radius: 50%; background: #16203A; color: #FFFFFF; display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.500l4.500 4.500L19 7.500"></path></svg></span>
+<span aria-hidden="true" class="cf" style="left: 304px; top: 124px; background: #670626; transform: rotate(-48deg); animation-delay: .12s; height: 10px; border-radius: 50%"></span>
+<span aria-hidden="true" class="cf" style="left: 322px; top: 34px; background: #670626; transform: rotate(25deg); animation-delay: .26s"></span>
+<span aria-hidden="true" class="cf" style="left: 346px; top: 84px; background: #C2255C; transform: rotate(-20deg); animation-delay: .18s"></span>
+<span aria-hidden="true" class="cf" style="left: 196px; top: 136px; background: #670626; transform: rotate(70deg); animation-delay: .3s"></span>
+<span class="pop" style="width: 72px; height: 72px; border-radius: 50%; background: #670626; color: #FFFFFF; display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.500l4.500 4.500L19 7.500"></path></svg></span>
 <div style="display: flex; flex-direction: column; gap: 8px">
-<h1 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 44px; line-height: 1.02; letter-spacing: -0.02em">Treino registrado</h1>
+<h1 style="margin: 0; font-family: Poppins, sans-serif; font-weight: 800; font-size: 44px; line-height: 1.02; letter-spacing: -0.02em">Treino <em class="it">registrado</em></h1>
 <p style="margin: 0; font-size: 17px; line-height: 1.4; font-weight: 600">Boa! +1 ponto de treino para o grupo.</p>
 </div>
-<section style="background: #16203A; color: #FFFFFF; border-radius: 24px; padding: 20px; display: flex; flex-direction: column; gap: 14px">
-<h2 style="margin: 0; font-size: 15px; font-weight: 600; color: #B8C2D9">Meta do grupo nesta semana</h2>
-<p style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 48px; line-height: 1; letter-spacing: -0.03em">{{total}} <span style="font-size: 18px; font-weight: 500; letter-spacing: 0; color: #B8C2D9">de 48 pontos</span></p>
+<section style="background: #670626; color: #FFFFFF; border-radius: 24px; padding: 20px; display: flex; flex-direction: column; gap: 14px">
+<h2 style="margin: 0; font-size: 15px; font-weight: 600; color: #F3CFD6">Meta do grupo nesta semana</h2>
+<p style="margin: 0; font-family: Poppins, sans-serif; font-weight: 800; font-size: 48px; line-height: 1; letter-spacing: -0.03em">{{total}} <span style="font-size: 18px; font-weight: 500; letter-spacing: 0; color: #F3CFD6">de 48 pontos</span></p>
 <div role="img" aria-label="Treino 17 pontos, água {{aguaPts}} pontos, meta de 48" style="display: flex; height: 14px; border-radius: 7px; overflow: hidden; background: rgba(255,255,255,0.16)">
-<div style="width: 35.4%; background: #FF8A3D; animation: cresce 1s .4s cubic-bezier(.3,1.4,.5,1) both"></div>
-<div style="width: {{aguaW}}; background: #7FB0FF"></div>
+<div style="width: 35.4%; background: #FFFFFF; animation: cresce 1s .4s cubic-bezier(.3,1.4,.5,1) both"></div>
+<div style="width: {{aguaW}}; background: #F08CA6"></div>
 </div>
-<p style="margin: 0; font-size: 13px; color: #B8C2D9">Faltam {{faltam}} pontos até domingo.</p>
+<p style="margin: 0; font-size: 13px; color: #F3CFD6">Faltam {{faltam}} pontos até domingo.</p>
 </section>
 <section style="display: flex; flex-direction: column; gap: 12px">
 <h2 style="margin: 0; font-size: 16px; font-weight: 700">Você treinou 3 dias nesta semana</h2>
 <ol aria-label="Dias da semana" style="margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 6px; text-align: center; font-size: 12px; font-weight: 700">
-<li style="display: flex; flex-direction: column; align-items: center; gap: 6px"><span style="width: 40px; height: 40px; border-radius: 50%; background: #16203A; color: #FFFFFF; display: flex; align-items: center; justify-content: center"><svg role="img" aria-label="Treinou" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.500l4.500 4.500L19 7.500"></path></svg></span>seg</li>
-<li style="display: flex; flex-direction: column; align-items: center; gap: 6px"><span style="width: 40px; height: 40px; border-radius: 50%; background: #16203A; color: #FFFFFF; display: flex; align-items: center; justify-content: center"><svg role="img" aria-label="Treinou" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.500l4.500 4.500L19 7.500"></path></svg></span>ter</li>
-<li style="display: flex; flex-direction: column; align-items: center; gap: 6px"><span style="width: 40px; height: 40px; box-sizing: border-box; border-radius: 50%; border: 2px solid #16203A"></span>qua</li>
-<li style="display: flex; flex-direction: column; align-items: center; gap: 6px"><span style="width: 40px; height: 40px; box-sizing: border-box; border-radius: 50%; background: #FFFFFF; color: #16203A; border: 3px solid #16203A; display: flex; align-items: center; justify-content: center"><svg role="img" aria-label="Treinou hoje" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.500l4.500 4.500L19 7.500"></path></svg></span>hoje</li>
-<li style="display: flex; flex-direction: column; align-items: center; gap: 6px"><span style="width: 40px; height: 40px; box-sizing: border-box; border-radius: 50%; border: 2px dashed #16203A"></span>sex</li>
-<li style="display: flex; flex-direction: column; align-items: center; gap: 6px"><span style="width: 40px; height: 40px; box-sizing: border-box; border-radius: 50%; border: 2px dashed #16203A"></span>sáb</li>
-<li style="display: flex; flex-direction: column; align-items: center; gap: 6px"><span style="width: 40px; height: 40px; box-sizing: border-box; border-radius: 50%; border: 2px dashed #16203A"></span>dom</li>
+<li style="display: flex; flex-direction: column; align-items: center; gap: 6px"><span style="width: 40px; height: 40px; border-radius: 50%; background: #670626; color: #FFFFFF; display: flex; align-items: center; justify-content: center"><svg role="img" aria-label="Treinou" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.500l4.500 4.500L19 7.500"></path></svg></span>seg</li>
+<li style="display: flex; flex-direction: column; align-items: center; gap: 6px"><span style="width: 40px; height: 40px; border-radius: 50%; background: #670626; color: #FFFFFF; display: flex; align-items: center; justify-content: center"><svg role="img" aria-label="Treinou" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.500l4.500 4.500L19 7.500"></path></svg></span>ter</li>
+<li style="display: flex; flex-direction: column; align-items: center; gap: 6px"><span style="width: 40px; height: 40px; box-sizing: border-box; border-radius: 50%; border: 2px solid #670626"></span>qua</li>
+<li style="display: flex; flex-direction: column; align-items: center; gap: 6px"><span style="width: 40px; height: 40px; box-sizing: border-box; border-radius: 50%; background: #FFFFFF; color: #670626; border: 3px solid #670626; display: flex; align-items: center; justify-content: center"><svg role="img" aria-label="Treinou hoje" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.500l4.500 4.500L19 7.500"></path></svg></span>hoje</li>
+<li style="display: flex; flex-direction: column; align-items: center; gap: 6px"><span style="width: 40px; height: 40px; box-sizing: border-box; border-radius: 50%; border: 2px dashed #670626"></span>sex</li>
+<li style="display: flex; flex-direction: column; align-items: center; gap: 6px"><span style="width: 40px; height: 40px; box-sizing: border-box; border-radius: 50%; border: 2px dashed #670626"></span>sáb</li>
+<li style="display: flex; flex-direction: column; align-items: center; gap: 6px"><span style="width: 40px; height: 40px; box-sizing: border-box; border-radius: 50%; border: 2px dashed #670626"></span>dom</li>
 </ol>
 </section>
 <div style="margin-top: auto; display: flex; flex-direction: column; gap: 10px">
-<a href="{{ ir1 }}" style="display: flex; align-items: center; justify-content: center; min-height: 56px; border-radius: 16px; background: #16203A; color: #FFFFFF; font-weight: 700; font-size: 17px">{{ rot1 }}</a>
-<a href="{{ ir2 }}" style="display: flex; align-items: center; justify-content: center; min-height: 48px; border-radius: 16px; border: 2px solid #16203A; font-weight: 700; font-size: 15px">{{ rot2 }}</a>
+<a href="{{ ir1 }}" style="display: flex; align-items: center; justify-content: center; min-height: 56px; border-radius: 16px; background: #670626; color: #FFFFFF; font-weight: 700; font-size: 17px">{{ rot1 }}</a>
+<a href="{{ ir2 }}" style="display: flex; align-items: center; justify-content: center; min-height: 48px; border-radius: 16px; border: 2px solid #670626; font-weight: 700; font-size: 15px">{{ rot2 }}</a>
 </div>
 </div>
 </template>
 <template id="t-CriarConta">
-<div style="width: 390px; height: 844px; box-sizing: border-box; background: #EDF0F5; color: #16203A; display: flex; flex-direction: column; padding: 28px 24px; gap: 22px">
+<div style="width: 390px; height: 844px; box-sizing: border-box; background: #FCF3F4; color: #670626; display: flex; flex-direction: column; padding: 28px 24px; gap: 22px">
 <div style="display: flex; align-items: center; gap: 8px" role="img" aria-label="{{ passoTexto }}">
-<span style="height: 6px; flex: 1; border-radius: 3px; background: #16203A"></span>
+<span style="height: 6px; flex: 1; border-radius: 3px; background: #670626"></span>
 <span style="height: 6px; flex: 1; border-radius: 3px; background: {{ barra2 }}"></span>
 </div>
 <sc-if value="{{ conta }}" hint-placeholder-val="{{ true }}">
 <div style="display: flex; flex-direction: column; gap: 10px">
-<h1 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 40px; line-height: 1.05; letter-spacing: -0.02em">Guarde seus pontos</h1>
-<p style="margin: 0; font-size: 16px; line-height: 1.45; color: #55607A">Você já pontuou na Turma das 6h. Crie sua conta para não perder nada se trocar de celular.</p>
+<h1 style="margin: 0; font-family: Poppins, sans-serif; font-weight: 800; font-size: 40px; line-height: 1.05; letter-spacing: -0.02em">Guarde seus <em class="it">pontos</em></h1>
+<p style="margin: 0; font-size: 16px; line-height: 1.45; color: #7A4A55">Você já pontuou na Turma das 6h. Crie sua conta para não perder nada se trocar de celular.</p>
 </div>
 <div style="display: flex; align-items: center; gap: 14px; background: #FFFFFF; border-radius: 20px; padding: 16px">
-<span class="pop" style="width: 52px; height: 52px; flex: none; border-radius: 50%; background: #F26B1D; color: #16203A; display: flex; align-items: center; justify-content: center; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 20px">+1</span>
+<span class="pop" style="width: 52px; height: 52px; flex: none; border-radius: 50%; background: #670626; color: #FFFFFF; display: flex; align-items: center; justify-content: center; font-family: Poppins, sans-serif; font-weight: 800; font-size: 20px">+1</span>
 <div style="display: flex; flex-direction: column; gap: 2px">
 <strong style="font-size: 16px">1 ponto de treino hoje</strong>
-<span style="font-size: 14px; color: #55607A">Está salvo só neste celular por enquanto</span>
+<span style="font-size: 14px; color: #7A4A55">Está salvo só neste celular por enquanto</span>
 </div>
 </div>
 <div style="display: flex; flex-direction: column; gap: 10px">
-<button type="button" onClick="{{ seguir }}" style="min-height: 56px; border: 0; border-radius: 16px; background: #16203A; color: #FFFFFF; font-weight: 700; font-size: 16px">Continuar com Google</button>
-<button type="button" onClick="{{ seguir }}" style="min-height: 56px; border: 2px solid #16203A; border-radius: 16px; background: #FFFFFF; color: #16203A; font-weight: 700; font-size: 16px">Continuar com Apple</button>
-<button type="button" onClick="{{ seguir }}" style="min-height: 56px; border: 2px solid #C5CCDA; border-radius: 16px; background: #FFFFFF; color: #16203A; font-weight: 700; font-size: 16px">Receber um link por e-mail</button>
+<button type="button" onClick="{{ seguir }}" style="min-height: 56px; border: 0; border-radius: 16px; background: #670626; color: #FFFFFF; font-weight: 700; font-size: 16px">Continuar com Google</button>
+<button type="button" onClick="{{ seguir }}" style="min-height: 56px; border: 2px solid #670626; border-radius: 16px; background: #FFFFFF; color: #670626; font-weight: 700; font-size: 16px">Continuar com Apple</button>
+<button type="button" onClick="{{ seguir }}" style="min-height: 56px; border: 2px solid #E3C3CA; border-radius: 16px; background: #FFFFFF; color: #670626; font-weight: 700; font-size: 16px">Receber um link por e-mail</button>
 </div>
-<p style="margin: 0; font-size: 13px; line-height: 1.45; color: #55607A">Sem senha para decorar. Ao continuar, você aceita os Termos de uso e a Política de privacidade.</p>
-<a href="Home.dc.html" style="margin-top: auto; display: flex; align-items: center; justify-content: center; min-height: 48px; font-size: 15px; font-weight: 600; color: #1D4FC4">Agora não, voltar ao grupo</a>
+<p style="margin: 0; font-size: 13px; line-height: 1.45; color: #7A4A55">Sem senha para decorar. Ao continuar, você aceita os Termos de uso e a Política de privacidade.</p>
+<a href="Home.dc.html" style="margin-top: auto; display: flex; align-items: center; justify-content: center; min-height: 48px; font-size: 15px; font-weight: 600; color: #B02A5B">Agora não, voltar ao grupo</a>
 </sc-if>
 <sc-if value="{{ lembrete }}" hint-placeholder-val="{{ false }}">
 <div style="display: flex; flex-direction: column; gap: 10px">
-<h1 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 40px; line-height: 1.05; letter-spacing: -0.02em">Quer um lembrete?</h1>
-<p style="margin: 0; font-size: 16px; line-height: 1.45; color: #55607A">Conta criada. Um aviso por dia, na hora que você escolher. Pulou um dia? Segue o jogo, sem bronca.</p>
+<h1 style="margin: 0; font-family: Poppins, sans-serif; font-weight: 800; font-size: 40px; line-height: 1.05; letter-spacing: -0.02em">Quer um <em class="it">lembrete?</em></h1>
+<p style="margin: 0; font-size: 16px; line-height: 1.45; color: #7A4A55">Conta criada. Um aviso por dia, na hora que você escolher. Pulou um dia? Segue o jogo, sem bronca.</p>
 </div>
 <div role="group" aria-label="Horário do lembrete" style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px">
 <sc-for list="{{ horas }}" as="h" hint-placeholder-count="4">
-<button type="button" aria-pressed="{{ h.on }}" onClick="{{ h.pick }}" style="min-height: 56px; border-radius: 16px; font-family: 'Bricolage Grotesque', sans-serif; font-size: 20px; font-weight: 800; background: {{ h.bg }}; color: {{ h.fg }}; border: 2px solid {{ h.bd }}">{{ h.rotulo }}</button>
+<button type="button" aria-pressed="{{ h.on }}" onClick="{{ h.pick }}" style="min-height: 56px; border-radius: 16px; font-family: Poppins, sans-serif; font-size: 20px; font-weight: 800; background: {{ h.bg }}; color: {{ h.fg }}; border: 2px solid {{ h.bd }}">{{ h.rotulo }}</button>
 </sc-for>
 </div>
 <div style="background: #FFFFFF; border-radius: 20px; padding: 16px; display: flex; flex-direction: column; gap: 4px">
-<span style="font-size: 12px; font-weight: 700; color: #55607A">Como o aviso chega</span>
-<strong style="font-size: 15px">junto, {{ hora }}</strong>
-<span style="font-size: 14px; line-height: 1.4; color: #55607A">A Turma das 6h está a 18 pontos da meta. Bora somar o seu?</span>
+<span style="font-size: 12px; font-weight: 700; color: #7A4A55">Como o aviso chega</span>
+<strong style="font-size: 15px">juntas, {{ hora }}</strong>
+<span style="font-size: 14px; line-height: 1.4; color: #7A4A55">A Turma das 6h está a 18 pontos da meta. Bora somar o seu?</span>
 </div>
-<p style="margin: 0; font-size: 13px; line-height: 1.45; color: #55607A">O celular vai pedir sua permissão para enviar notificações.</p>
+<p style="margin: 0; font-size: 13px; line-height: 1.45; color: #7A4A55">O celular vai pedir sua permissão para enviar notificações.</p>
 <div style="margin-top: auto; display: flex; flex-direction: column; gap: 6px">
-<a href="Home.dc.html" style="display: flex; align-items: center; justify-content: center; min-height: 56px; border-radius: 16px; background: #F26B1D; color: #16203A; font-weight: 700; font-size: 17px">Ativar lembrete das {{ hora }}</a>
-<a href="Home.dc.html" style="display: flex; align-items: center; justify-content: center; min-height: 48px; font-size: 15px; font-weight: 600; color: #1D4FC4">Agora não</a>
+<a href="Home.dc.html" style="display: flex; align-items: center; justify-content: center; min-height: 56px; border-radius: 16px; background: #670626; color: #FFFFFF; font-weight: 700; font-size: 17px">Ativar lembrete das {{ hora }}</a>
+<a href="Home.dc.html" style="display: flex; align-items: center; justify-content: center; min-height: 48px; font-size: 15px; font-weight: 600; color: #B02A5B">Agora não</a>
 </div>
 </sc-if>
 </div>
 </template>
 <template id="t-Entrada">
-<div style="width: 390px; height: 844px; box-sizing: border-box; background: #16203A; color: #FFFFFF; display: flex; flex-direction: column">
-<div style="padding: 28px 28px 0; display: flex; flex-direction: column; gap: 24px; flex: 1">
-<div style="font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 24px; letter-spacing: -0.02em">junto</div>
-<div style="display: flex; flex-direction: column; gap: 12px">
-<h1 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 46px; line-height: 1.04; letter-spacing: -0.02em">Treinar junto é mais fácil</h1>
-<p style="margin: 0; font-size: 17px; line-height: 1.45; color: #B8C2D9">Monte um grupo, somem treinos e água, e batam a meta da semana. Ninguém fica para trás.</p>
-</div>
-<div aria-hidden="true" style="background: rgba(255,255,255,0.08); border-radius: 20px; padding: 16px; display: flex; flex-direction: column; gap: 10px">
-<div style="display: flex; justify-content: space-between; align-items: baseline; font-size: 13px; color: #B8C2D9"><span>Meta do grupo, um exemplo</span><span>29 de 48</span></div>
-<div style="display: flex; height: 12px; border-radius: 6px; overflow: hidden; background: rgba(255,255,255,0.16)">
-<div style="width: 33.3%; background: #FF8A3D; animation: cresce .9s .2s cubic-bezier(.3,1.3,.5,1) both"></div>
-<div style="width: 27.1%; background: #7FB0FF; animation: cresce .9s .5s cubic-bezier(.3,1.3,.5,1) both"></div>
-</div>
-<div style="display: flex; gap: 14px; font-size: 13px">
-<span style="display: flex; align-items: center; gap: 6px"><span style="width: 10px; height: 10px; border-radius: 3px; background: #FF8A3D"></span>Treino</span>
-<span style="display: flex; align-items: center; gap: 6px"><span style="width: 10px; height: 10px; border-radius: 50%; background: #7FB0FF"></span>Água</span>
+<div style="width: 390px; height: 844px; box-sizing: border-box; background: #FCF3F4; color: #670626; display: flex; flex-direction: column">
+<div class="listras" style="height: 400px; flex: none; display: flex; align-items: center; justify-content: center">
+<div class="pop" style="background: #FCF3F4; border: 3px solid #670626; border-radius: 22px; padding: 14px 30px 18px; display: flex; flex-direction: column; align-items: center; gap: 6px">
+<span style="font-family: 'Playfair Display', serif; font-style: italic; font-weight: 700; font-size: 62px; line-height: 1">juntas</span>
+<span style="font-size: 12px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase">comunidade feminina de treino</span>
 </div>
 </div>
-</div>
-<div style="background: #FFFFFF; color: #16203A; border-radius: 28px 28px 0 0; padding: 24px 28px 28px; display: flex; flex-direction: column; gap: 12px">
-<a href="CriarGrupo.dc.html" style="display: flex; align-items: center; justify-content: center; min-height: 56px; border-radius: 16px; background: #F26B1D; color: #16203A; font-weight: 700; font-size: 17px">Criar meu grupo</a>
+<div style="flex: 1; margin-top: -28px; background: #FCF3F4; border-radius: 28px 28px 0 0; padding: 28px 28px 24px; display: flex; flex-direction: column; gap: 10px">
+<h1 style="margin: 0; font-family: Poppins, sans-serif; font-weight: 800; font-size: 34px; line-height: 1.08; letter-spacing: -0.02em">Treinar <em class="it">juntas</em> é mais fácil</h1>
+<p style="margin: 0; font-size: 15px; line-height: 1.45; color: #7A4A55">Monte um grupo com as amigas, somem treinos e água, e batam a meta da semana. Nenhuma fica para trás.</p>
+<div style="margin-top: auto; display: flex; flex-direction: column; gap: 10px">
+<a href="CriarGrupo.dc.html" style="display: flex; align-items: center; justify-content: center; min-height: 56px; border-radius: 16px; background: #670626; color: #FFFFFF; font-weight: 700; font-size: 17px">Criar meu grupo</a>
 <sc-if value="{{ fechado }}" hint-placeholder-val="{{ true }}">
-<button type="button" onClick="{{ abrir }}" style="min-height: 52px; border: 2px solid #16203A; border-radius: 16px; background: #FFFFFF; color: #16203A; font-weight: 700; font-size: 16px">Tenho um código</button>
+<button type="button" onClick="{{ abrir }}" style="min-height: 52px; border: 2px solid #670626; border-radius: 16px; background: #FFFFFF; color: #670626; font-weight: 700; font-size: 16px">Tenho um código</button>
 </sc-if>
 <sc-if value="{{ aberto }}" hint-placeholder-val="{{ false }}">
-<div class="pop" style="display: flex; flex-direction: column; gap: 8px">
+<div class="pop" style="display: flex; flex-direction: column; gap: 6px">
 <label for="codigo" style="font-size: 14px; font-weight: 700">Código do grupo</label>
 <div style="display: flex; gap: 8px">
-<input id="codigo" type="text" autocomplete="off" placeholder="Ex.: T6H 482" style="box-sizing: border-box; flex: 1; min-width: 0; height: 52px; border: 2px solid #C5CCDA; border-radius: 14px; padding: 0 14px; font-size: 16px; color: #16203A; background: #FFFFFF; text-transform: uppercase">
-<a href="Main.dc.html" style="display: flex; align-items: center; justify-content: center; min-height: 52px; padding: 0 20px; border-radius: 14px; background: #16203A; color: #FFFFFF; font-weight: 700; font-size: 16px">Entrar</a>
+<input id="codigo" type="text" autocomplete="off" placeholder="Ex.: T6H 482" style="box-sizing: border-box; flex: 1; min-width: 0; height: 52px; border: 2px solid #E3C3CA; border-radius: 14px; padding: 0 14px; font-size: 16px; color: #670626; background: #FFFFFF; text-transform: uppercase">
+<a href="Main.dc.html" style="display: flex; align-items: center; justify-content: center; min-height: 52px; padding: 0 20px; border-radius: 14px; background: #670626; color: #FFFFFF; font-weight: 700; font-size: 16px">Entrar</a>
 </div>
 </div>
 </sc-if>
-<a href="Home.dc.html" style="display: flex; align-items: center; justify-content: center; min-height: 44px; font-size: 15px; font-weight: 600; color: #1D4FC4">Já tenho conta</a>
+<a href="Home.dc.html" style="display: flex; align-items: center; justify-content: center; min-height: 44px; font-size: 15px; font-weight: 600; color: #B02A5B">Já tenho conta</a>
+</div>
 </div>
 </div>
 </template>
 <template id="t-CriarGrupo">
-<div style="width: 390px; height: 844px; box-sizing: border-box; background: #EDF0F5; color: #16203A; display: flex; flex-direction: column; padding: 12px 20px 28px; gap: 20px">
+<div style="width: 390px; height: 844px; box-sizing: border-box; background: #FCF3F4; color: #670626; display: flex; flex-direction: column; padding: 12px 20px 28px; gap: 20px">
 <header style="display: flex; align-items: center; gap: 8px">
 <a href="Entrada.dc.html" aria-label="Voltar" style="width: 44px; height: 44px; margin-left: -10px; display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"></path></svg></a>
-<h1 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 24px; letter-spacing: -0.02em">Criar grupo</h1>
+<h1 style="margin: 0; font-family: Poppins, sans-serif; font-weight: 800; font-size: 24px; letter-spacing: -0.02em">Criar <em class="it">grupo</em></h1>
 </header>
 <div style="display: flex; flex-direction: column; gap: 8px">
 <label for="nome-grupo" style="font-size: 15px; font-weight: 700">Nome do grupo</label>
-<input id="nome-grupo" type="text" onInput="{{ digitar }}" placeholder="Ex.: Turma das 6h" style="box-sizing: border-box; width: 100%; height: 52px; border: 2px solid #C5CCDA; border-radius: 14px; padding: 0 16px; font-size: 16px; color: #16203A; background: #FFFFFF">
+<input id="nome-grupo" type="text" onInput="{{ digitar }}" placeholder="Ex.: Turma das 6h" style="box-sizing: border-box; width: 100%; height: 52px; border: 2px solid #E3C3CA; border-radius: 14px; padding: 0 16px; font-size: 16px; color: #670626; background: #FFFFFF">
 </div>
 <section style="display: flex; flex-direction: column; gap: 8px">
 <h2 style="margin: 0; font-size: 15px; font-weight: 700">O que o grupo vai contar</h2>
 <sc-for list="{{ categorias }}" as="c" hint-placeholder-count="2">
-<button type="button" aria-pressed="{{ c.on }}" onClick="{{ c.toggle }}" style="display: flex; align-items: center; gap: 12px; min-height: 68px; padding: 0 16px; border: 0; border-radius: 18px; background: #FFFFFF; color: #16203A; text-align: left">
+<button type="button" aria-pressed="{{ c.on }}" onClick="{{ c.toggle }}" style="display: flex; align-items: center; gap: 12px; min-height: 68px; padding: 0 16px; border: 0; border-radius: 18px; background: #FFFFFF; color: #670626; text-align: left">
 <span aria-hidden="true" style="width: 12px; height: 36px; border-radius: 6px; background: {{ c.cor }}"></span>
 <span style="flex: 1; display: flex; flex-direction: column; gap: 2px">
 <strong style="font-size: 16px">{{ c.nome }}</strong>
-<span style="font-size: 13px; color: #55607A">{{ c.prova }}</span>
+<span style="font-size: 13px; color: #7A4A55">{{ c.prova }}</span>
 </span>
 <span aria-hidden="true" style="width: 48px; height: 28px; border-radius: 14px; background: {{ c.trilho }}; display: flex; align-items: center; padding: 3px; box-sizing: border-box; justify-content: {{ c.lado }}"><span style="width: 22px; height: 22px; border-radius: 50%; background: #FFFFFF"></span></span>
 </button>
 </sc-for>
-<p style="margin: 0; font-size: 13px; color: #55607A">Sono e alimentação entram em uma próxima versão.</p>
+<p style="margin: 0; font-size: 13px; color: #7A4A55">Sono e alimentação entram em uma próxima versão.</p>
 </section>
 <section style="display: flex; flex-direction: column; gap: 10px">
 <h2 style="margin: 0; font-size: 15px; font-weight: 700">Meta: dias ativos por pessoa na semana</h2>
@@ -376,55 +371,55 @@ body.pagina #tela{width:auto;height:auto;transform:none!important;border-radius:
 <button type="button" aria-pressed="{{ o.on }}" onClick="{{ o.pick }}" style="min-height: 48px; border-radius: 14px; font-size: 17px; font-weight: 800; background: {{ o.bg }}; color: {{ o.fg }}; border: 2px solid {{ o.bd }}">{{ o.n }}</button>
 </sc-for>
 </div>
-<p style="margin: 0; font-size: 13px; line-height: 1.45; color: #55607A">Com 6 pessoas, a meta do grupo fica em <strong style="color: #16203A">{{ meta }} pontos</strong> por semana. Ela se ajusta sozinha quando alguém entra ou sai.</p>
+<p style="margin: 0; font-size: 13px; line-height: 1.45; color: #7A4A55">Com 6 pessoas, a meta do grupo fica em <strong style="color: #670626">{{ meta }} pontos</strong> por semana. Ela se ajusta sozinha quando alguém entra ou sai.</p>
 </section>
-<a href="Convidar.dc.html" style="margin-top: auto; display: flex; align-items: center; justify-content: center; min-height: 56px; border-radius: 16px; background: #16203A; color: #FFFFFF; font-weight: 700; font-size: 17px; text-align: center; padding: 0 16px">{{ rotulo }}</a>
+<a href="Convidar.dc.html" style="margin-top: auto; display: flex; align-items: center; justify-content: center; min-height: 56px; border-radius: 16px; background: #670626; color: #FFFFFF; font-weight: 700; font-size: 17px; text-align: center; padding: 0 16px">{{ rotulo }}</a>
 </div>
 </template>
 <template id="t-Convidar">
-<div style="width: 390px; height: 844px; box-sizing: border-box; background: #EDF0F5; color: #16203A; display: flex; flex-direction: column; padding: 12px 20px 28px; gap: 20px">
+<div style="width: 390px; height: 844px; box-sizing: border-box; background: #FCF3F4; color: #670626; display: flex; flex-direction: column; padding: 12px 20px 28px; gap: 20px">
 <header style="display: flex; align-items: center; gap: 8px">
 <a href="Home.dc.html" aria-label="Voltar ao grupo" style="width: 44px; height: 44px; margin-left: -10px; display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"></path></svg></a>
-<h1 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 24px; letter-spacing: -0.02em">Convidar</h1>
+<h1 style="margin: 0; font-family: Poppins, sans-serif; font-weight: 800; font-size: 24px; letter-spacing: -0.02em">Convidar <em class="it">amigas</em></h1>
 </header>
-<section style="background: #16203A; color: #FFFFFF; border-radius: 24px; padding: 24px 20px; display: flex; flex-direction: column; gap: 10px">
-<p style="margin: 0; font-size: 14px; font-weight: 600; color: #B8C2D9">Código da Turma das 6h</p>
-<p style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 44px; line-height: 1; letter-spacing: 0.04em">T6H 482</p>
-<p style="margin: 0; font-size: 14px; color: #B8C2D9; overflow-wrap: anywhere">[SEU DOMÍNIO]/g/t6h482</p>
+<section style="background: #670626; color: #FFFFFF; border-radius: 24px; padding: 24px 20px; display: flex; flex-direction: column; gap: 10px">
+<p style="margin: 0; font-size: 14px; font-weight: 600; color: #F3CFD6">Código da Turma das 6h</p>
+<p style="margin: 0; font-family: Poppins, sans-serif; font-weight: 800; font-size: 44px; line-height: 1; letter-spacing: 0.04em">T6H 482</p>
+<p style="margin: 0; font-size: 14px; color: #F3CFD6; overflow-wrap: anywhere">[SEU DOMÍNIO]/g/t6h482</p>
 </section>
 <div style="display: flex; flex-direction: column; gap: 10px">
-<button type="button" onClick="{{ copiar }}" style="min-height: 56px; border: 0; border-radius: 16px; background: #F26B1D; color: #16203A; font-weight: 700; font-size: 17px">{{ rotuloCopiar }}</button>
-<button type="button" onClick="{{ zap }}" style="min-height: 52px; border: 2px solid #16203A; border-radius: 16px; background: transparent; color: #16203A; font-weight: 700; font-size: 16px">Enviar pelo WhatsApp</button>
+<button type="button" onClick="{{ copiar }}" style="min-height: 56px; border: 0; border-radius: 16px; background: #670626; color: #FFFFFF; font-weight: 700; font-size: 17px">{{ rotuloCopiar }}</button>
+<button type="button" onClick="{{ zap }}" style="min-height: 52px; border: 2px solid #670626; border-radius: 16px; background: transparent; color: #670626; font-weight: 700; font-size: 16px">Enviar pelo WhatsApp</button>
 </div>
 <section style="display: flex; flex-direction: column; gap: 8px">
 <h2 style="margin: 0; font-size: 15px; font-weight: 700">Quem pode entrar</h2>
 <sc-for list="{{ modos }}" as="m" hint-placeholder-count="2">
-<button type="button" aria-pressed="{{ m.on }}" onClick="{{ m.pick }}" style="display: flex; align-items: center; gap: 12px; min-height: 64px; padding: 0 16px; border-radius: 18px; background: #FFFFFF; color: #16203A; text-align: left; border: 2px solid {{ m.bd }}">
+<button type="button" aria-pressed="{{ m.on }}" onClick="{{ m.pick }}" style="display: flex; align-items: center; gap: 12px; min-height: 64px; padding: 0 16px; border-radius: 18px; background: #FFFFFF; color: #670626; text-align: left; border: 2px solid {{ m.bd }}">
 <span aria-hidden="true" style="width: 22px; height: 22px; flex: none; box-sizing: border-box; border-radius: 50%; border: {{ m.anel }}"></span>
 <span style="display: flex; flex-direction: column; gap: 2px">
 <strong style="font-size: 15px">{{ m.titulo }}</strong>
-<span style="font-size: 13px; color: #55607A">{{ m.detalhe }}</span>
+<span style="font-size: 13px; color: #7A4A55">{{ m.detalhe }}</span>
 </span>
 </button>
 </sc-for>
 </section>
 <sc-if value="{{ semPrevia }}" hint-placeholder-val="{{ true }}">
-<p style="margin: 0; font-size: 13px; line-height: 1.45; color: #55607A">Comece com gente que você já conhece. Quem entra pelo link faz o primeiro check-in sem criar senha.</p>
+<p style="margin: 0; font-size: 13px; line-height: 1.45; color: #7A4A55">Comece pelas amigas que você já conhece. Quem entra pelo link faz o primeiro check-in sem criar senha.</p>
 </sc-if>
 <sc-if value="{{ previa }}" hint-placeholder-val="{{ false }}">
-<div class="pop" style="align-self: flex-end; max-width: 290px; background: #D8F5D0; color: #16203A; border-radius: 16px 16px 4px 16px; padding: 10px 14px; font-size: 14px; line-height: 1.4; overflow-wrap: anywhere"><span style="display: block; font-size: 11px; font-weight: 700; color: #2F5228">Prévia da mensagem</span>Bora treinar junto? Entra na Turma das 6h, é rapidinho: [SEU DOMÍNIO]/g/t6h482</div>
+<div class="pop" style="align-self: flex-end; max-width: 290px; background: #D8F5D0; color: #670626; border-radius: 16px 16px 4px 16px; padding: 10px 14px; font-size: 14px; line-height: 1.4; overflow-wrap: anywhere"><span style="display: block; font-size: 11px; font-weight: 700; color: #2F5228">Prévia da mensagem</span>Bora treinar junto? Entra na Turma das 6h, é rapidinho: [SEU DOMÍNIO]/g/t6h482</div>
 </sc-if>
-<a href="Home.dc.html" style="margin-top: auto; display: flex; align-items: center; justify-content: center; min-height: 56px; border-radius: 16px; background: #16203A; color: #FFFFFF; font-weight: 700; font-size: 17px">Ir para o grupo</a>
+<a href="Home.dc.html" style="margin-top: auto; display: flex; align-items: center; justify-content: center; min-height: 56px; border-radius: 16px; background: #670626; color: #FFFFFF; font-weight: 700; font-size: 17px">Ir para o grupo</a>
 </div>
 </template>
 <template id="t-Ranking">
-<div style="width: 390px; height: 844px; box-sizing: border-box; background: #EDF0F5; color: #16203A; display: flex; flex-direction: column">
+<div style="width: 390px; height: 844px; box-sizing: border-box; background: #FCF3F4; color: #670626; display: flex; flex-direction: column">
 <header style="padding: 20px 20px 0; display: flex; flex-direction: column; gap: 10px">
 <div style="display: flex; align-items: center; justify-content: space-between; gap: 12px">
-<h1 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 24px; letter-spacing: -0.02em; white-space: nowrap">Ranking da semana</h1>
-<span style="font-size: 12px; font-weight: 700; padding: 6px 10px; border-radius: 12px; background: #16203A; color: #FFFFFF; white-space: nowrap">Zera na segunda</span>
+<h1 style="margin: 0; font-family: Poppins, sans-serif; font-weight: 800; font-size: 21px; letter-spacing: -0.02em; white-space: nowrap">Ranking da <em class="it">semana</em></h1>
+<span style="font-size: 11px; font-weight: 700; padding: 6px 9px; border-radius: 12px; background: #670626; color: #FFFFFF; white-space: nowrap">Zera na segunda</span>
 </div>
-<p style="margin: 0; font-size: 14px; line-height: 1.4; color: #55607A">Hoje é quinta. Cada pessoa pode ter até {{ teto }} pontos até aqui: {{ regra }}. Toque no raio para dar força.</p>
+<p style="margin: 0; font-size: 14px; line-height: 1.4; color: #7A4A55">Hoje é quinta. Cada pessoa pode ter até {{ teto }} pontos até aqui: {{ regra }}. Toque no raio para dar força.</p>
 </header>
 <main style="padding: 16px 20px; display: flex; flex-direction: column; gap: 14px; flex: 1">
 <div role="group" aria-label="Categoria do ranking" style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; background: #FFFFFF; border-radius: 16px; padding: 4px">
@@ -435,54 +430,54 @@ body.pagina #tela{width:auto;height:auto;transform:none!important;border-radius:
 <ol style="margin: 0; padding: 4px 0; list-style: none; background: #FFFFFF; border-radius: 20px; display: flex; flex-direction: column">
 <sc-for list="{{ linhas }}" as="p" hint-placeholder-count="6">
 <li style="display: flex; align-items: center; gap: 12px; min-height: 62px; padding: 0 16px; background: {{ p.rowBg }}">
-<span style="width: 24px; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 18px">{{ p.pos }}º</span>
-<span aria-hidden="true" style="width: 34px; height: 34px; flex: none; border-radius: 50%; background: #EDF0F5; font-weight: 700; font-size: 14px; display: flex; align-items: center; justify-content: center">{{ p.inicial }}</span>
+<span style="width: 24px; font-family: Poppins, sans-serif; font-weight: 800; font-size: 18px">{{ p.pos }}º</span>
+<span aria-hidden="true" style="width: 34px; height: 34px; flex: none; border-radius: 50%; background: #FCF3F4; font-weight: 700; font-size: 14px; display: flex; align-items: center; justify-content: center">{{ p.inicial }}</span>
 <div style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 6px">
 <span style="font-size: 15px; font-weight: {{ p.peso }}">{{ p.nome }}</span>
-<span aria-hidden="true" style="display: block; height: 6px; border-radius: 3px; background: #E3E7EF"><span style="display: block; height: 6px; border-radius: 3px; width: {{ p.largura }}; background: {{ p.cor }}; transition: width 450ms cubic-bezier(.3,1.3,.5,1)"></span></span>
+<span aria-hidden="true" style="display: block; height: 6px; border-radius: 3px; background: #F3E1E5"><span style="display: block; height: 6px; border-radius: 3px; width: {{ p.largura }}; background: {{ p.cor }}; transition: width 450ms cubic-bezier(.3,1.3,.5,1)"></span></span>
 </div>
 <span style="font-size: 14px; font-weight: 700; font-variant-numeric: tabular-nums; white-space: nowrap">{{ p.pts }} de {{ p.max }}</span>
 <sc-if value="{{ p.outro }}" hint-placeholder-val="{{ true }}">
-<button type="button" aria-pressed="{{ p.on }}" aria-label="Dar força para {{ p.nome }}" onClick="{{ p.forca }}" style="width: 44px; height: 44px; flex: none; margin-right: -8px; padding: 0; border-radius: 50%; border: 2px solid {{ p.bd }}; background: {{ p.bg }}; color: #16203A; display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 3L5 13h6l-1 8 8-10h-6z"></path></svg></button>
+<button type="button" aria-pressed="{{ p.on }}" aria-label="Dar força para {{ p.nome }}" onClick="{{ p.forca }}" style="width: 44px; height: 44px; flex: none; margin-right: -8px; padding: 0; border-radius: 50%; border: 2px solid {{ p.bd }}; background: {{ p.bg }}; color: {{ p.fg }}; display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 3L5 13h6l-1 8 8-10h-6z"></path></svg></button>
 </sc-if>
 <sc-if value="{{ p.eu }}" hint-placeholder-val="{{ false }}"><span aria-hidden="true" style="width: 36px; flex: none"></span></sc-if>
 </li>
 </sc-for>
 </ol>
-<a href="Voce.dc.html" style="display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 56px; padding: 8px 16px; border-radius: 16px; border: 1px solid #C5CCDA; font-size: 14px; line-height: 1.35; font-weight: 600">Na segunda todo mundo recomeça. Sua constância fica guardada.<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex: none"><path d="M9 5l7 7-7 7"></path></svg></a>
+<a href="Voce.dc.html" style="display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 56px; padding: 8px 16px; border-radius: 16px; border: 1px solid #E3C3CA; font-size: 14px; line-height: 1.35; font-weight: 600">Na segunda todo mundo recomeça. Sua constância fica guardada.<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex: none"><path d="M9 5l7 7-7 7"></path></svg></a>
 </main>
-<nav aria-label="Principal" style="display: flex; background: #FFFFFF; border-top: 1px solid #DDE2EC; padding: 6px 12px 18px">
-<a href="Home.dc.html" style="flex: 1; display: flex; flex-direction: column; align-items: center; gap: 3px; padding: 6px 0; min-height: 44px; font-size: 12px; font-weight: 600; color: #55607A"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"></circle><path d="M2.500 20c0-3.600 2.900-6 6.500-6s6.500 2.400 6.500 6"></path><path d="M16 5a3.500 3.500 0 0 1 0 6.500M18 14.500c2.200.7 3.500 2.600 3.500 5.500"></path></svg>Grupo</a>
-<a href="Ranking.dc.html" aria-current="page" style="flex: 1; display: flex; flex-direction: column; align-items: center; gap: 3px; padding: 6px 0; min-height: 44px; font-size: 12px; font-weight: 700; color: #16203A"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 20V11M12 20V4M19 20v-6"></path></svg>Ranking</a>
-<a href="Voce.dc.html" style="flex: 1; display: flex; flex-direction: column; align-items: center; gap: 3px; padding: 6px 0; min-height: 44px; font-size: 12px; font-weight: 600; color: #55607A"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"></circle><path d="M4 21c0-4 3.600-7 8-7s8 3 8 7"></path></svg>Você</a>
+<nav aria-label="Principal" style="display: flex; background: #FFFFFF; border-top: 1px solid #F1DDE2; padding: 6px 12px 18px">
+<a href="Home.dc.html" style="flex: 1; display: flex; flex-direction: column; align-items: center; gap: 3px; padding: 6px 0; min-height: 44px; font-size: 12px; font-weight: 600; color: #7A4A55"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"></circle><path d="M2.500 20c0-3.600 2.900-6 6.500-6s6.500 2.400 6.500 6"></path><path d="M16 5a3.500 3.500 0 0 1 0 6.500M18 14.500c2.200.7 3.500 2.600 3.500 5.500"></path></svg>Grupo</a>
+<a href="Ranking.dc.html" aria-current="page" style="flex: 1; display: flex; flex-direction: column; align-items: center; gap: 3px; padding: 6px 0; min-height: 44px; font-size: 12px; font-weight: 700; color: #670626"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 20V11M12 20V4M19 20v-6"></path></svg>Ranking</a>
+<a href="Voce.dc.html" style="flex: 1; display: flex; flex-direction: column; align-items: center; gap: 3px; padding: 6px 0; min-height: 44px; font-size: 12px; font-weight: 600; color: #7A4A55"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"></circle><path d="M4 21c0-4 3.600-7 8-7s8 3 8 7"></path></svg>Você</a>
 </nav>
 </div>
 </template>
 <template id="t-Voce">
-<div style="width: 390px; height: 844px; box-sizing: border-box; background: #EDF0F5; color: #16203A; display: flex; flex-direction: column">
+<div style="width: 390px; height: 844px; box-sizing: border-box; background: #FCF3F4; color: #670626; display: flex; flex-direction: column">
 <header style="padding: 20px 20px 0">
-<h1 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 26px; letter-spacing: -0.02em">Sua constância</h1>
+<h1 style="margin: 0; font-family: Poppins, sans-serif; font-weight: 800; font-size: 26px; letter-spacing: -0.02em">Sua <em class="it">constância</em></h1>
 </header>
 <main style="padding: 16px 20px; display: flex; flex-direction: column; gap: 16px; flex: 1">
-<section style="background: #16203A; color: #FFFFFF; border-radius: 24px; padding: 20px; display: flex; flex-direction: column; gap: 8px">
-<p style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 48px; line-height: 1; letter-spacing: -0.03em">{{ diasAtivos }} <span style="font-size: 18px; font-weight: 500; letter-spacing: 0; color: #B8C2D9">dias ativos</span></p>
-<p style="margin: 0; font-size: 14px; line-height: 1.4; color: #B8C2D9">nas últimas 6 semanas. Dia ativo é dia com treino, com água ou com os dois.</p>
+<section style="background: #670626; color: #FFFFFF; border-radius: 24px; padding: 20px; display: flex; flex-direction: column; gap: 8px">
+<p style="margin: 0; font-family: Poppins, sans-serif; font-weight: 800; font-size: 48px; line-height: 1; letter-spacing: -0.03em">{{ diasAtivos }} <span style="font-size: 18px; font-weight: 500; letter-spacing: 0; color: #F3CFD6">dias ativos</span></p>
+<p style="margin: 0; font-size: 14px; line-height: 1.4; color: #F3CFD6">nas últimas 6 semanas. Dia ativo é dia com treino, com água ou com os dois.</p>
 </section>
 <section style="display: flex; flex-direction: column; gap: 10px">
 <div style="display: flex; align-items: center; justify-content: space-between">
 <h2 style="margin: 0; font-size: 16px; font-weight: 700">Semana a semana</h2>
-<div style="display: flex; align-items: center; gap: 12px; font-size: 12px; font-weight: 600; color: #55607A">
-<span style="display: flex; align-items: center; gap: 5px"><span style="width: 9px; height: 9px; border-radius: 2px; background: #F26B1D"></span>treino</span>
-<span style="display: flex; align-items: center; gap: 5px"><span style="width: 9px; height: 9px; border-radius: 50%; background: #1D4FC4"></span>água</span>
+<div style="display: flex; align-items: center; gap: 12px; font-size: 12px; font-weight: 600; color: #7A4A55">
+<span style="display: flex; align-items: center; gap: 5px"><span style="width: 9px; height: 9px; border-radius: 2px; background: #670626"></span>treino</span>
+<span style="display: flex; align-items: center; gap: 5px"><span style="width: 9px; height: 9px; border-radius: 50%; background: #E0668A"></span>água</span>
 </div>
 </div>
 <div style="display: flex; flex-direction: column; gap: 4px">
-<div aria-hidden="true" style="display: grid; grid-template-columns: 50px repeat(7, 30px) 1fr; gap: 4px; font-size: 11px; font-weight: 700; color: #55607A; text-align: center">
+<div aria-hidden="true" style="display: grid; grid-template-columns: 50px repeat(7, 30px) 1fr; gap: 4px; font-size: 11px; font-weight: 700; color: #7A4A55; text-align: center">
 <span></span><span>S</span><span>T</span><span>Q</span><span>Q</span><span>S</span><span>S</span><span>D</span><span></span>
 </div>
 <sc-for list="{{ semanas }}" as="s" hint-placeholder-count="6">
 <div style="display: grid; grid-template-columns: 50px repeat(7, 30px) 1fr; gap: 4px; align-items: center; padding: 2px 6px; margin: 0 -6px; border-radius: 10px; background: {{ s.faixa }}">
-<span style="font-size: 12px; font-weight: 600; color: #3C4660">{{ s.rotulo }}</span>
+<span style="font-size: 12px; font-weight: 600; color: #8A1B3D">{{ s.rotulo }}</span>
 <sc-for list="{{ s.dias }}" as="d" hint-placeholder-count="7">
 <span aria-hidden="true" style="width: 30px; height: 30px; box-sizing: border-box; border-radius: 8px; background: {{ d.fundo }}; border: {{ d.borda }}; display: flex; align-items: center; justify-content: center; gap: 3px">
 <span style="width: 8px; height: 8px; border-radius: 2px; background: {{ d.t }}"></span>
@@ -494,9 +489,9 @@ body.pagina #tela{width:auto;height:auto;transform:none!important;border-radius:
 </sc-for>
 </div>
 <div style="display: flex; align-items: center; gap: 8px; background: #FFFFFF; border-radius: 16px; padding: 4px">
-<button type="button" aria-label="Semana anterior" onClick="{{ antes }}" style="width: 44px; height: 44px; flex: none; padding: 0; border: 0; border-radius: 12px; background: #EDF0F5; color: #16203A; display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"></path></svg></button>
+<button type="button" aria-label="Semana anterior" onClick="{{ antes }}" style="width: 44px; height: 44px; flex: none; padding: 0; border: 0; border-radius: 12px; background: #FCF3F4; color: #670626; display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"></path></svg></button>
 <p style="margin: 0; flex: 1; text-align: center; font-size: 14px; line-height: 1.3"><strong>{{ sel.titulo }}</strong><br>{{ sel.resumo }}</p>
-<button type="button" aria-label="Semana seguinte" onClick="{{ depois }}" style="width: 44px; height: 44px; flex: none; padding: 0; border: 0; border-radius: 12px; background: #EDF0F5; color: #16203A; display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"></path></svg></button>
+<button type="button" aria-label="Semana seguinte" onClick="{{ depois }}" style="width: 44px; height: 44px; flex: none; padding: 0; border: 0; border-radius: 12px; background: #FCF3F4; color: #670626; display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"></path></svg></button>
 </div>
 </section>
 <div style="margin-top: auto; display: flex; flex-direction: column; gap: 8px">
@@ -504,53 +499,53 @@ body.pagina #tela{width:auto;height:auto;transform:none!important;border-radius:
 <a href="CriarGrupo.dc.html" style="display: flex; align-items: center; justify-content: space-between; min-height: 50px; padding: 0 16px; border-radius: 16px; background: #FFFFFF; font-size: 15px; font-weight: 600">Criar outro grupo<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"></path></svg></a>
 </div>
 </main>
-<nav aria-label="Principal" style="display: flex; background: #FFFFFF; border-top: 1px solid #DDE2EC; padding: 6px 12px 18px">
-<a href="Home.dc.html" style="flex: 1; display: flex; flex-direction: column; align-items: center; gap: 3px; padding: 6px 0; min-height: 44px; font-size: 12px; font-weight: 600; color: #55607A"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"></circle><path d="M2.500 20c0-3.600 2.900-6 6.500-6s6.500 2.400 6.500 6"></path><path d="M16 5a3.500 3.500 0 0 1 0 6.500M18 14.500c2.200.7 3.500 2.600 3.500 5.500"></path></svg>Grupo</a>
-<a href="Ranking.dc.html" style="flex: 1; display: flex; flex-direction: column; align-items: center; gap: 3px; padding: 6px 0; min-height: 44px; font-size: 12px; font-weight: 600; color: #55607A"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 20V11M12 20V4M19 20v-6"></path></svg>Ranking</a>
-<a href="Voce.dc.html" aria-current="page" style="flex: 1; display: flex; flex-direction: column; align-items: center; gap: 3px; padding: 6px 0; min-height: 44px; font-size: 12px; font-weight: 700; color: #16203A"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"></circle><path d="M4 21c0-4 3.600-7 8-7s8 3 8 7"></path></svg>Você</a>
+<nav aria-label="Principal" style="display: flex; background: #FFFFFF; border-top: 1px solid #F1DDE2; padding: 6px 12px 18px">
+<a href="Home.dc.html" style="flex: 1; display: flex; flex-direction: column; align-items: center; gap: 3px; padding: 6px 0; min-height: 44px; font-size: 12px; font-weight: 600; color: #7A4A55"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"></circle><path d="M2.500 20c0-3.600 2.900-6 6.500-6s6.500 2.400 6.500 6"></path><path d="M16 5a3.500 3.500 0 0 1 0 6.500M18 14.500c2.200.7 3.500 2.600 3.500 5.500"></path></svg>Grupo</a>
+<a href="Ranking.dc.html" style="flex: 1; display: flex; flex-direction: column; align-items: center; gap: 3px; padding: 6px 0; min-height: 44px; font-size: 12px; font-weight: 600; color: #7A4A55"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 20V11M12 20V4M19 20v-6"></path></svg>Ranking</a>
+<a href="Voce.dc.html" aria-current="page" style="flex: 1; display: flex; flex-direction: column; align-items: center; gap: 3px; padding: 6px 0; min-height: 44px; font-size: 12px; font-weight: 700; color: #670626"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"></circle><path d="M4 21c0-4 3.600-7 8-7s8 3 8 7"></path></svg>Você</a>
 </nav>
 </div>
 </template>
 <template id="t-Painel">
-<div style="box-sizing: border-box; min-height: 100vh; background: #EDF0F5; color: #16203A; padding: 40px 5%">
+<div style="box-sizing: border-box; min-height: 100vh; background: #FCF3F4; color: #670626; padding: 40px 5%">
 <div style="max-width: 1160px; margin: 0 auto; display: flex; flex-direction: column; gap: 24px">
 <header style="display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 12px">
 <div style="display: flex; flex-direction: column; gap: 6px">
-<h1 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 2.25rem; line-height: 1.05; letter-spacing: -0.02em">Painel de constância</h1>
-<p style="margin: 0; font-size: 1rem; color: #55607A">Quem continua ativo, semana a semana. É a régua de sucesso que vocês escolheram.</p>
+<h1 style="margin: 0; font-family: Poppins, sans-serif; font-weight: 800; font-size: 2.25rem; line-height: 1.05; letter-spacing: -0.02em">Painel de constância</h1>
+<p style="margin: 0; font-size: 1rem; color: #7A4A55">Quem continua ativa, semana a semana. É a régua de sucesso que vocês escolheram.</p>
 </div>
-<span style="font-size: 13px; font-weight: 700; padding: 8px 12px; border-radius: 12px; background: #16203A; color: #FFFFFF">Dados de exemplo</span>
+<span style="font-size: 13px; font-weight: 700; padding: 8px 12px; border-radius: 12px; background: #670626; color: #FFFFFF">Dados de exemplo</span>
 </header>
 <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px">
-<div style="background: #16203A; color: #FFFFFF; border-radius: 20px; padding: 20px; display: flex; flex-direction: column; gap: 8px">
-<span style="font-size: 14px; font-weight: 600; color: #B8C2D9">Ativas na 6ª semana de uso</span>
-<span style="font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 3rem; line-height: 1; letter-spacing: -0.03em">52%</span>
-<span style="font-size: 14px; color: #B8C2D9">Meta de vocês: 50% ou mais</span>
+<div style="background: #670626; color: #FFFFFF; border-radius: 20px; padding: 20px; display: flex; flex-direction: column; gap: 8px">
+<span style="font-size: 14px; font-weight: 600; color: #F3CFD6">Ativas na 6ª semana de uso</span>
+<span style="font-family: Poppins, sans-serif; font-weight: 800; font-size: 3rem; line-height: 1; letter-spacing: -0.03em">52%</span>
+<span style="font-size: 14px; color: #F3CFD6">Meta de vocês: 50% ou mais</span>
 </div>
 <div style="background: #FFFFFF; border-radius: 20px; padding: 20px; display: flex; flex-direction: column; gap: 8px">
-<span style="font-size: 14px; font-weight: 600; color: #55607A">Pessoas ativas nesta semana</span>
-<span style="font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 3rem; line-height: 1; letter-spacing: -0.03em">61 <span style="font-size: 1.125rem; font-weight: 500; letter-spacing: 0; color: #55607A">de 84</span></span>
-<span style="font-size: 14px; color: #55607A">Ativa é quem fez ao menos 1 check-in</span>
+<span style="font-size: 14px; font-weight: 600; color: #7A4A55">Pessoas ativas nesta semana</span>
+<span style="font-family: Poppins, sans-serif; font-weight: 800; font-size: 3rem; line-height: 1; letter-spacing: -0.03em">61 <span style="font-size: 1.125rem; font-weight: 500; letter-spacing: 0; color: #7A4A55">de 84</span></span>
+<span style="font-size: 14px; color: #7A4A55">Ativa é quem fez ao menos 1 check-in</span>
 </div>
 <div style="background: #FFFFFF; border-radius: 20px; padding: 20px; display: flex; flex-direction: column; gap: 8px">
-<span style="font-size: 14px; font-weight: 600; color: #55607A">Grupos esfriando</span>
-<span style="font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 3rem; line-height: 1; letter-spacing: -0.03em">2 <span style="font-size: 1.125rem; font-weight: 500; letter-spacing: 0; color: #55607A">de 12</span></span>
-<span style="font-size: 14px; color: #55607A">Menos da metade do grupo ativa</span>
+<span style="font-size: 14px; font-weight: 600; color: #7A4A55">Grupos esfriando</span>
+<span style="font-family: Poppins, sans-serif; font-weight: 800; font-size: 3rem; line-height: 1; letter-spacing: -0.03em">2 <span style="font-size: 1.125rem; font-weight: 500; letter-spacing: 0; color: #7A4A55">de 12</span></span>
+<span style="font-size: 14px; color: #7A4A55">Menos da metade do grupo ativa</span>
 </div>
 </div>
 <div style="display: flex; flex-wrap: wrap; gap: 16px; align-items: stretch">
 <section style="flex: 1 1 340px; min-width: 0; background: #FFFFFF; border-radius: 20px; padding: 20px; display: flex; flex-direction: column; gap: 16px">
-<div style="display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 8px"><h2 style="margin: 0; font-size: 1rem; font-weight: 700">Quantas continuam, por semana de uso</h2><span style="font-size: 12px; font-weight: 700; color: #B4410B">tracejado: meta de 50%</span></div>
-<div role="img" aria-label="Pessoas ativas por semana de uso: semana 1, 100%; semana 2, 81%; semana 3, 70%; semana 4, 63%; semana 5, 57%; semana 6, 52%. Meta de 50% na semana 6." style="position: relative; height: 224px; padding-top: 24px; box-sizing: border-box; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 10px; align-items: end; border-bottom: 2px solid #16203A">
-<span aria-hidden="true" style="position: absolute; left: 0; right: 0; bottom: 99px; border-top: 2px dashed #B4410B"></span>
-<div style="height: 100%; background: #16203A; border-radius: 8px 8px 0 0; color: #16203A; font-size: 12px; font-weight: 700; text-align: center"><span style="display: block; transform: translateY(-20px)">100%</span></div>
-<div style="height: 81%; background: #16203A; border-radius: 8px 8px 0 0; color: #16203A; font-size: 12px; font-weight: 700; text-align: center"><span style="display: block; transform: translateY(-20px)">81%</span></div>
-<div style="height: 70%; background: #16203A; border-radius: 8px 8px 0 0; color: #16203A; font-size: 12px; font-weight: 700; text-align: center"><span style="display: block; transform: translateY(-20px)">70%</span></div>
-<div style="height: 63%; background: #16203A; border-radius: 8px 8px 0 0; color: #16203A; font-size: 12px; font-weight: 700; text-align: center"><span style="display: block; transform: translateY(-20px)">63%</span></div>
-<div style="height: 57%; background: #16203A; border-radius: 8px 8px 0 0; color: #16203A; font-size: 12px; font-weight: 700; text-align: center"><span style="display: block; transform: translateY(-20px)">57%</span></div>
-<div style="height: 52%; background: #F26B1D; border-radius: 8px 8px 0 0; color: #16203A; font-size: 12px; font-weight: 700; text-align: center"><span style="display: block; transform: translateY(-20px)">52%</span></div>
+<div style="display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 8px"><h2 style="margin: 0; font-size: 1rem; font-weight: 700">Quantas continuam, por semana de uso</h2><span style="font-size: 12px; font-weight: 700; color: #670626">tracejado: meta de 50%</span></div>
+<div role="img" aria-label="Pessoas ativas por semana de uso: semana 1, 100%; semana 2, 81%; semana 3, 70%; semana 4, 63%; semana 5, 57%; semana 6, 52%. Meta de 50% na semana 6." style="position: relative; height: 224px; padding-top: 24px; box-sizing: border-box; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 10px; align-items: end; border-bottom: 2px solid #670626">
+<span aria-hidden="true" style="position: absolute; left: 0; right: 0; bottom: 99px; border-top: 2px dashed #670626"></span>
+<div style="height: 100%; background: #E8B7C2; border-radius: 8px 8px 0 0; color: #670626; font-size: 12px; font-weight: 700; text-align: center"><span style="display: block; transform: translateY(-20px)">100%</span></div>
+<div style="height: 81%; background: #E8B7C2; border-radius: 8px 8px 0 0; color: #670626; font-size: 12px; font-weight: 700; text-align: center"><span style="display: block; transform: translateY(-20px)">81%</span></div>
+<div style="height: 70%; background: #E8B7C2; border-radius: 8px 8px 0 0; color: #670626; font-size: 12px; font-weight: 700; text-align: center"><span style="display: block; transform: translateY(-20px)">70%</span></div>
+<div style="height: 63%; background: #E8B7C2; border-radius: 8px 8px 0 0; color: #670626; font-size: 12px; font-weight: 700; text-align: center"><span style="display: block; transform: translateY(-20px)">63%</span></div>
+<div style="height: 57%; background: #E8B7C2; border-radius: 8px 8px 0 0; color: #670626; font-size: 12px; font-weight: 700; text-align: center"><span style="display: block; transform: translateY(-20px)">57%</span></div>
+<div style="height: 52%; background: #670626; border-radius: 8px 8px 0 0; color: #670626; font-size: 12px; font-weight: 700; text-align: center"><span style="display: block; transform: translateY(-20px)">52%</span></div>
 </div>
-<div aria-hidden="true" style="display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 10px; font-size: 12px; font-weight: 600; color: #55607A; text-align: center">
+<div aria-hidden="true" style="display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 10px; font-size: 12px; font-weight: 600; color: #7A4A55; text-align: center">
 <span>sem 1</span><span>sem 2</span><span>sem 3</span><span>sem 4</span><span>sem 5</span><span>sem 6</span>
 </div>
 </section>
@@ -572,27 +567,27 @@ body.pagina #tela{width:auto;height:auto;transform:none!important;border-radius:
 <tr>
 <th scope="row" style="font-weight: 700">Meninas do Funcional</th>
 <td>8</td><td>8</td><td>58 de 64</td><td>4</td>
-<td><span style="display: inline-block; font-size: 12px; font-weight: 700; padding: 4px 10px; border-radius: 10px; background: #DCE7FD; color: #1D4FC4; white-space: nowrap">Meta à vista</span></td>
+<td><span style="display: inline-block; font-size: 12px; font-weight: 700; padding: 4px 10px; border-radius: 10px; background: #FCE4EC; color: #B02A5B; white-space: nowrap">Meta à vista</span></td>
 </tr>
 <tr>
 <th scope="row" style="font-weight: 700">Turma das 6h</th>
 <td>6</td><td>6</td><td>29 de 48</td><td>5</td>
-<td><span style="display: inline-block; font-size: 12px; font-weight: 700; padding: 4px 10px; border-radius: 10px; background: #EDF0F5; color: #16203A; white-space: nowrap">No ritmo</span></td>
+<td><span style="display: inline-block; font-size: 12px; font-weight: 700; padding: 4px 10px; border-radius: 10px; background: #FCF3F4; color: #670626; white-space: nowrap">No ritmo</span></td>
 </tr>
 <tr>
 <th scope="row" style="font-weight: 700">Corrida da Orla</th>
 <td>9</td><td>7</td><td>41 de 72</td><td>6</td>
-<td><span style="display: inline-block; font-size: 12px; font-weight: 700; padding: 4px 10px; border-radius: 10px; background: #EDF0F5; color: #16203A; white-space: nowrap">No ritmo</span></td>
+<td><span style="display: inline-block; font-size: 12px; font-weight: 700; padding: 4px 10px; border-radius: 10px; background: #FCF3F4; color: #670626; white-space: nowrap">No ritmo</span></td>
 </tr>
 <tr>
-<th scope="row" style="font-weight: 700">Família Andrade</th>
+<th scope="row" style="font-weight: 700">Mães da Escola</th>
 <td>5</td><td>2</td><td>9 de 40</td><td>3</td>
-<td><span style="display: inline-block; font-size: 12px; font-weight: 700; padding: 4px 10px; border-radius: 10px; background: #B4410B; color: #FFFFFF; white-space: nowrap">Esfriando</span></td>
+<td><span style="display: inline-block; font-size: 12px; font-weight: 700; padding: 4px 10px; border-radius: 10px; background: #670626; color: #FFFFFF; white-space: nowrap">Esfriando</span></td>
 </tr>
 <tr>
-<th scope="row" style="font-weight: 700">Galera do Escritório</th>
+<th scope="row" style="font-weight: 700">Meninas do Escritório</th>
 <td>11</td><td>4</td><td>22 de 88</td><td>2</td>
-<td><span style="display: inline-block; font-size: 12px; font-weight: 700; padding: 4px 10px; border-radius: 10px; background: #B4410B; color: #FFFFFF; white-space: nowrap">Esfriando</span></td>
+<td><span style="display: inline-block; font-size: 12px; font-weight: 700; padding: 4px 10px; border-radius: 10px; background: #670626; color: #FFFFFF; white-space: nowrap">Esfriando</span></td>
 </tr>
 </tbody>
 </table>
@@ -603,7 +598,7 @@ body.pagina #tela{width:auto;height:auto;transform:none!important;border-radius:
 </div>
 </template>
 <script>
-const ESTILOS = {"Main": "body{margin:0;font-family:Figtree,system-ui,sans-serif}\na{color:#16203A;text-decoration:none}a:hover{color:#16203A}\ninput{font-family:inherit}\na:active{transform:scale(.97)}\n@keyframes pop{from{transform:scale(0)}}\n.av span{animation:pop .45s cubic-bezier(.3,1.6,.5,1) both}\n.av span:nth-child(2){animation-delay:.08s}.av span:nth-child(3){animation-delay:.16s}.av span:nth-child(4){animation-delay:.24s}.av span:nth-child(5){animation-delay:.32s}\n@media (prefers-reduced-motion:reduce){*{animation:none!important}}\ninput:focus-visible,a:focus-visible{outline:3px solid #7FB0FF;outline-offset:2px}", "Home": "body{margin:0;font-family:Figtree,system-ui,sans-serif}\na{color:#16203A;text-decoration:none}a:hover{color:#16203A}\nbutton{font-family:inherit;cursor:pointer}\na:focus-visible,button:focus-visible{outline:3px solid #1D4FC4;outline-offset:2px}\nbutton:active,a:active{transform:scale(.96)}\n@keyframes pop{from{transform:scale(.4)}}\n@keyframes sobe{from{transform:translateY(70px) scale(.3);opacity:0}}\n.pop{display:inline-block;animation:pop .45s cubic-bezier(.3,1.6,.5,1) both}\n.bo{position:absolute;border-radius:50%;background:#7FB0FF;animation:sobe .7s ease-out both}\n@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}", "CheckinTreino": "body{margin:0;font-family:Figtree,system-ui,sans-serif}\na{color:#16203A;text-decoration:none}a:hover{color:#16203A}\nbutton{font-family:inherit;cursor:pointer}\na:focus-visible,button:focus-visible{outline:3px solid #1D4FC4;outline-offset:2px}\nbutton:active,a:active{transform:scale(.95)}\n@keyframes pop{from{transform:scale(.3)}}\n@keyframes flash{from{opacity:.95}}\n.pop{animation:pop .5s cubic-bezier(.3,1.6,.5,1) both}\n.flash{position:absolute;inset:0;border-radius:24px;background:#FFFFFF;opacity:0;pointer-events:none;animation:flash .5s ease-out both}\n@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}", "Feito": "body{margin:0;font-family:Figtree,system-ui,sans-serif}\na{color:#16203A;text-decoration:none}a:hover{color:#16203A}\na:focus-visible{outline:3px solid #FFFFFF;outline-offset:2px}\na:active{transform:scale(.96)}\n@keyframes pop{from{transform:scale(.3)}}\n@keyframes cai{from{transform:translateY(-280px) rotate(-220deg);opacity:0}}\n@keyframes cresce{from{width:33.3%}}\n.pop{animation:pop .55s cubic-bezier(.3,1.6,.5,1) both}\n.cf{position:absolute;width:10px;height:14px;border-radius:3px;animation:cai 1.1s cubic-bezier(.2,.8,.3,1) both}\n@media (prefers-reduced-motion:reduce){*{animation:none!important}}", "CriarConta": "body{margin:0;font-family:Figtree,system-ui,sans-serif}\na{color:#16203A;text-decoration:none}a:hover{color:#16203A}\nbutton{font-family:inherit;cursor:pointer}\na:focus-visible,button:focus-visible{outline:3px solid #1D4FC4;outline-offset:2px}\nbutton:active,a:active{transform:scale(.97)}\n@keyframes pop{from{transform:scale(.4)}}\n.pop{animation:pop .5s cubic-bezier(.3,1.6,.5,1) both}\n@media (prefers-reduced-motion:reduce){*{animation:none!important}}", "Entrada": "body{margin:0;font-family:Figtree,system-ui,sans-serif}\na{color:#16203A;text-decoration:none}a:hover{color:#16203A}\nbutton,input{font-family:inherit}button{cursor:pointer}\na:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid #7FB0FF;outline-offset:2px}\nbutton:active,a:active{transform:scale(.97)}\n@keyframes pop{from{transform:scale(.5);opacity:0}}\n@keyframes cresce{from{width:0}}\n.pop{animation:pop .4s cubic-bezier(.3,1.5,.5,1) both}\n@media (prefers-reduced-motion:reduce){*{animation:none!important}}", "CriarGrupo": "body{margin:0;font-family:Figtree,system-ui,sans-serif}\na{color:#16203A;text-decoration:none}a:hover{color:#16203A}\nbutton,input{font-family:inherit}button{cursor:pointer}\nbutton:active,a:active{transform:scale(.96)}\na:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid #1D4FC4;outline-offset:2px}", "Convidar": "body{margin:0;font-family:Figtree,system-ui,sans-serif}\na{color:#16203A;text-decoration:none}a:hover{color:#16203A}\nbutton{font-family:inherit;cursor:pointer}\nbutton:active,a:active{transform:scale(.96)}\n@keyframes pop{from{transform:scale(.4);opacity:0}}\n.pop{transform-origin:100% 100%;animation:pop .4s cubic-bezier(.3,1.5,.5,1) both}\n@media (prefers-reduced-motion:reduce){*{animation:none!important}}\na:focus-visible,button:focus-visible{outline:3px solid #1D4FC4;outline-offset:2px}", "Ranking": "body{margin:0;font-family:Figtree,system-ui,sans-serif}\na{color:#16203A;text-decoration:none}a:hover{color:#16203A}\nbutton{font-family:inherit;cursor:pointer}\na:focus-visible,button:focus-visible{outline:3px solid #1D4FC4;outline-offset:2px}\nbutton:active,a:active{transform:scale(.94)}\n@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}", "Voce": "body{margin:0;font-family:Figtree,system-ui,sans-serif}\na{color:#16203A;text-decoration:none}a:hover{color:#16203A}\nbutton{font-family:inherit;cursor:pointer}\na:focus-visible,button:focus-visible{outline:3px solid #1D4FC4;outline-offset:2px}\nbutton:active,a:active{transform:scale(.95)}", "Painel": "body{margin:0;font-family:Figtree,system-ui,sans-serif}\na{color:#1D4FC4}a:hover{color:#16203A}\n.t{border-collapse:separate;border-spacing:0;overflow:clip;width:100%;min-width:560px;font-size:14px}\n.t th,.t td{padding:12px 10px;text-align:left;border-bottom:1px solid #E3E7EF;vertical-align:middle}\n.t thead th{font-size:12px;font-weight:700;color:#55607A}\n.t tbody tr:last-child th,.t tbody tr:last-child td{border-bottom:0}"};
+const ESTILOS = {"Main": "body{margin:0;font-family:Poppins,system-ui,sans-serif}\na{color:#670626;text-decoration:none}a:hover{color:#670626}\ninput{font-family:inherit}\na:active{transform:scale(.97)}\n@keyframes pop{from{transform:scale(0)}}\n.av span{animation:pop .45s cubic-bezier(.3,1.6,.5,1) both}\n.av span:nth-child(2){animation-delay:.08s}.av span:nth-child(3){animation-delay:.16s}.av span:nth-child(4){animation-delay:.24s}.av span:nth-child(5){animation-delay:.32s}\n@media (prefers-reduced-motion:reduce){*{animation:none!important}}\ninput:focus-visible,a:focus-visible{outline:3px solid #F08CA6;outline-offset:2px}\n.it{font-family:'Playfair Display',serif;font-style:italic;font-weight:600;letter-spacing:0;font-size:1.06em}\n.listras{background:repeating-linear-gradient(90deg,#670626 0 30px,#E8B7C2 30px 46px,#1A0A0E 46px 48px,#E8B7C2 48px 64px)}\n.listrinhas{background:repeating-linear-gradient(90deg,#670626 0 9px,#E8B7C2 9px 15px)}", "Home": "body{margin:0;font-family:Poppins,system-ui,sans-serif}\na{color:#670626;text-decoration:none}a:hover{color:#670626}\nbutton{font-family:inherit;cursor:pointer}\na:focus-visible,button:focus-visible{outline:3px solid #670626;outline-offset:2px}\nbutton:active,a:active{transform:scale(.96)}\n@keyframes pop{from{transform:scale(.4)}}\n@keyframes sobe{from{transform:translateY(70px) scale(.3);opacity:0}}\n.pop{display:inline-block;animation:pop .45s cubic-bezier(.3,1.6,.5,1) both}\n.bo{position:absolute;border-radius:50%;background:#F08CA6;animation:sobe .7s ease-out both}\n@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}\n.it{font-family:'Playfair Display',serif;font-style:italic;font-weight:600;letter-spacing:0;font-size:1.06em}\n.listras{background:repeating-linear-gradient(90deg,#670626 0 30px,#E8B7C2 30px 46px,#1A0A0E 46px 48px,#E8B7C2 48px 64px)}\n.listrinhas{background:repeating-linear-gradient(90deg,#670626 0 9px,#E8B7C2 9px 15px)}", "CheckinTreino": "body{margin:0;font-family:Poppins,system-ui,sans-serif}\na{color:#670626;text-decoration:none}a:hover{color:#670626}\nbutton{font-family:inherit;cursor:pointer}\na:focus-visible,button:focus-visible{outline:3px solid #670626;outline-offset:2px}\nbutton:active,a:active{transform:scale(.95)}\n@keyframes pop{from{transform:scale(.3)}}\n@keyframes flash{from{opacity:.95}}\n.pop{animation:pop .5s cubic-bezier(.3,1.6,.5,1) both}\n.flash{position:absolute;inset:0;border-radius:24px;background:#FFFFFF;opacity:0;pointer-events:none;animation:flash .5s ease-out both}\n@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}\n.it{font-family:'Playfair Display',serif;font-style:italic;font-weight:600;letter-spacing:0;font-size:1.06em}\n.listras{background:repeating-linear-gradient(90deg,#670626 0 30px,#E8B7C2 30px 46px,#1A0A0E 46px 48px,#E8B7C2 48px 64px)}\n.listrinhas{background:repeating-linear-gradient(90deg,#670626 0 9px,#E8B7C2 9px 15px)}", "Feito": "body{margin:0;font-family:Poppins,system-ui,sans-serif}\na{color:#670626;text-decoration:none}a:hover{color:#670626}\na:focus-visible{outline:3px solid #FFFFFF;outline-offset:2px}\na:active{transform:scale(.96)}\n@keyframes pop{from{transform:scale(.3)}}\n@keyframes cai{from{transform:translateY(-280px) rotate(-220deg);opacity:0}}\n@keyframes cresce{from{width:33.3%}}\n.pop{animation:pop .55s cubic-bezier(.3,1.6,.5,1) both}\n.cf{position:absolute;width:10px;height:14px;border-radius:3px;animation:cai 1.1s cubic-bezier(.2,.8,.3,1) both}\n@media (prefers-reduced-motion:reduce){*{animation:none!important}}\n.it{font-family:'Playfair Display',serif;font-style:italic;font-weight:600;letter-spacing:0;font-size:1.06em}\n.listras{background:repeating-linear-gradient(90deg,#670626 0 30px,#E8B7C2 30px 46px,#1A0A0E 46px 48px,#E8B7C2 48px 64px)}\n.listrinhas{background:repeating-linear-gradient(90deg,#670626 0 9px,#E8B7C2 9px 15px)}", "CriarConta": "body{margin:0;font-family:Poppins,system-ui,sans-serif}\na{color:#670626;text-decoration:none}a:hover{color:#670626}\nbutton{font-family:inherit;cursor:pointer}\na:focus-visible,button:focus-visible{outline:3px solid #670626;outline-offset:2px}\nbutton:active,a:active{transform:scale(.97)}\n@keyframes pop{from{transform:scale(.4)}}\n.pop{animation:pop .5s cubic-bezier(.3,1.6,.5,1) both}\n@media (prefers-reduced-motion:reduce){*{animation:none!important}}\n.it{font-family:'Playfair Display',serif;font-style:italic;font-weight:600;letter-spacing:0;font-size:1.06em}\n.listras{background:repeating-linear-gradient(90deg,#670626 0 30px,#E8B7C2 30px 46px,#1A0A0E 46px 48px,#E8B7C2 48px 64px)}\n.listrinhas{background:repeating-linear-gradient(90deg,#670626 0 9px,#E8B7C2 9px 15px)}", "Entrada": "body{margin:0;font-family:Poppins,system-ui,sans-serif}\na{color:#670626;text-decoration:none}a:hover{color:#670626}\nbutton,input{font-family:inherit}button{cursor:pointer}\na:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid #670626;outline-offset:2px}\nbutton:active,a:active{transform:scale(.97)}\n@keyframes pop{from{transform:scale(.5);opacity:0}}\n.pop{animation:pop .4s cubic-bezier(.3,1.5,.5,1) both}\n@media (prefers-reduced-motion:reduce){*{animation:none!important}}\n.it{font-family:'Playfair Display',serif;font-style:italic;font-weight:600;letter-spacing:0;font-size:1.06em}\n.listras{background:repeating-linear-gradient(90deg,#670626 0 30px,#E8B7C2 30px 46px,#1A0A0E 46px 48px,#E8B7C2 48px 64px)}", "CriarGrupo": "body{margin:0;font-family:Poppins,system-ui,sans-serif}\na{color:#670626;text-decoration:none}a:hover{color:#670626}\nbutton,input{font-family:inherit}button{cursor:pointer}\nbutton:active,a:active{transform:scale(.96)}\na:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid #670626;outline-offset:2px}\n.it{font-family:'Playfair Display',serif;font-style:italic;font-weight:600;letter-spacing:0;font-size:1.06em}\n.listras{background:repeating-linear-gradient(90deg,#670626 0 30px,#E8B7C2 30px 46px,#1A0A0E 46px 48px,#E8B7C2 48px 64px)}\n.listrinhas{background:repeating-linear-gradient(90deg,#670626 0 9px,#E8B7C2 9px 15px)}", "Convidar": "body{margin:0;font-family:Poppins,system-ui,sans-serif}\na{color:#670626;text-decoration:none}a:hover{color:#670626}\nbutton{font-family:inherit;cursor:pointer}\nbutton:active,a:active{transform:scale(.96)}\n@keyframes pop{from{transform:scale(.4);opacity:0}}\n.pop{transform-origin:100% 100%;animation:pop .4s cubic-bezier(.3,1.5,.5,1) both}\n@media (prefers-reduced-motion:reduce){*{animation:none!important}}\na:focus-visible,button:focus-visible{outline:3px solid #670626;outline-offset:2px}\n.it{font-family:'Playfair Display',serif;font-style:italic;font-weight:600;letter-spacing:0;font-size:1.06em}\n.listras{background:repeating-linear-gradient(90deg,#670626 0 30px,#E8B7C2 30px 46px,#1A0A0E 46px 48px,#E8B7C2 48px 64px)}\n.listrinhas{background:repeating-linear-gradient(90deg,#670626 0 9px,#E8B7C2 9px 15px)}", "Ranking": "body{margin:0;font-family:Poppins,system-ui,sans-serif}\na{color:#670626;text-decoration:none}a:hover{color:#670626}\nbutton{font-family:inherit;cursor:pointer}\na:focus-visible,button:focus-visible{outline:3px solid #670626;outline-offset:2px}\nbutton:active,a:active{transform:scale(.94)}\n@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}\n.it{font-family:'Playfair Display',serif;font-style:italic;font-weight:600;letter-spacing:0;font-size:1.06em}\n.listras{background:repeating-linear-gradient(90deg,#670626 0 30px,#E8B7C2 30px 46px,#1A0A0E 46px 48px,#E8B7C2 48px 64px)}\n.listrinhas{background:repeating-linear-gradient(90deg,#670626 0 9px,#E8B7C2 9px 15px)}", "Voce": "body{margin:0;font-family:Poppins,system-ui,sans-serif}\na{color:#670626;text-decoration:none}a:hover{color:#670626}\nbutton{font-family:inherit;cursor:pointer}\na:focus-visible,button:focus-visible{outline:3px solid #670626;outline-offset:2px}\nbutton:active,a:active{transform:scale(.95)}\n.it{font-family:'Playfair Display',serif;font-style:italic;font-weight:600;letter-spacing:0;font-size:1.06em}\n.listras{background:repeating-linear-gradient(90deg,#670626 0 30px,#E8B7C2 30px 46px,#1A0A0E 46px 48px,#E8B7C2 48px 64px)}\n.listrinhas{background:repeating-linear-gradient(90deg,#670626 0 9px,#E8B7C2 9px 15px)}", "Painel": "body{margin:0;font-family:Poppins,system-ui,sans-serif}\na{color:#E0668A}a:hover{color:#670626}\n.t{border-collapse:separate;border-spacing:0;overflow:clip;width:100%;min-width:560px;font-size:14px}\n.t th,.t td{padding:12px 10px;text-align:left;border-bottom:1px solid #F3E1E5;vertical-align:middle}\n.t thead th{font-size:12px;font-weight:700;color:#7A4A55}\n.t tbody tr:last-child th,.t tbody tr:last-child td{border-bottom:0}\n.it{font-family:'Playfair Display',serif;font-style:italic;font-weight:600;letter-spacing:0;font-size:1.06em}\n.listras{background:repeating-linear-gradient(90deg,#670626 0 30px,#E8B7C2 30px 46px,#1A0A0E 46px 48px,#E8B7C2 48px 64px)}\n.listrinhas{background:repeating-linear-gradient(90deg,#670626 0 9px,#E8B7C2 9px 15px)}"};
 const HASH = {"Main": "convite", "Home": "grupo", "CheckinTreino": "checkin", "Feito": "feito", "Ranking": "ranking", "Voce": "voce", "CriarGrupo": "criar", "Convidar": "convidar", "Painel": "painel", "Entrada": "boas-vindas", "CriarConta": "conta"};
 const NOMES = Object.keys(HASH);
 const app = { agua: false, treino: false, conta: false };
@@ -763,7 +758,7 @@ const t = 16 + (app.treino ? 1 : 0);
 const a = 13 + (app.agua ? 1 : 0);
 const meus = 4 + (app.treino ? 1 : 0) + (app.agua ? 1 : 0);
 const pos = 1 + [8, 7, 6, 2, 2].filter((p) => p > meus).length;
-const feed = [['Bia', 'treinou', 'Musculação, 06:10', '#FDE7D8'], ['Rafa', 'bebeu água', 'Hoje, 07:42', '#DCE7FD']];
+const feed = [['Bia', 'treinou', 'Musculação, 06:10', '#F1D9DE'], ['Rafa', 'bebeu água', 'Hoje, 07:42', '#FCE4EC']];
 return {
 total: t + a, treinoPts: t, aguaPts: a, faltam: 48 - t - a,
 treinoW: (t / 48 * 100).toFixed(1) + '%', aguaW: (a / 48 * 100).toFixed(1) + '%',
@@ -775,8 +770,8 @@ desfazer: () => { app.agua = false; draw(); },
 feed: feed.map((f, i) => {
 const on = !!forcas[f[0]];
 return { nome: f[0], inicial: f[0].charAt(0), verbo: f[1], detalhe: f[2], cor: f[3],
-linha: i === feed.length - 1 ? '0' : '1px solid #E3E7EF', on: on,
-rotulo: on ? 'Força enviada' : 'Dar força', bg: on ? '#16203A' : '#FFFFFF', fg: on ? '#FFFFFF' : '#16203A', bd: on ? '#16203A' : '#C5CCDA',
+linha: i === feed.length - 1 ? '0' : '1px solid #F3E1E5', on: on,
+rotulo: on ? 'Força enviada' : 'Dar força', bg: on ? '#670626' : '#FFFFFF', fg: on ? '#FFFFFF' : '#670626', bd: on ? '#670626' : '#E3C3CA',
 forca: () => this.setState({ forcas: Object.assign({}, forcas, { [f[0]]: !on }) }) };
 })
 };
@@ -798,9 +793,9 @@ const on = n[0] === atual;
 return {
 label: n[1],
 on: on,
-bg: on ? '#16203A' : '#FFFFFF',
-fg: on ? '#FFFFFF' : '#16203A',
-bd: on ? '#16203A' : '#C5CCDA',
+bg: on ? '#670626' : '#FFFFFF',
+fg: on ? '#FFFFFF' : '#670626',
+bd: on ? '#670626' : '#E3C3CA',
 pick: () => this.setState({ tipo: n[0] })
 };
 })
@@ -823,15 +818,15 @@ return {
 conta: s.passo === 1,
 lembrete: s.passo === 2,
 passoTexto: 'Passo ' + s.passo + ' de 2',
-barra2: s.passo === 2 ? '#16203A' : '#C5CCDA',
+barra2: s.passo === 2 ? '#670626' : '#E3C3CA',
 hora: s.hora,
 seguir: () => { app.conta = true; this.setState({ passo: 2 }); },
 horas: ['6h', '12h', '19h', '21h'].map((h) => ({
 rotulo: h,
 on: h === s.hora,
-bg: h === s.hora ? '#16203A' : '#FFFFFF',
-fg: h === s.hora ? '#FFFFFF' : '#16203A',
-bd: h === s.hora ? '#16203A' : '#C5CCDA',
+bg: h === s.hora ? '#670626' : '#FFFFFF',
+fg: h === s.hora ? '#FFFFFF' : '#670626',
+bd: h === s.hora ? '#670626' : '#E3C3CA',
 pick: () => this.setState({ hora: h })
 }))
 };
@@ -849,7 +844,7 @@ state = { treino: true, agua: true, dias: 4, nome: '' };
 renderVals() {
 const s = this.state || { treino: true, agua: true, dias: 4, nome: '' };
 const nome = (s.nome || '').trim();
-const cats = [['treino', 'Treino', 'Comprovado com foto tirada na hora', '#F26B1D'], ['agua', 'Água', 'Marcada com um toque, sem foto', '#1D4FC4']];
+const cats = [['treino', 'Treino', 'Comprovado com foto tirada na hora', '#670626'], ['agua', 'Água', 'Marcada com um toque, sem foto', '#E0668A']];
 const ligadas = (s.treino ? 1 : 0) + (s.agua ? 1 : 0);
 return {
 meta: 6 * s.dias * ligadas,
@@ -860,16 +855,16 @@ nome: c[1],
 prova: c[2],
 cor: c[3],
 on: !!s[c[0]],
-trilho: s[c[0]] ? '#16203A' : '#9AA4B8',
+trilho: s[c[0]] ? '#670626' : '#B88D97',
 lado: s[c[0]] ? 'flex-end' : 'flex-start',
 toggle: () => this.setState({ [c[0]]: !s[c[0]] })
 })),
 opcoes: [3, 4, 5, 6].map((n) => ({
 n: n,
 on: n === s.dias,
-bg: n === s.dias ? '#16203A' : '#FFFFFF',
-fg: n === s.dias ? '#FFFFFF' : '#16203A',
-bd: n === s.dias ? '#16203A' : '#C5CCDA',
+bg: n === s.dias ? '#670626' : '#FFFFFF',
+fg: n === s.dias ? '#FFFFFF' : '#670626',
+bd: n === s.dias ? '#670626' : '#E3C3CA',
 pick: () => this.setState({ dias: n })
 }))
 };
@@ -890,8 +885,8 @@ modos: modos.map((m) => ({
 titulo: m[1],
 detalhe: m[2],
 on: m[0] === s.modo,
-bd: m[0] === s.modo ? '#16203A' : '#FFFFFF',
-anel: m[0] === s.modo ? '7px solid #16203A' : '2px solid #9AA4B8',
+bd: m[0] === s.modo ? '#670626' : '#FFFFFF',
+anel: m[0] === s.modo ? '7px solid #670626' : '2px solid #B88D97',
 pick: () => this.setState({ modo: m[0] })
 }))
 };
@@ -902,9 +897,9 @@ state = { aba: 'geral', forcas: {} };
 renderVals() {
 const aba = (this.state && this.state.aba) || 'geral';
 const forcas = (this.state && this.state.forcas) || {};
-const gente = [['Bia', 4, 4], ['Rafa', 3, 4], ['Nicolle', 4, 2], ['Você', 2 + (app.treino ? 1 : 0), 2 + (app.agua ? 1 : 0)], ['Caio', 2, 0], ['Lu', 1, 1]];
+const gente = [['Bia', 4, 4], ['Rafa', 3, 4], ['Nicolle', 4, 2], ['Você', 2 + (app.treino ? 1 : 0), 2 + (app.agua ? 1 : 0)], ['Cami', 2, 0], ['Lu', 1, 1]];
 const max = aba === 'geral' ? 8 : 4;
-const cor = aba === 'treino' ? '#F26B1D' : aba === 'agua' ? '#1D4FC4' : '#16203A';
+const cor = aba === 'treino' ? '#670626' : aba === 'agua' ? '#E0668A' : '#670626';
 const pontos = gente.map((g) => ({ nome: g[0], pts: aba === 'treino' ? g[1] : aba === 'agua' ? g[2] : g[1] + g[2] }));
 pontos.sort((a, b) => b.pts - a.pts);
 const rotulos = [['geral', 'Geral'], ['treino', 'Treino'], ['agua', 'Água']];
@@ -914,8 +909,8 @@ regra: aba === 'geral' ? '1 de treino e 1 de água por dia' : aba === 'treino' ?
 abas: rotulos.map((r) => ({
 label: r[1],
 on: r[0] === aba,
-bg: r[0] === aba ? '#16203A' : '#FFFFFF',
-fg: r[0] === aba ? '#FFFFFF' : '#16203A',
+bg: r[0] === aba ? '#670626' : '#FFFFFF',
+fg: r[0] === aba ? '#FFFFFF' : '#670626',
 pick: () => this.setState({ aba: r[0] })
 })),
 linhas: pontos.map((p) => ({
@@ -926,13 +921,14 @@ max: max,
 pos: 1 + pontos.filter((o) => o.pts > p.pts).length,
 largura: Math.max(p.pts / max * 100, 2).toFixed(0) + '%',
 cor: cor,
-rowBg: p.nome === 'Você' ? '#FFF3E8' : 'transparent',
+rowBg: p.nome === 'Você' ? '#FBE9ED' : 'transparent',
 peso: p.nome === 'Você' ? 800 : 600,
 eu: p.nome === 'Você',
 outro: p.nome !== 'Você',
 on: !!forcas[p.nome],
-bg: forcas[p.nome] ? '#F26B1D' : '#FFFFFF',
-bd: forcas[p.nome] ? '#F26B1D' : '#C5CCDA',
+bg: forcas[p.nome] ? '#670626' : '#FFFFFF',
+fg: forcas[p.nome] ? '#FFFFFF' : '#670626',
+bd: forcas[p.nome] ? '#670626' : '#E3C3CA',
 forca: () => this.setState({ forcas: Object.assign({}, forcas, { [p.nome]: !forcas[p.nome] }) })
 }))
 };
@@ -959,13 +955,13 @@ const dias = w[1].split('');
 const ativos = dias.filter((c) => c === 'b' || c === 't' || c === 'a').length;
 return {
 rotulo: w[0],
-faixa: k === i ? '#D3DBEA' : 'transparent',
+faixa: k === i ? '#F3D3DA' : 'transparent',
 total: ativos + (ativos === 1 ? ' dia' : ' dias'),
 dias: dias.map((c) => ({
 fundo: c === '.' ? 'transparent' : '#FFFFFF',
-borda: c === '.' ? '1px dashed #9AA4B8' : '0',
-t: c === 'b' || c === 't' ? '#F26B1D' : c === '.' ? 'transparent' : '#DDE2EC',
-a: c === 'b' || c === 'a' ? '#1D4FC4' : c === '.' ? 'transparent' : '#DDE2EC'
+borda: c === '.' ? '1px dashed #B88D97' : '0',
+t: c === 'b' || c === 't' ? '#670626' : c === '.' ? 'transparent' : '#F1DDE2',
+a: c === 'b' || c === 'a' ? '#E0668A' : c === '.' ? 'transparent' : '#F1DDE2'
 }))
 };
 })

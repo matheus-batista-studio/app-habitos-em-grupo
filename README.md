@@ -1,6 +1,6 @@
 # App de hábitos em grupo
 
-Protótipo da primeira versão de um app em que grupos de amigos somam treinos e hábitos para bater uma meta semanal juntos. Nome provisório nas telas: **junto**.
+Protótipo da primeira versão de um app em que grupos de amigas somam treinos e hábitos para bater uma meta semanal juntas. É uma comunidade feminina. Nome provisório nas telas: **juntas**.
 
 Fase atual: protótipo navegável, sem código de app ainda.
 
@@ -52,7 +52,8 @@ Fica para depois: salas abertas com desconhecidos, alimentação e sono, integra
 
 ## Decisões ainda em aberto
 
-- Nome e identidade visual (o visual atual é uma primeira proposta)
+- Nome definitivo (o provisório é "juntas")
+- Identidade visual: listras cherry `#670626` e blush `#E8B7C2`, Poppins nos textos e Playfair Display itálica nas palavras de destaque
 - Entrada sem senha, com conta criada depois do primeiro check-in
 - Fórmula da meta do grupo: pessoas × dias ativos × categorias
 - "Dar força" a outra pessoa, que entrou para deixar as telas mais divertidas
@@ -61,7 +62,7 @@ Fica para depois: salas abertas com desconhecidos, alimentação e sono, integra
 ## Limites do protótipo
 
 - Pessoas, grupos e números são de exemplo.
-- Cada tela guarda o próprio estado: o que se faz em uma não aparece nas outras.
+- No canvas, cada tela guarda o próprio estado; no link navegável as telas conversam entre si.
 - A câmera e o envio pelo WhatsApp são simulados.
 
 ## Sucesso da primeira versão

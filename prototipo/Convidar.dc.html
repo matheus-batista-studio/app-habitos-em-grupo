@@ -8,51 +8,54 @@
 <body>
 <x-dc>
 <helmet>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@1,500;1,600;1,700&display=swap" rel="stylesheet">
 <style>
-body{margin:0;font-family:Figtree,system-ui,sans-serif}
-a{color:#16203A;text-decoration:none}a:hover{color:#16203A}
+body{margin:0;font-family:Poppins,system-ui,sans-serif}
+a{color:#670626;text-decoration:none}a:hover{color:#670626}
 button{font-family:inherit;cursor:pointer}
 button:active,a:active{transform:scale(.96)}
 @keyframes pop{from{transform:scale(.4);opacity:0}}
 .pop{transform-origin:100% 100%;animation:pop .4s cubic-bezier(.3,1.5,.5,1) both}
 @media (prefers-reduced-motion:reduce){*{animation:none!important}}
-a:focus-visible,button:focus-visible{outline:3px solid #1D4FC4;outline-offset:2px}
+a:focus-visible,button:focus-visible{outline:3px solid #670626;outline-offset:2px}
+.it{font-family:'Playfair Display',serif;font-style:italic;font-weight:600;letter-spacing:0;font-size:1.06em}
+.listras{background:repeating-linear-gradient(90deg,#670626 0 30px,#E8B7C2 30px 46px,#1A0A0E 46px 48px,#E8B7C2 48px 64px)}
+.listrinhas{background:repeating-linear-gradient(90deg,#670626 0 9px,#E8B7C2 9px 15px)}
 </style>
 </helmet>
-<div style="width: 390px; height: 844px; box-sizing: border-box; background: #EDF0F5; color: #16203A; display: flex; flex-direction: column; padding: 12px 20px 28px; gap: 20px">
+<div style="width: 390px; height: 844px; box-sizing: border-box; background: #FCF3F4; color: #670626; display: flex; flex-direction: column; padding: 12px 20px 28px; gap: 20px">
 <header style="display: flex; align-items: center; gap: 8px">
 <a href="Home.dc.html" aria-label="Voltar ao grupo" style="width: 44px; height: 44px; margin-left: -10px; display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"></path></svg></a>
-<h1 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 24px; letter-spacing: -0.02em">Convidar</h1>
+<h1 style="margin: 0; font-family: Poppins, sans-serif; font-weight: 800; font-size: 24px; letter-spacing: -0.02em">Convidar <em class="it">amigas</em></h1>
 </header>
-<section style="background: #16203A; color: #FFFFFF; border-radius: 24px; padding: 24px 20px; display: flex; flex-direction: column; gap: 10px">
-<p style="margin: 0; font-size: 14px; font-weight: 600; color: #B8C2D9">Código da Turma das 6h</p>
-<p style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 44px; line-height: 1; letter-spacing: 0.04em">T6H 482</p>
-<p style="margin: 0; font-size: 14px; color: #B8C2D9; overflow-wrap: anywhere">[SEU DOMÍNIO]/g/t6h482</p>
+<section style="background: #670626; color: #FFFFFF; border-radius: 24px; padding: 24px 20px; display: flex; flex-direction: column; gap: 10px">
+<p style="margin: 0; font-size: 14px; font-weight: 600; color: #F3CFD6">Código da Turma das 6h</p>
+<p style="margin: 0; font-family: Poppins, sans-serif; font-weight: 800; font-size: 44px; line-height: 1; letter-spacing: 0.04em">T6H 482</p>
+<p style="margin: 0; font-size: 14px; color: #F3CFD6; overflow-wrap: anywhere">[SEU DOMÍNIO]/g/t6h482</p>
 </section>
 <div style="display: flex; flex-direction: column; gap: 10px">
-<button type="button" onClick="{{ copiar }}" style="min-height: 56px; border: 0; border-radius: 16px; background: #F26B1D; color: #16203A; font-weight: 700; font-size: 17px">{{ rotuloCopiar }}</button>
-<button type="button" onClick="{{ zap }}" style="min-height: 52px; border: 2px solid #16203A; border-radius: 16px; background: transparent; color: #16203A; font-weight: 700; font-size: 16px">Enviar pelo WhatsApp</button>
+<button type="button" onClick="{{ copiar }}" style="min-height: 56px; border: 0; border-radius: 16px; background: #670626; color: #FFFFFF; font-weight: 700; font-size: 17px">{{ rotuloCopiar }}</button>
+<button type="button" onClick="{{ zap }}" style="min-height: 52px; border: 2px solid #670626; border-radius: 16px; background: transparent; color: #670626; font-weight: 700; font-size: 16px">Enviar pelo WhatsApp</button>
 </div>
 <section style="display: flex; flex-direction: column; gap: 8px">
 <h2 style="margin: 0; font-size: 15px; font-weight: 700">Quem pode entrar</h2>
 <sc-for list="{{ modos }}" as="m" hint-placeholder-count="2">
-<button type="button" aria-pressed="{{ m.on }}" onClick="{{ m.pick }}" style="display: flex; align-items: center; gap: 12px; min-height: 64px; padding: 0 16px; border-radius: 18px; background: #FFFFFF; color: #16203A; text-align: left; border: 2px solid {{ m.bd }}">
+<button type="button" aria-pressed="{{ m.on }}" onClick="{{ m.pick }}" style="display: flex; align-items: center; gap: 12px; min-height: 64px; padding: 0 16px; border-radius: 18px; background: #FFFFFF; color: #670626; text-align: left; border: 2px solid {{ m.bd }}">
 <span aria-hidden="true" style="width: 22px; height: 22px; flex: none; box-sizing: border-box; border-radius: 50%; border: {{ m.anel }}"></span>
 <span style="display: flex; flex-direction: column; gap: 2px">
 <strong style="font-size: 15px">{{ m.titulo }}</strong>
-<span style="font-size: 13px; color: #55607A">{{ m.detalhe }}</span>
+<span style="font-size: 13px; color: #7A4A55">{{ m.detalhe }}</span>
 </span>
 </button>
 </sc-for>
 </section>
 <sc-if value="{{ semPrevia }}" hint-placeholder-val="{{ true }}">
-<p style="margin: 0; font-size: 13px; line-height: 1.45; color: #55607A">Comece com gente que você já conhece. Quem entra pelo link faz o primeiro check-in sem criar senha.</p>
+<p style="margin: 0; font-size: 13px; line-height: 1.45; color: #7A4A55">Comece pelas amigas que você já conhece. Quem entra pelo link faz o primeiro check-in sem criar senha.</p>
 </sc-if>
 <sc-if value="{{ previa }}" hint-placeholder-val="{{ false }}">
-<div class="pop" style="align-self: flex-end; max-width: 290px; background: #D8F5D0; color: #16203A; border-radius: 16px 16px 4px 16px; padding: 10px 14px; font-size: 14px; line-height: 1.4; overflow-wrap: anywhere"><span style="display: block; font-size: 11px; font-weight: 700; color: #2F5228">Prévia da mensagem</span>Bora treinar junto? Entra na Turma das 6h, é rapidinho: [SEU DOMÍNIO]/g/t6h482</div>
+<div class="pop" style="align-self: flex-end; max-width: 290px; background: #D8F5D0; color: #670626; border-radius: 16px 16px 4px 16px; padding: 10px 14px; font-size: 14px; line-height: 1.4; overflow-wrap: anywhere"><span style="display: block; font-size: 11px; font-weight: 700; color: #2F5228">Prévia da mensagem</span>Bora treinar junto? Entra na Turma das 6h, é rapidinho: [SEU DOMÍNIO]/g/t6h482</div>
 </sc-if>
-<a href="Home.dc.html" style="margin-top: auto; display: flex; align-items: center; justify-content: center; min-height: 56px; border-radius: 16px; background: #16203A; color: #FFFFFF; font-weight: 700; font-size: 17px">Ir para o grupo</a>
+<a href="Home.dc.html" style="margin-top: auto; display: flex; align-items: center; justify-content: center; min-height: 56px; border-radius: 16px; background: #670626; color: #FFFFFF; font-weight: 700; font-size: 17px">Ir para o grupo</a>
 </div>
 </x-dc>
 <script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
@@ -71,8 +74,8 @@ modos: modos.map((m) => ({
 titulo: m[1],
 detalhe: m[2],
 on: m[0] === s.modo,
-bd: m[0] === s.modo ? '#16203A' : '#FFFFFF',
-anel: m[0] === s.modo ? '7px solid #16203A' : '2px solid #9AA4B8',
+bd: m[0] === s.modo ? '#670626' : '#FFFFFF',
+anel: m[0] === s.modo ? '7px solid #670626' : '2px solid #B88D97',
 pick: () => this.setState({ modo: m[0] })
 }))
 };

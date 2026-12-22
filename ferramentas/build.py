@@ -22,7 +22,7 @@ const t = 16 + (app.treino ? 1 : 0);
 const a = 13 + (app.agua ? 1 : 0);
 const meus = 4 + (app.treino ? 1 : 0) + (app.agua ? 1 : 0);
 const pos = 1 + [8, 7, 6, 2, 2].filter((p) => p > meus).length;
-const feed = [['Bia', 'treinou', 'Musculação, 06:10', '#FDE7D8'], ['Rafa', 'bebeu água', 'Hoje, 07:42', '#DCE7FD']];
+const feed = [['Bia', 'treinou', 'Musculação, 06:10', '#F1D9DE'], ['Rafa', 'bebeu água', 'Hoje, 07:42', '#FCE4EC']];
 return {
 total: t + a, treinoPts: t, aguaPts: a, faltam: 48 - t - a,
 treinoW: (t / 48 * 100).toFixed(1) + '%', aguaW: (a / 48 * 100).toFixed(1) + '%',
@@ -34,8 +34,8 @@ desfazer: () => { app.agua = false; draw(); },
 feed: feed.map((f, i) => {
 const on = !!forcas[f[0]];
 return { nome: f[0], inicial: f[0].charAt(0), verbo: f[1], detalhe: f[2], cor: f[3],
-linha: i === feed.length - 1 ? '0' : '1px solid #E3E7EF', on: on,
-rotulo: on ? 'Força enviada' : 'Dar força', bg: on ? '#16203A' : '#FFFFFF', fg: on ? '#FFFFFF' : '#16203A', bd: on ? '#16203A' : '#C5CCDA',
+linha: i === feed.length - 1 ? '0' : '1px solid #F3E1E5', on: on,
+rotulo: on ? 'Força enviada' : 'Dar força', bg: on ? '#670626' : '#FFFFFF', fg: on ? '#FFFFFF' : '#670626', bd: on ? '#670626' : '#E3C3CA',
 forca: () => this.setState({ forcas: Object.assign({}, forcas, { [f[0]]: !on }) }) };
 })
 };
@@ -58,7 +58,7 @@ for n in NAMES:
     body = re.search(r'</helmet>(.*?)</x-dc>', s, re.S).group(1).strip()
     js = re.search(r'<script type="text/x-dc"[^>]*>(.*?)</script>', s, re.S).group(1).strip()
     if n == 'Home':
-        body = rep(body, '<div style="width: 33.3%; background: #FF8A3D"></div>', '<div style="width: {{treinoW}}; background: #FF8A3D"></div>')
+        body = rep(body, '<div style="width: 33.3%; background: #FFFFFF"></div>', '<div style="width: {{treinoW}}; background: #FFFFFF"></div>')
         body = rep(body, 'Treino 16 pontos', 'Treino {{treinoPts}} pontos')
         body = rep(body, '</span>Treino 16</span>', '</span>Treino {{treinoPts}}</span>')
         body = rep(body, 'Bora? Falta o de hoje', '{{treinoMsg}}')
@@ -67,7 +67,7 @@ for n in NAMES:
     elif n == 'Feito':
         body = rep(body, '">30 <span', '">{{total}} <span')
         body = rep(body, 'Treino 17 pontos, água 13 pontos', 'Treino 17 pontos, água {{aguaPts}} pontos')
-        body = rep(body, '<div style="width: 27.1%; background: #7FB0FF"></div>', '<div style="width: {{aguaW}}; background: #7FB0FF"></div>')
+        body = rep(body, '<div style="width: 27.1%; background: #F08CA6"></div>', '<div style="width: {{aguaW}}; background: #F08CA6"></div>')
         body = rep(body, 'Faltam 18 pontos', 'Faltam {{faltam}} pontos')
         body = rep(body, '<a href="CriarConta.dc.html"', '<a href="{{ ir1 }}"')
         body = rep(body, '>Guardar meus pontos</a>', '>{{ rot1 }}</a>')

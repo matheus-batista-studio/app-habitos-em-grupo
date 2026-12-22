@@ -8,68 +8,72 @@
 <body>
 <x-dc>
 <helmet>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@1,500;1,600;1,700&display=swap" rel="stylesheet">
 <style>
-body{margin:0;font-family:Figtree,system-ui,sans-serif}
-a{color:#16203A;text-decoration:none}a:hover{color:#16203A}
+body{margin:0;font-family:Poppins,system-ui,sans-serif}
+a{color:#670626;text-decoration:none}a:hover{color:#670626}
 button{font-family:inherit;cursor:pointer}
-a:focus-visible,button:focus-visible{outline:3px solid #1D4FC4;outline-offset:2px}
+a:focus-visible,button:focus-visible{outline:3px solid #670626;outline-offset:2px}
 button:active,a:active{transform:scale(.96)}
 @keyframes pop{from{transform:scale(.4)}}
 @keyframes sobe{from{transform:translateY(70px) scale(.3);opacity:0}}
 .pop{display:inline-block;animation:pop .45s cubic-bezier(.3,1.6,.5,1) both}
-.bo{position:absolute;border-radius:50%;background:#7FB0FF;animation:sobe .7s ease-out both}
+.bo{position:absolute;border-radius:50%;background:#F08CA6;animation:sobe .7s ease-out both}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.it{font-family:'Playfair Display',serif;font-style:italic;font-weight:600;letter-spacing:0;font-size:1.06em}
+.listras{background:repeating-linear-gradient(90deg,#670626 0 30px,#E8B7C2 30px 46px,#1A0A0E 46px 48px,#E8B7C2 48px 64px)}
+.listrinhas{background:repeating-linear-gradient(90deg,#670626 0 9px,#E8B7C2 9px 15px)}
 </style>
 </helmet>
-<div style="width: 390px; height: 844px; box-sizing: border-box; background: #EDF0F5; color: #16203A; display: flex; flex-direction: column">
+<div style="width: 390px; height: 844px; box-sizing: border-box; background: #FCF3F4; color: #670626; display: flex; flex-direction: column">
 <header style="padding: 18px 20px 0; display: flex; align-items: center; justify-content: space-between">
 <div style="display: flex; flex-direction: column; gap: 2px">
-<p style="margin: 0; font-size: 13px; font-weight: 600; color: #55607A">Seu grupo, 6 pessoas</p>
-<h1 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 26px; letter-spacing: -0.02em">Turma das 6h</h1>
+<p style="margin: 0; font-size: 13px; font-weight: 600; color: #7A4A55">Seu grupo, 6 pessoas</p>
+<h1 style="margin: 0; font-family: Poppins, sans-serif; font-weight: 800; font-size: 26px; letter-spacing: -0.02em">Turma das 6h</h1>
 </div>
 <a href="Convidar.dc.html" aria-label="Convidar pessoas" style="width: 44px; height: 44px; border-radius: 50%; background: #FFFFFF; display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="8" r="3.5"></circle><path d="M3 20c0-3.600 3-6 7-6 1.500 0 2.800.3 3.900.9"></path><path d="M18 14v6M15 17h6"></path></svg></a>
 </header>
 <main style="padding: 14px 20px; display: flex; flex-direction: column; gap: 14px; flex: 1">
-<section style="background: #16203A; color: #FFFFFF; border-radius: 24px; padding: 18px 20px; display: flex; flex-direction: column; gap: 12px">
+<section style="background: #670626; color: #FFFFFF; border-radius: 24px; padding: 18px 20px; overflow: hidden; display: flex; flex-direction: column; gap: 12px">
+<div aria-hidden="true" class="listras" style="height: 20px; margin: -18px -20px 0"></div>
 <div style="display: flex; justify-content: space-between; align-items: center; min-height: 24px">
-<h2 style="margin: 0; font-size: 15px; font-weight: 600; color: #B8C2D9">Meta do grupo nesta semana</h2>
-<sc-if value="{{ pending }}" hint-placeholder-val="{{ true }}"><span style="font-size: 13px; color: #B8C2D9">até domingo</span></sc-if>
-<sc-if value="{{ done }}" hint-placeholder-val="{{ false }}"><span class="pop" style="font-size: 12px; font-weight: 800; padding: 4px 10px; border-radius: 12px; background: #7FB0FF; color: #16203A">+1 agora</span></sc-if>
+<h2 style="margin: 0; font-size: 14px; font-weight: 600; color: #F3CFD6; white-space: nowrap">Meta do grupo nesta semana</h2>
+<sc-if value="{{ pending }}" hint-placeholder-val="{{ true }}"><span style="font-size: 12px; color: #F3CFD6; white-space: nowrap">até domingo</span></sc-if>
+<sc-if value="{{ done }}" hint-placeholder-val="{{ false }}"><span class="pop" style="font-size: 12px; font-weight: 800; padding: 4px 10px; border-radius: 12px; background: #F08CA6; color: #670626">+1 agora</span></sc-if>
 </div>
-<p style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 56px; line-height: 1; letter-spacing: -0.03em"><sc-if value="{{ pending }}" hint-placeholder-val="{{ true }}"><span>{{ total }}</span></sc-if><sc-if value="{{ done }}" hint-placeholder-val="{{ false }}"><span class="pop">{{ total }}</span></sc-if> <span style="font-size: 20px; font-weight: 500; letter-spacing: 0; color: #B8C2D9">de 48 pontos</span></p>
+<p style="margin: 0; font-family: Poppins, sans-serif; font-weight: 800; font-size: 56px; line-height: 1; letter-spacing: -0.03em"><sc-if value="{{ pending }}" hint-placeholder-val="{{ true }}"><span>{{ total }}</span></sc-if><sc-if value="{{ done }}" hint-placeholder-val="{{ false }}"><span class="pop">{{ total }}</span></sc-if> <span style="font-size: 20px; font-weight: 500; letter-spacing: 0; color: #F3CFD6">de 48 pontos</span></p>
 <div role="img" aria-label="Treino 16 pontos, água {{aguaPts}} pontos, meta de 48" style="display: flex; height: 14px; border-radius: 7px; overflow: hidden; background: rgba(255,255,255,0.16)">
-<div style="width: 33.3%; background: #FF8A3D"></div>
-<div style="width: {{aguaW}}; background: #7FB0FF; transition: width 500ms cubic-bezier(.3,1.4,.5,1)"></div>
+<div style="width: 33.3%; background: #FFFFFF"></div>
+<div style="width: {{aguaW}}; background: #F08CA6; transition: width 500ms cubic-bezier(.3,1.4,.5,1)"></div>
 </div>
 <div style="display: flex; align-items: center; gap: 14px; font-size: 13px">
-<span style="display: flex; align-items: center; gap: 6px"><span style="width: 10px; height: 10px; border-radius: 3px; background: #FF8A3D"></span>Treino 16</span>
-<span style="display: flex; align-items: center; gap: 6px"><span style="width: 10px; height: 10px; border-radius: 50%; background: #7FB0FF"></span>Água {{aguaPts}}</span>
-<span style="margin-left: auto; color: #B8C2D9">Faltam {{faltam}}</span>
+<span style="display: flex; align-items: center; gap: 6px"><span style="width: 10px; height: 10px; border-radius: 3px; background: #FFFFFF"></span>Treino 16</span>
+<span style="display: flex; align-items: center; gap: 6px"><span style="width: 10px; height: 10px; border-radius: 50%; background: #F08CA6"></span>Água {{aguaPts}}</span>
+<span style="margin-left: auto; color: #F3CFD6">Faltam {{faltam}}</span>
 </div>
 </section>
 <section style="display: flex; flex-direction: column; gap: 8px">
 <h2 style="margin: 0; font-size: 16px; font-weight: 700">Seu dia</h2>
 <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px">
 <div style="background: #FFFFFF; border-radius: 20px; padding: 14px; display: flex; flex-direction: column; gap: 6px">
-<span style="width: 36px; height: 36px; border-radius: 10px; background: #FDE7D8; color: #B4410B; display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 9v6M6 6v12M18 6v12M21 9v6M6 12h12"></path></svg></span>
+<span style="width: 36px; height: 36px; border-radius: 10px; background: #F1D9DE; color: #670626; display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 9v6M6 6v12M18 6v12M21 9v6M6 12h12"></path></svg></span>
 <strong style="font-size: 16px">Treino</strong>
-<span style="font-size: 13px; line-height: 1.3; color: #55607A; min-height: 34px">Bora? Falta o de hoje</span>
-<a href="CheckinTreino.dc.html" style="display: flex; align-items: center; justify-content: center; min-height: 44px; border-radius: 12px; background: #F26B1D; color: #16203A; font-weight: 700; font-size: 14px; text-align: center">Registrar com foto</a>
+<span style="font-size: 13px; line-height: 1.3; color: #7A4A55; min-height: 34px">Bora? Falta o de hoje</span>
+<a href="CheckinTreino.dc.html" style="display: flex; align-items: center; justify-content: center; min-height: 44px; border-radius: 12px; background: #670626; color: #FFFFFF; font-weight: 700; font-size: 13px; text-align: center; white-space: nowrap">Registrar com foto</a>
 </div>
 <div style="position: relative; overflow: hidden; background: #FFFFFF; border-radius: 20px; padding: 14px; display: flex; flex-direction: column; gap: 6px">
-<span style="width: 36px; height: 36px; border-radius: 10px; background: #DCE7FD; color: #1D4FC4; display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3s6 6.500 6 11a6 6 0 0 1-12 0c0-4.500 6-11 6-11z"></path></svg></span>
+<span style="width: 36px; height: 36px; border-radius: 10px; background: #FCE4EC; color: #B02A5B; display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3s6 6.500 6 11a6 6 0 0 1-12 0c0-4.500 6-11 6-11z"></path></svg></span>
 <strong style="font-size: 16px">Água</strong>
 <sc-if value="{{ pending }}" hint-placeholder-val="{{ true }}">
-<span style="font-size: 13px; line-height: 1.3; color: #55607A; min-height: 34px">Um toque e pronto</span>
-<button type="button" onClick="{{ beber }}" style="min-height: 44px; border: 0; border-radius: 12px; background: #1D4FC4; color: #FFFFFF; font-weight: 700; font-size: 14px">Bebi minha água</button>
+<span style="font-size: 13px; line-height: 1.3; color: #7A4A55; min-height: 34px">Um toque e pronto</span>
+<button type="button" onClick="{{ beber }}" style="min-height: 44px; border: 0; border-radius: 12px; background: #E8B7C2; color: #670626; font-weight: 700; font-size: 13px; white-space: nowrap">Bebi minha água</button>
 </sc-if>
 <sc-if value="{{ done }}" hint-placeholder-val="{{ false }}">
 <span aria-hidden="true" class="bo" style="right: 16px; top: 14px; width: 14px; height: 14px"></span>
 <span aria-hidden="true" class="bo" style="right: 38px; top: 26px; width: 8px; height: 8px; animation-delay: .12s"></span>
 <span aria-hidden="true" class="bo" style="right: 22px; top: 40px; width: 10px; height: 10px; animation-delay: .22s"></span>
-<span style="font-size: 13px; line-height: 1.3; color: #1D4FC4; font-weight: 700; min-height: 34px">Hidratou! +1 para o grupo</span>
-<button type="button" onClick="{{ desfazer }}" style="min-height: 44px; border: 2px solid #C5CCDA; border-radius: 12px; background: #FFFFFF; color: #16203A; font-weight: 700; font-size: 14px">Desfazer</button>
+<span style="font-size: 13px; line-height: 1.3; color: #B02A5B; font-weight: 700; min-height: 34px">Hidratou! +1 para o grupo</span>
+<button type="button" onClick="{{ desfazer }}" style="min-height: 44px; border: 2px solid #E3C3CA; border-radius: 12px; background: #FFFFFF; color: #670626; font-weight: 700; font-size: 14px">Desfazer</button>
 </sc-if>
 </div>
 </div>
@@ -79,19 +83,19 @@ button:active,a:active{transform:scale(.96)}
 <div style="background: #FFFFFF; border-radius: 20px; padding: 2px 14px; display: flex; flex-direction: column">
 <sc-for list="{{ feed }}" as="f" hint-placeholder-count="2">
 <div style="display: flex; align-items: center; gap: 10px; min-height: 58px; border-bottom: {{ f.linha }}">
-<span aria-hidden="true" style="width: 32px; height: 32px; flex: none; border-radius: 50%; background: {{ f.cor }}; color: #16203A; font-weight: 700; font-size: 13px; display: flex; align-items: center; justify-content: center">{{ f.inicial }}</span>
-<span style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 1px; font-size: 14px"><span><strong>{{ f.nome }}</strong> {{ f.verbo }}</span><span style="font-size: 12px; color: #55607A">{{ f.detalhe }}</span></span>
+<span aria-hidden="true" style="width: 32px; height: 32px; flex: none; border-radius: 50%; background: {{ f.cor }}; color: #670626; font-weight: 700; font-size: 13px; display: flex; align-items: center; justify-content: center">{{ f.inicial }}</span>
+<span style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 1px; font-size: 14px"><span><strong>{{ f.nome }}</strong> {{ f.verbo }}</span><span style="font-size: 12px; color: #7A4A55">{{ f.detalhe }}</span></span>
 <button type="button" aria-pressed="{{ f.on }}" onClick="{{ f.forca }}" style="min-height: 44px; padding: 0 12px; border-radius: 22px; font-size: 13px; font-weight: 700; white-space: nowrap; background: {{ f.bg }}; color: {{ f.fg }}; border: 2px solid {{ f.bd }}">{{ f.rotulo }}</button>
 </div>
 </sc-for>
 </div>
 </section>
-<a href="Ranking.dc.html" style="display: flex; align-items: center; justify-content: space-between; min-height: 44px; padding: 0 16px; border-radius: 16px; border: 1px solid #C5CCDA; font-size: 14px; font-weight: 600">Você está em 4º na semana<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"></path></svg></a>
+<a href="Ranking.dc.html" style="display: flex; align-items: center; justify-content: space-between; min-height: 44px; padding: 0 16px; border-radius: 16px; border: 1px solid #E3C3CA; font-size: 14px; font-weight: 600">Você está em 4º na semana<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"></path></svg></a>
 </main>
-<nav aria-label="Principal" style="display: flex; background: #FFFFFF; border-top: 1px solid #DDE2EC; padding: 6px 12px 16px">
-<a href="Home.dc.html" aria-current="page" style="flex: 1; display: flex; flex-direction: column; align-items: center; gap: 3px; padding: 6px 0; min-height: 44px; font-size: 12px; font-weight: 700; color: #16203A"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"></circle><path d="M2.500 20c0-3.600 2.900-6 6.500-6s6.500 2.400 6.500 6"></path><path d="M16 5a3.500 3.500 0 0 1 0 6.500M18 14.500c2.200.7 3.500 2.600 3.500 5.500"></path></svg>Grupo</a>
-<a href="Ranking.dc.html" style="flex: 1; display: flex; flex-direction: column; align-items: center; gap: 3px; padding: 6px 0; min-height: 44px; font-size: 12px; font-weight: 600; color: #55607A"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 20V11M12 20V4M19 20v-6"></path></svg>Ranking</a>
-<a href="Voce.dc.html" style="flex: 1; display: flex; flex-direction: column; align-items: center; gap: 3px; padding: 6px 0; min-height: 44px; font-size: 12px; font-weight: 600; color: #55607A"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"></circle><path d="M4 21c0-4 3.600-7 8-7s8 3 8 7"></path></svg>Você</a>
+<nav aria-label="Principal" style="display: flex; background: #FFFFFF; border-top: 1px solid #F1DDE2; padding: 6px 12px 16px">
+<a href="Home.dc.html" aria-current="page" style="flex: 1; display: flex; flex-direction: column; align-items: center; gap: 3px; padding: 6px 0; min-height: 44px; font-size: 12px; font-weight: 700; color: #670626"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"></circle><path d="M2.500 20c0-3.600 2.900-6 6.500-6s6.500 2.400 6.500 6"></path><path d="M16 5a3.500 3.500 0 0 1 0 6.500M18 14.500c2.200.7 3.500 2.600 3.500 5.500"></path></svg>Grupo</a>
+<a href="Ranking.dc.html" style="flex: 1; display: flex; flex-direction: column; align-items: center; gap: 3px; padding: 6px 0; min-height: 44px; font-size: 12px; font-weight: 600; color: #7A4A55"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 20V11M12 20V4M19 20v-6"></path></svg>Ranking</a>
+<a href="Voce.dc.html" style="flex: 1; display: flex; flex-direction: column; align-items: center; gap: 3px; padding: 6px 0; min-height: 44px; font-size: 12px; font-weight: 600; color: #7A4A55"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"></circle><path d="M4 21c0-4 3.600-7 8-7s8 3 8 7"></path></svg>Você</a>
 </nav>
 </div>
 </x-dc>
@@ -103,7 +107,7 @@ const s = this.state || {};
 const done = !!s.agua;
 const forcas = s.forcas || {};
 const agua = done ? 14 : 13;
-const feed = [['Bia', 'treinou', 'Musculação, 06:10', '#FDE7D8'], ['Rafa', 'bebeu água', 'Hoje, 07:42', '#DCE7FD']];
+const feed = [['Bia', 'treinou', 'Musculação, 06:10', '#F1D9DE'], ['Rafa', 'bebeu água', 'Hoje, 07:42', '#FCE4EC']];
 return {
 total: 16 + agua,
 aguaPts: agua,
@@ -121,12 +125,12 @@ inicial: f[0].charAt(0),
 verbo: f[1],
 detalhe: f[2],
 cor: f[3],
-linha: i === feed.length - 1 ? '0' : '1px solid #E3E7EF',
+linha: i === feed.length - 1 ? '0' : '1px solid #F3E1E5',
 on: on,
 rotulo: on ? 'Força enviada' : 'Dar força',
-bg: on ? '#16203A' : '#FFFFFF',
-fg: on ? '#FFFFFF' : '#16203A',
-bd: on ? '#16203A' : '#C5CCDA',
+bg: on ? '#670626' : '#FFFFFF',
+fg: on ? '#FFFFFF' : '#670626',
+bd: on ? '#670626' : '#E3C3CA',
 forca: () => this.setState({ forcas: Object.assign({}, forcas, { [f[0]]: !on }) })
 };
 })
