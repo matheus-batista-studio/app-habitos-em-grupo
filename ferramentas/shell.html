@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>junto, protótipo navegável</title>
+<meta name="robots" content="noindex">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+html,body{height:100%;margin:0}
+body{background:#0E1526;overflow:hidden}
+#barra{position:fixed;top:0;left:0;right:0;height:44px;z-index:5;box-sizing:border-box;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:0 12px;background:#0E1526;color:#B8C2D9;font:600 13px Figtree,system-ui,sans-serif}
+#barra button,#menu button{font:700 14px Figtree,system-ui,sans-serif;cursor:pointer}
+#abrir{min-height:36px;padding:0 14px;border-radius:18px;border:2px solid #B8C2D9;background:transparent;color:#FFFFFF}
+#palco{position:absolute;top:44px;left:0;right:0;bottom:0;display:flex;justify-content:center;align-items:flex-start;overflow:hidden}
+#tela{width:390px;height:844px;flex:none;transform-origin:top center;overflow:hidden;border-radius:28px;background:#EDF0F5}
+body.pagina #palco{display:block;overflow:auto}
+body.pagina #tela{width:auto;height:auto;transform:none!important;border-radius:0}
+#menu{position:fixed;top:44px;left:0;right:0;bottom:0;z-index:6;display:none;flex-direction:column;gap:8px;padding:16px;box-sizing:border-box;overflow:auto;background:#0E1526}
+#menu.aberto{display:flex}
+#menu button{min-height:48px;padding:0 16px;border-radius:14px;border:0;background:#1F2B4A;color:#FFFFFF;text-align:left}
+#menu button.atual{background:#F26B1D;color:#16203A}
+#menu button#zerar{margin-top:8px;background:transparent;border:2px solid #B8C2D9;text-align:center}
+#barra button:focus-visible,#menu button:focus-visible{outline:3px solid #7FB0FF;outline-offset:2px}
+</style>
+<style id="css-tela"></style>
+</head>
+<body>
+<div id="barra"><span>Protótipo com dados de exemplo</span><button type="button" id="abrir" aria-expanded="false" aria-controls="menu">Telas</button></div>
+<div id="palco"><div id="tela"></div></div>
+<nav id="menu" aria-label="Telas do protótipo">
+/*MENU*/
+<button type="button" id="zerar">Recomeçar do zero</button>
+</nav>
+<!--TEMPLATES-->
+<script>
+const ESTILOS = /*STYLES*/;
+const HASH = /*HASH*/;
+const NOMES = Object.keys(HASH);
+const app = { agua: false, treino: false };
+const comps = {};
+let atual = 'Main';
+let vistos = new Set();
+const tela = document.getElementById('tela');
+const palco = document.getElementById('palco');
+const menu = document.getElementById('menu');
+const abrir = document.getElementById('abrir');
+const cssTela = document.getElementById('css-tela');
+
+class DCLogic {
+  constructor() { this.props = {}; }
+  setState(p) { this.state = Object.assign({}, this.state, p); draw(); }
+  forceUpdate() { draw(); }
+}
+
+function look(scope, path) {
+  path = String(path).trim();
+  if (path === 'true') return true;
+  if (path === 'false') return false;
+  let v = scope;
+  for (const k of path.split('.')) { if (v == null) return undefined; v = v[k]; }
+  return v;
+}
+const FURO = /\{\{\s*([^}]+?)\s*\}\}/g;
+function fill(txt, scope) { return txt.replace(FURO, (m, p) => { const v = look(scope, p); return v == null ? '' : v; }); }
+function inteiro(txt) { const m = /^\s*\{\{\s*([^}]+?)\s*\}\}\s*$/.exec(txt || ''); return m ? m[1] : null; }
+
+function build(node, scope, out) {
+  if (node.nodeType === 3) { out.appendChild(document.createTextNode(fill(node.nodeValue, scope))); return; }
+  if (node.nodeType !== 1) return;
+  const tag = node.localName;
+  if (tag === 'sc-if') {
+    if (look(scope, inteiro(node.getAttribute('value')) || '')) node.childNodes.forEach((c) => build(c, scope, out));
+    return;
+  }
+  if (tag === 'sc-for') {
+    const lista = look(scope, inteiro(node.getAttribute('list')) || '') || [];
+    const nome = node.getAttribute('as');
+    lista.forEach((item, i) => {
+      const s = Object.create(scope); s[nome] = item; s.$index = i;
+      node.childNodes.forEach((c) => build(c, s, out));
+    });
+    return;
+  }
+  const el = node.cloneNode(false);
+  for (const a of Array.from(node.attributes)) {
+    const furo = inteiro(a.value);
+    if (/^on[a-z]+$/.test(a.name) && furo) {
+      el.removeAttribute(a.name);
+      const fn = look(scope, furo);
+      if (typeof fn === 'function') el.addEventListener(a.name.slice(2), fn);
+    } else if (furo) {
+      const v = look(scope, furo);
+      if (v == null) el.removeAttribute(a.name); else el.setAttribute(a.name, String(v));
+    } else if (a.value.indexOf('{{') >= 0) {
+      el.setAttribute(a.name, fill(a.value, scope));
+    }
+  }
+  node.childNodes.forEach((c) => build(c, scope, el));
+  out.appendChild(el);
+}
+
+function draw() {
+  const valores = {};
+  tela.querySelectorAll('input[id]').forEach((i) => { valores[i.id] = i.value; });
+  const ativo = document.activeElement;
+  const foco = ativo && tela.contains(ativo) && ativo.id ? { id: ativo.id, pos: ativo.selectionStart } : null;
+  const frag = document.createDocumentFragment();
+  const vals = comps[atual].renderVals();
+  document.getElementById('t-' + atual).content.childNodes.forEach((c) => build(c, vals, frag));
+  tela.replaceChildren(frag);
+  // só anima o que apareceu agora; o que já estava na tela fica parado
+  const agora = new Set();
+  tela.querySelectorAll('.pop,.bo,.cf,.flash,.av span,[style*="animation:"]').forEach((el, i) => {
+    const chave = el.className + '|' + el.textContent.trim().slice(0, 24) + '|' + (el.getAttribute('style') || '').length + '|' + el.parentNode.children.length;
+    agora.add(chave);
+    if (vistos.has(chave)) el.style.animation = 'none';
+  });
+  vistos = agora;
+  for (const id in valores) { const i = document.getElementById(id); if (i) i.value = valores[id]; }
+  if (foco) {
+    const i = document.getElementById(foco.id);
+    if (i) { i.focus(); try { i.setSelectionRange(foco.pos, foco.pos); } catch (e) {} }
+  }
+}
+
+function ajustar() {
+  if (atual === 'Painel') { tela.style.transform = ''; return; }
+  const s = Math.min(1, window.innerWidth / 390, (window.innerHeight - 44) / 844);
+  tela.style.transform = 'scale(' + s + ')';
+}
+
+function ir(nome, semHash) {
+  if (!comps[nome]) nome = 'Main';
+  if (atual === 'CheckinTreino' && nome === 'Feito') app.treino = true;
+  atual = nome;
+  vistos = new Set();
+  document.body.classList.toggle('pagina', nome === 'Painel');
+  cssTela.textContent = ESTILOS[nome];
+  tela.replaceChildren();
+  draw();
+  ajustar();
+  palco.scrollTop = 0;
+  menu.querySelectorAll('button[data-tela]').forEach((b) => b.classList.toggle('atual', b.dataset.tela === nome));
+  if (!semHash) { try { history.replaceState(null, '', '#' + HASH[nome]); } catch (e) { location.hash = HASH[nome]; } }
+}
+
+function fecharMenu() { menu.classList.remove('aberto'); abrir.setAttribute('aria-expanded', 'false'); abrir.textContent = 'Telas'; }
+abrir.addEventListener('click', () => {
+  const abre = !menu.classList.contains('aberto');
+  menu.classList.toggle('aberto', abre);
+  abrir.setAttribute('aria-expanded', String(abre));
+  abrir.textContent = abre ? 'Fechar' : 'Telas';
+});
+menu.addEventListener('click', (e) => {
+  const b = e.target.closest('button');
+  if (!b) return;
+  if (b.id === 'zerar') { app.agua = false; app.treino = false; criar(); fecharMenu(); ir('Main'); return; }
+  fecharMenu(); ir(b.dataset.tela);
+});
+tela.addEventListener('click', (e) => {
+  const a = e.target.closest('a[href]');
+  if (!a) return;
+  const m = /^\/?([A-Za-z]+)\.dc\.html$/.exec(a.getAttribute('href'));
+  if (m) { e.preventDefault(); ir(m[1]); }
+});
+tela.addEventListener('submit', (e) => e.preventDefault());
+window.addEventListener('resize', ajustar);
+window.addEventListener('hashchange', () => {
+  const alvo = NOMES.find((n) => HASH[n] === location.hash.slice(1));
+  if (alvo && alvo !== atual) ir(alvo, true);
+});
+
+function criar() {
+/*LOGIC*/
+}
+criar();
+ir(NOMES.find((n) => HASH[n] === location.hash.slice(1)) || 'Main', true);
+</script>
+</body>
+</html>

@@ -6,12 +6,18 @@ Fase atual: protótipo navegável, sem código de app ainda.
 
 ## Ver o protótipo
 
-- Canvas com todas as telas: https://claude.ai/artifact/39Tnub7cDypJvEBKA8eXSh
-- Navegar a partir do convite: https://claude.ai/artifact/39Tnub7cDypJvEBKA8eXSh#play-Main
+**Link navegável, abre em qualquer celular ou computador:**
+https://matheus-batista-studio.github.io/app-habitos-em-grupo/
 
-O canvas é privado da conta que o criou. Para outra pessoa abrir, é preciso compartilhar por lá.
+Nesse link as telas conversam entre si: marcar a água ou registrar o treino muda a meta do grupo, o ranking e a constância. O botão "Telas" no topo pula para qualquer tela e recomeça do zero.
 
-Os arquivos em `prototipo/` são a fonte dessas telas. Eles dependem do editor do canvas (`support.js`) e não abrem sozinhos no navegador.
+Para editar o desenho das telas, existe o canvas: https://claude.ai/artifact/39Tnub7cDypJvEBKA8eXSh (privado da conta que o criou).
+
+## Como o link é montado
+
+- `prototipo/` guarda a fonte de cada tela, no formato do canvas. Esses arquivos não abrem sozinhos no navegador.
+- `ferramentas/build.py` junta as telas com `ferramentas/shell.html` e gera o `index.html` da raiz, que é o que o link mostra.
+- Para atualizar: altere a tela em `prototipo/`, rode `python3 ferramentas/build.py` e envie o `index.html` novo.
 
 ## Telas
 
