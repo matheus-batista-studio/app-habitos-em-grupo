@@ -2,9 +2,13 @@ import re, json, io
 import os
 AQUI = os.path.dirname(os.path.abspath(__file__))
 SRC = os.path.join(AQUI, '..', 'prototipo', '')
-NAMES = ['Main','Home','CheckinTreino','Feito','Ranking','Voce','CriarGrupo','Convidar','Painel']
-LABEL = {'Main':'Convite','Home':'Grupo','CheckinTreino':'Check-in de treino','Feito':'Treino registrado','Ranking':'Ranking da semana','Voce':'Sua constância','CriarGrupo':'Criar grupo','Convidar':'Convidar','Painel':'Painel de constância'}
-HASH = {'Main':'convite','Home':'grupo','CheckinTreino':'checkin','Feito':'feito','Ranking':'ranking','Voce':'voce','CriarGrupo':'criar','Convidar':'convidar','Painel':'painel'}
+GRUPOS = [('Entrada A: quem recebe um convite', ['Main','Home','CheckinTreino','Feito','CriarConta']),
+          ('Entrada B: quem organiza', ['Entrada','CriarGrupo','Convidar']),
+          ('Dia a dia', ['Ranking','Voce']),
+          ('Só para vocês, fora do app', ['Painel'])]
+NAMES = [n for _, ns in GRUPOS for n in ns]
+LABEL = {'Main':'Convite','Home':'Grupo','CheckinTreino':'Check-in de treino','Feito':'Treino registrado','Ranking':'Ranking da semana','Voce':'Sua constância','CriarGrupo':'Criar grupo','Convidar':'Convidar','Painel':'Painel de constância','Entrada':'Boas-vindas','CriarConta':'Criar conta e lembrete'}
+HASH = {'Main':'convite','Home':'grupo','CheckinTreino':'checkin','Feito':'feito','Ranking':'ranking','Voce':'voce','CriarGrupo':'criar','Convidar':'convidar','Painel':'painel','Entrada':'boas-vindas','CriarConta':'conta'}
 
 def rep(s, a, b, n=1):
     assert s.count(a) >= 1, ('faltou', a[:60])
@@ -41,7 +45,9 @@ forca: () => this.setState({ forcas: Object.assign({}, forcas, { [f[0]]: !on }) 
 FEITO_JS = r'''comps.Feito = new (class extends DCLogic {
 renderVals() {
 const a = 13 + (app.agua ? 1 : 0);
-return { total: 17 + a, aguaPts: a, faltam: 48 - 17 - a, aguaW: (a / 48 * 100).toFixed(1) + '%' };
+return { total: 17 + a, aguaPts: a, faltam: 48 - 17 - a, aguaW: (a / 48 * 100).toFixed(1) + '%',
+ir1: app.conta ? 'Home.dc.html' : 'CriarConta.dc.html', rot1: app.conta ? 'Voltar ao grupo' : 'Guardar meus pontos',
+ir2: app.conta ? 'Ranking.dc.html' : 'Home.dc.html', rot2: app.conta ? 'Ver ranking da semana' : 'Agora não, voltar ao grupo' };
 }
 })();'''
 
@@ -63,10 +69,16 @@ for n in NAMES:
         body = rep(body, 'Treino 17 pontos, água 13 pontos', 'Treino 17 pontos, água {{aguaPts}} pontos')
         body = rep(body, '<div style="width: 27.1%; background: #7FB0FF"></div>', '<div style="width: {{aguaW}}; background: #7FB0FF"></div>')
         body = rep(body, 'Faltam 18 pontos', 'Faltam {{faltam}} pontos')
+        body = rep(body, '<a href="CriarConta.dc.html"', '<a href="{{ ir1 }}"')
+        body = rep(body, '>Guardar meus pontos</a>', '>{{ rot1 }}</a>')
+        body = rep(body, '<a href="Home.dc.html"', '<a href="{{ ir2 }}"')
+        body = rep(body, '>Agora não, voltar ao grupo</a>', '>{{ rot2 }}</a>')
         js = FEITO_JS
     else:
         assert js.startswith('class Component extends DCLogic {') and js.endswith('}')
         js = 'comps.%s = new (class extends DCLogic {' % n + js[len('class Component extends DCLogic {'):] + ')();'
+        if n == 'CriarConta':
+            js = rep(js, 'seguir: () => this.setState({ passo: 2 }),', 'seguir: () => { app.conta = true; this.setState({ passo: 2 }); },')
         if n == 'Ranking':
             js = rep(js, "['Você', 2, 2]", "['Você', 2 + (app.treino ? 1 : 0), 2 + (app.agua ? 1 : 0)]")
         if n == 'Voce':
@@ -78,7 +90,7 @@ for n in NAMES:
     styles[n] = css
     logic.append(js)
 
-menu = '\n'.join('<button type="button" data-tela="%s">%d. %s</button>' % (n, i + 1, LABEL[n]) for i, n in enumerate(NAMES))
+menu = '\n'.join('<h2>%s</h2>\n' % g + '\n'.join('<button type="button" data-tela="%s">%s</button>' % (n, LABEL[n]) for n in ns) for g, ns in GRUPOS)
 shell = io.open(os.path.join(AQUI, 'shell.html'), encoding='utf-8').read()
 out = (shell.replace('/*MENU*/', menu).replace('<!--TEMPLATES-->', '\n'.join(tpls))
        .replace('/*STYLES*/', json.dumps(styles, ensure_ascii=False)).replace('/*HASH*/', json.dumps(HASH))

@@ -19,6 +19,7 @@ body.pagina #tela{width:auto;height:auto;transform:none!important;border-radius:
 #menu{position:fixed;top:44px;left:0;right:0;bottom:0;z-index:6;display:none;flex-direction:column;gap:8px;padding:16px;box-sizing:border-box;overflow:auto;background:#0E1526}
 #menu.aberto{display:flex}
 #menu button{min-height:48px;padding:0 16px;border-radius:14px;border:0;background:#1F2B4A;color:#FFFFFF;text-align:left}
+#menu h2{margin:10px 0 0;font:700 12px Figtree,system-ui,sans-serif;color:#B8C2D9;letter-spacing:.04em;text-transform:uppercase}
 #menu button.atual{background:#F26B1D;color:#16203A}
 #menu button#zerar{margin-top:8px;background:transparent;border:2px solid #B8C2D9;text-align:center}
 #barra button:focus-visible,#menu button:focus-visible{outline:3px solid #7FB0FF;outline-offset:2px}
@@ -37,7 +38,8 @@ body.pagina #tela{width:auto;height:auto;transform:none!important;border-radius:
 const ESTILOS = /*STYLES*/;
 const HASH = /*HASH*/;
 const NOMES = Object.keys(HASH);
-const app = { agua: false, treino: false };
+const app = { agua: false, treino: false, conta: false };
+let pilha = [];
 const comps = {};
 let atual = 'Main';
 let vistos = new Set();
@@ -130,8 +132,9 @@ function ajustar() {
   tela.style.transform = 'scale(' + s + ')';
 }
 
-function ir(nome, semHash) {
+function ir(nome, semHash, voltando) {
   if (!comps[nome]) nome = 'Main';
+  if (!voltando && nome !== atual) pilha.push(atual);
   if (atual === 'CheckinTreino' && nome === 'Feito') app.treino = true;
   atual = nome;
   vistos = new Set();
@@ -155,14 +158,16 @@ abrir.addEventListener('click', () => {
 menu.addEventListener('click', (e) => {
   const b = e.target.closest('button');
   if (!b) return;
-  if (b.id === 'zerar') { app.agua = false; app.treino = false; criar(); fecharMenu(); ir('Main'); return; }
+  if (b.id === 'zerar') { app.agua = false; app.treino = false; app.conta = false; pilha = []; criar(); fecharMenu(); ir('Main'); return; }
   fecharMenu(); ir(b.dataset.tela);
 });
 tela.addEventListener('click', (e) => {
   const a = e.target.closest('a[href]');
   if (!a) return;
   const m = /^\/?([A-Za-z]+)\.dc\.html$/.exec(a.getAttribute('href'));
-  if (m) { e.preventDefault(); ir(m[1]); }
+  if (!m) return;
+  e.preventDefault();
+  if (a.getAttribute('aria-label') === 'Voltar' && pilha.length) ir(pilha.pop(), false, true); else ir(m[1]);
 });
 tela.addEventListener('submit', (e) => e.preventDefault());
 window.addEventListener('resize', ajustar);

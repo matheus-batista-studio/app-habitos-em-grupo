@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Criar conta e lembrete</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0;font-family:Figtree,system-ui,sans-serif}
+a{color:#16203A;text-decoration:none}a:hover{color:#16203A}
+button{font-family:inherit;cursor:pointer}
+a:focus-visible,button:focus-visible{outline:3px solid #1D4FC4;outline-offset:2px}
+button:active,a:active{transform:scale(.97)}
+@keyframes pop{from{transform:scale(.4)}}
+.pop{animation:pop .5s cubic-bezier(.3,1.6,.5,1) both}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; box-sizing: border-box; background: #EDF0F5; color: #16203A; display: flex; flex-direction: column; padding: 28px 24px; gap: 22px">
+<div style="display: flex; align-items: center; gap: 8px" role="img" aria-label="{{ passoTexto }}">
+<span style="height: 6px; flex: 1; border-radius: 3px; background: #16203A"></span>
+<span style="height: 6px; flex: 1; border-radius: 3px; background: {{ barra2 }}"></span>
+</div>
+<sc-if value="{{ conta }}" hint-placeholder-val="{{ true }}">
+<div style="display: flex; flex-direction: column; gap: 10px">
+<h1 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 40px; line-height: 1.05; letter-spacing: -0.02em">Guarde seus pontos</h1>
+<p style="margin: 0; font-size: 16px; line-height: 1.45; color: #55607A">Você já pontuou na Turma das 6h. Crie sua conta para não perder nada se trocar de celular.</p>
+</div>
+<div style="display: flex; align-items: center; gap: 14px; background: #FFFFFF; border-radius: 20px; padding: 16px">
+<span class="pop" style="width: 52px; height: 52px; flex: none; border-radius: 50%; background: #F26B1D; color: #16203A; display: flex; align-items: center; justify-content: center; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 20px">+1</span>
+<div style="display: flex; flex-direction: column; gap: 2px">
+<strong style="font-size: 16px">1 ponto de treino hoje</strong>
+<span style="font-size: 14px; color: #55607A">Está salvo só neste celular por enquanto</span>
+</div>
+</div>
+<div style="display: flex; flex-direction: column; gap: 10px">
+<button type="button" onClick="{{ seguir }}" style="min-height: 56px; border: 0; border-radius: 16px; background: #16203A; color: #FFFFFF; font-weight: 700; font-size: 16px">Continuar com Google</button>
+<button type="button" onClick="{{ seguir }}" style="min-height: 56px; border: 2px solid #16203A; border-radius: 16px; background: #FFFFFF; color: #16203A; font-weight: 700; font-size: 16px">Continuar com Apple</button>
+<button type="button" onClick="{{ seguir }}" style="min-height: 56px; border: 2px solid #C5CCDA; border-radius: 16px; background: #FFFFFF; color: #16203A; font-weight: 700; font-size: 16px">Receber um link por e-mail</button>
+</div>
+<p style="margin: 0; font-size: 13px; line-height: 1.45; color: #55607A">Sem senha para decorar. Ao continuar, você aceita os Termos de uso e a Política de privacidade.</p>
+<a href="Home.dc.html" style="margin-top: auto; display: flex; align-items: center; justify-content: center; min-height: 48px; font-size: 15px; font-weight: 600; color: #1D4FC4">Agora não, voltar ao grupo</a>
+</sc-if>
+<sc-if value="{{ lembrete }}" hint-placeholder-val="{{ false }}">
+<div style="display: flex; flex-direction: column; gap: 10px">
+<h1 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 40px; line-height: 1.05; letter-spacing: -0.02em">Quer um lembrete?</h1>
+<p style="margin: 0; font-size: 16px; line-height: 1.45; color: #55607A">Conta criada. Um aviso por dia, na hora que você escolher. Pulou um dia? Segue o jogo, sem bronca.</p>
+</div>
+<div role="group" aria-label="Horário do lembrete" style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px">
+<sc-for list="{{ horas }}" as="h" hint-placeholder-count="4">
+<button type="button" aria-pressed="{{ h.on }}" onClick="{{ h.pick }}" style="min-height: 56px; border-radius: 16px; font-family: 'Bricolage Grotesque', sans-serif; font-size: 20px; font-weight: 800; background: {{ h.bg }}; color: {{ h.fg }}; border: 2px solid {{ h.bd }}">{{ h.rotulo }}</button>
+</sc-for>
+</div>
+<div style="background: #FFFFFF; border-radius: 20px; padding: 16px; display: flex; flex-direction: column; gap: 4px">
+<span style="font-size: 12px; font-weight: 700; color: #55607A">Como o aviso chega</span>
+<strong style="font-size: 15px">junto, {{ hora }}</strong>
+<span style="font-size: 14px; line-height: 1.4; color: #55607A">A Turma das 6h está a 18 pontos da meta. Bora somar o seu?</span>
+</div>
+<p style="margin: 0; font-size: 13px; line-height: 1.45; color: #55607A">O celular vai pedir sua permissão para enviar notificações.</p>
+<div style="margin-top: auto; display: flex; flex-direction: column; gap: 6px">
+<a href="Home.dc.html" style="display: flex; align-items: center; justify-content: center; min-height: 56px; border-radius: 16px; background: #F26B1D; color: #16203A; font-weight: 700; font-size: 17px">Ativar lembrete das {{ hora }}</a>
+<a href="Home.dc.html" style="display: flex; align-items: center; justify-content: center; min-height: 48px; font-size: 15px; font-weight: 600; color: #1D4FC4">Agora não</a>
+</div>
+</sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+state = { passo: 1, hora: '19h' };
+renderVals() {
+const s = this.state || { passo: 1, hora: '19h' };
+return {
+conta: s.passo === 1,
+lembrete: s.passo === 2,
+passoTexto: 'Passo ' + s.passo + ' de 2',
+barra2: s.passo === 2 ? '#16203A' : '#C5CCDA',
+hora: s.hora,
+seguir: () => this.setState({ passo: 2 }),
+horas: ['6h', '12h', '19h', '21h'].map((h) => ({
+rotulo: h,
+on: h === s.hora,
+bg: h === s.hora ? '#16203A' : '#FFFFFF',
+fg: h === s.hora ? '#FFFFFF' : '#16203A',
+bd: h === s.hora ? '#16203A' : '#C5CCDA',
+pick: () => this.setState({ hora: h })
+}))
+};
+}
+}
+</script>
+</body>
+</html>

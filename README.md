@@ -19,20 +19,24 @@ Para editar o desenho das telas, existe o canvas: https://claude.ai/artifact/39T
 - `ferramentas/build.py` junta as telas com `ferramentas/shell.html` e gera o `index.html` da raiz, que é o que o link mostra.
 - Para atualizar: altere a tela em `prototipo/`, rode `python3 ferramentas/build.py` e envie o `index.html` novo.
 
-## Telas
+## Telas, na ordem do app
 
-| Arquivo | Tela |
-|---|---|
-| `Main.dc.html` | Convite para o grupo |
-| `Home.dc.html` | Grupo, com a meta da semana |
-| `CheckinTreino.dc.html` | Check-in de treino com foto |
-| `Feito.dc.html` | Treino registrado |
-| `Ranking.dc.html` | Ranking da semana (geral, treino, água) |
-| `Voce.dc.html` | Constância pessoal |
-| `CriarGrupo.dc.html` | Criar grupo |
-| `Convidar.dc.html` | Convidar |
-| `Painel.dc.html` | Painel de constância (para os fundadores) |
-| `canvas.json` | Posição das telas no canvas |
+O app tem duas portas de entrada. Quem recebe um convite já cai no grupo; quem chega sozinho começa pelas boas-vindas.
+
+| Ordem | Arquivo | Tela |
+|---|---|---|
+| A1 | `Main.dc.html` | Convite para o grupo (só o apelido, sem senha) |
+| A2 | `Home.dc.html` | Grupo, com a meta da semana |
+| A3 | `CheckinTreino.dc.html` | Check-in de treino com foto (pede a câmera na primeira vez) |
+| A4 | `Feito.dc.html` | Treino registrado |
+| A5 | `CriarConta.dc.html` | Criar conta e escolher o lembrete, depois do primeiro check-in |
+| B1 | `Entrada.dc.html` | Boas-vindas, para quem chega sem convite |
+| B2 | `CriarGrupo.dc.html` | Criar grupo |
+| B3 | `Convidar.dc.html` | Convidar |
+| Dia a dia | `Ranking.dc.html` | Ranking da semana (geral, treino, água) |
+| Dia a dia | `Voce.dc.html` | Constância pessoal |
+| Fora do app | `Painel.dc.html` | Painel de constância, só para os fundadores |
+| | `canvas.json` | Posição das telas no canvas |
 
 ## Escopo da primeira versão
 
