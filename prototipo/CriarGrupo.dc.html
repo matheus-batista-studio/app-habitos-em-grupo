@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Criar grupo</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0;font-family:Figtree,system-ui,sans-serif}
+a{color:#16203A;text-decoration:none}a:hover{color:#16203A}
+button,input{font-family:inherit}button{cursor:pointer}
+button:active,a:active{transform:scale(.96)}
+a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid #1D4FC4;outline-offset:2px}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; box-sizing: border-box; background: #EDF0F5; color: #16203A; display: flex; flex-direction: column; padding: 12px 20px 28px; gap: 20px">
+<header style="display: flex; align-items: center; gap: 8px">
+<a href="Voce.dc.html" aria-label="Voltar" style="width: 44px; height: 44px; margin-left: -10px; display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"></path></svg></a>
+<h1 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 24px; letter-spacing: -0.02em">Criar grupo</h1>
+</header>
+<div style="display: flex; flex-direction: column; gap: 8px">
+<label for="nome-grupo" style="font-size: 15px; font-weight: 700">Nome do grupo</label>
+<input id="nome-grupo" type="text" onInput="{{ digitar }}" placeholder="Ex.: Turma das 6h" style="box-sizing: border-box; width: 100%; height: 52px; border: 2px solid #C5CCDA; border-radius: 14px; padding: 0 16px; font-size: 16px; color: #16203A; background: #FFFFFF">
+</div>
+<section style="display: flex; flex-direction: column; gap: 8px">
+<h2 style="margin: 0; font-size: 15px; font-weight: 700">O que o grupo vai contar</h2>
+<sc-for list="{{ categorias }}" as="c" hint-placeholder-count="2">
+<button type="button" aria-pressed="{{ c.on }}" onClick="{{ c.toggle }}" style="display: flex; align-items: center; gap: 12px; min-height: 68px; padding: 0 16px; border: 0; border-radius: 18px; background: #FFFFFF; color: #16203A; text-align: left">
+<span aria-hidden="true" style="width: 12px; height: 36px; border-radius: 6px; background: {{ c.cor }}"></span>
+<span style="flex: 1; display: flex; flex-direction: column; gap: 2px">
+<strong style="font-size: 16px">{{ c.nome }}</strong>
+<span style="font-size: 13px; color: #55607A">{{ c.prova }}</span>
+</span>
+<span aria-hidden="true" style="width: 48px; height: 28px; border-radius: 14px; background: {{ c.trilho }}; display: flex; align-items: center; padding: 3px; box-sizing: border-box; justify-content: {{ c.lado }}"><span style="width: 22px; height: 22px; border-radius: 50%; background: #FFFFFF"></span></span>
+</button>
+</sc-for>
+<p style="margin: 0; font-size: 13px; color: #55607A">Sono e alimentação entram em uma próxima versão.</p>
+</section>
+<section style="display: flex; flex-direction: column; gap: 10px">
+<h2 style="margin: 0; font-size: 15px; font-weight: 700">Meta: dias ativos por pessoa na semana</h2>
+<div role="group" aria-label="Dias ativos por pessoa" style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px">
+<sc-for list="{{ opcoes }}" as="o" hint-placeholder-count="4">
+<button type="button" aria-pressed="{{ o.on }}" onClick="{{ o.pick }}" style="min-height: 48px; border-radius: 14px; font-size: 17px; font-weight: 800; background: {{ o.bg }}; color: {{ o.fg }}; border: 2px solid {{ o.bd }}">{{ o.n }}</button>
+</sc-for>
+</div>
+<p style="margin: 0; font-size: 13px; line-height: 1.45; color: #55607A">Com 6 pessoas, a meta do grupo fica em <strong style="color: #16203A">{{ meta }} pontos</strong> por semana. Ela se ajusta sozinha quando alguém entra ou sai.</p>
+</section>
+<a href="Convidar.dc.html" style="margin-top: auto; display: flex; align-items: center; justify-content: center; min-height: 56px; border-radius: 16px; background: #16203A; color: #FFFFFF; font-weight: 700; font-size: 17px; text-align: center; padding: 0 16px">{{ rotulo }}</a>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+state = { treino: true, agua: true, dias: 4, nome: '' };
+renderVals() {
+const s = this.state || { treino: true, agua: true, dias: 4, nome: '' };
+const nome = (s.nome || '').trim();
+const cats = [['treino', 'Treino', 'Comprovado com foto tirada na hora', '#F26B1D'], ['agua', 'Água', 'Marcada com um toque, sem foto', '#1D4FC4']];
+const ligadas = (s.treino ? 1 : 0) + (s.agua ? 1 : 0);
+return {
+meta: 6 * s.dias * ligadas,
+rotulo: nome ? 'Criar ' + nome.slice(0, 18) + ' e convidar' : 'Criar e convidar',
+digitar: (e) => this.setState({ nome: e.target.value }),
+categorias: cats.map((c) => ({
+nome: c[1],
+prova: c[2],
+cor: c[3],
+on: !!s[c[0]],
+trilho: s[c[0]] ? '#16203A' : '#9AA4B8',
+lado: s[c[0]] ? 'flex-end' : 'flex-start',
+toggle: () => this.setState({ [c[0]]: !s[c[0]] })
+})),
+opcoes: [3, 4, 5, 6].map((n) => ({
+n: n,
+on: n === s.dias,
+bg: n === s.dias ? '#16203A' : '#FFFFFF',
+fg: n === s.dias ? '#FFFFFF' : '#16203A',
+bd: n === s.dias ? '#16203A' : '#C5CCDA',
+pick: () => this.setState({ dias: n })
+}))
+};
+}
+}
+</script>
+</body>
+</html>
