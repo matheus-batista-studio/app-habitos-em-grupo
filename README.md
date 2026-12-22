@@ -1,6 +1,6 @@
 # App de hábitos em grupo
 
-Protótipo da primeira versão de um app em que grupos de amigas somam treinos e hábitos para bater uma meta semanal juntas. É uma comunidade feminina. Nome provisório nas telas: **juntas**.
+Protótipo da primeira versão de um app em que grupos de amigas somam treinos e hábitos para bater uma meta semanal juntas. É uma comunidade feminina. Nome nas telas: **Girlies**.
 
 Fase atual: protótipo navegável, sem código de app ainda.
 
@@ -52,7 +52,7 @@ Fica para depois: salas abertas com desconhecidos, alimentação e sono, integra
 
 ## Decisões ainda em aberto
 
-- Nome definitivo (o provisório é "juntas")
+- Conferir se o nome Girlies está livre (lojas de app, domínio e registro de marca)
 - Identidade visual: listras cherry `#670626` e blush `#E8B7C2`, Poppins nos textos e Playfair Display itálica nas palavras de destaque
 - Entrada sem senha, com conta criada depois do primeiro check-in
 - Fórmula da meta do grupo: pessoas × dias ativos × categorias
