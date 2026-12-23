@@ -24,4 +24,9 @@ jobs:
         with:
           version: latest
       - run: supabase link --project-ref "$SUPABASE_PROJECT_REF"
-      - run: supabase db push --yes --remote
+      # O GitHub não tem IPv6, então a conexão passa pelo session pooler (IPv4).
+      - name: Publicar as migrações
+        run: |
+          senha=$(jq -rn 'env.SUPABASE_DB_PASSWORD | @uri')
+          echo "::add-mask::$senha"
+          supabase db push --yes --db-url "postgresql://postgres.${SUPABASE_PROJECT_REF}:${senha}@aws-0-sa-east-1.pooler.supabase.com:5432/postgres"
