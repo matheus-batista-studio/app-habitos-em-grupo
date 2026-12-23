@@ -4,6 +4,9 @@ import { join } from 'node:path';
 
 const MIGRACOES = join(import.meta.dirname, '..', 'migrations');
 let base: Promise<PGlite> | undefined;
+const abertos: PGlite[] = [];
+
+afterEach(async () => { for (const b of abertos.splice(0)) await b.close(); });
 
 async function montar(): Promise<PGlite> {
   // datas (tipo 1082) voltam como texto YYYY-MM-DD, sem fuso do JavaScript no meio
@@ -20,6 +23,7 @@ export async function novoBanco(): Promise<PGlite> {
   base ??= montar();
   const b = (await (await base).clone()) as PGlite;
   b.parsers[1082] = (v: string) => v;
+  abertos.push(b);
   return b;
 }
 
