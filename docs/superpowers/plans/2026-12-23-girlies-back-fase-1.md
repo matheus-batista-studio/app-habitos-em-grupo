@@ -488,3 +488,23 @@ test('só admin lê o painel', async () => {
 - [ ] **Step 5: Publicar e rodar.** Push na `main`. Expected: os dois workflows verdes. Depois Run: `cd supabase && GIRLIES_URL=... GIRLIES_CHAVE_PUBLICA=... npm run fumaca`. Expected: `6 de 6 conferências passaram`.
 - [ ] **Step 6: Escrever `supabase/README.md`** com a tabela de funções públicas (nome, parâmetros, retorno) e a lista de códigos de erro: `sem_sessao`, `apelido_invalido`, `conta_anonima`, `nome_invalido`, `habito_desconhecido`, `habitos_invalidos`, `limite_de_habitos`, `nao_e_seu`, `codigo_invalido`, `grupo_cheio`, `nao_e_criadora`, `nao_e_grupo`, `nao_participa`, `foto_invalida`, `registro_proprio`, `nao_e_admin`.
 - [ ] **Step 7: Commit.** `git commit -m "back: testes no GitHub, publicação e teste no projeto real"`
+
+## Execução: o que mudou em relação ao plano (23/12/2026)
+
+Aprovados pelo Mateus:
+
+1. Apagar a conta da criadora passa o grupo para a ativa mais antiga, em vez de apagar o grupo.
+2. Hábito removido e recolocado no mesmo dia (ou, no grupo, antes da troca de segunda) reativa o mesmo hábito.
+
+Decididos na construção:
+
+3. `meus_habitos` devolve `habito_id`, sem o qual o app não teria como pedir a remoção.
+4. `resumo` devolve `proximos_habitos`, a troca já agendada para a segunda.
+5. Quem sai de um grupo mantém os dias passados em "Meus hábitos".
+6. `definir_lembrete` só aceita hábito que ela tem.
+7. Códigos novos: `sem_perfil`, `modo_invalido`, `dias_invalidos`, `entrada_invalida`, `hora_invalida`, `nao_a_si_mesma`.
+8. Testes agrupados em sete arquivos por assunto, não um por migração.
+
+Da tarefa 10 foram feitos os testes no GitHub e o README. Publicação e teste no projeto real esperam a aprovação do Mateus.
+
+Em aberto: grupo que esvazia é apagado (5.12 do desenho) e some do painel, o que infla o percentual da sexta semana.
