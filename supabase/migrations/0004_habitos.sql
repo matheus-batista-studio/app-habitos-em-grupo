@@ -47,6 +47,8 @@ declare
   v_habito public.habitos;
   v_id uuid := gen_random_uuid();
 begin
+  -- trava a sala antes de procurar: toque duplo simultâneo não cria dois
+  perform 1 from public.salas where id = v_sala for update;
   select * into v_item from interno.resolver_habito(p_item);
 
   select * into v_habito from interno.habitos_validos(v_sala, v_hoje) h

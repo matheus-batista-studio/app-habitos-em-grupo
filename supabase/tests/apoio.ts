@@ -60,3 +60,6 @@ export async function usuaria(b: PGlite, apelido: string, anonima = false): Prom
   await i(b, 'criar_perfil', [u.id, apelido, '2026-11-01T12:00:00-03']);
   return u.id;
 }
+
+/** Simula o envio de uma foto para o armazenamento. */
+export const enviarFoto = (b: PGlite, caminho: string) => sql(b, "insert into storage.objects (bucket_id, name) values ('fotos', $1)", [caminho]);

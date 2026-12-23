@@ -1,5 +1,5 @@
 import type { PGlite } from '@electric-sql/pglite';
-import { i, novoBanco, sql, usuaria } from './apoio';
+import { enviarFoto, i, novoBanco, sql, usuaria } from './apoio';
 
 const QUARTA = '2026-12-23T12:00:00-03';
 const SEMANA = ['2026-12-21', '2026-12-27'];
@@ -11,8 +11,10 @@ let g: any;
 const criar = async (habitos: unknown, quando = '2026-12-21T08:00:00-03') =>
   (await i(b, 'criar_grupo', [ana, 'Turma', 4, JSON.stringify(habitos), 'aberta', quando]))[0];
 const entrar = (u: string, sala: any, quando = '2026-12-21T09:00:00-03') => i(b, 'entrar_por_codigo', [u, sala.codigo, quando]);
-const registrar = async (u: string, chave: string, foto: string | null = null, quando = QUARTA) =>
-  (await i(b, 'registrar', [u, chave, foto, quando]))[0];
+const registrar = async (u: string, chave: string, foto: string | null = null, quando = QUARTA) => {
+  if (foto) await enviarFoto(b, foto);
+  return (await i(b, 'registrar', [u, chave, foto, quando]))[0];
+};
 const foto = (u: string) => `${u}/2026-12-23/treino.jpg`;
 const pontos = (sala: any, comSaidas = false) => i(b, 'pontos', [sala.id, ...SEMANA, comSaidas]);
 const dela = (u: string) => i(b, 'pontos_dela', [u, ...SEMANA]);
@@ -89,6 +91,10 @@ test('desfazer apaga só o de hoje, e repetir não dá erro', async () => {
   await i(b, 'desfazer', [ana, 'agua', QUARTA]);
   await i(b, 'desfazer', [ana, 'agua', QUARTA]);
   expect((await dela(ana)).map((p) => p.dia)).toEqual(['2026-12-22']);
+});
+
+test('foto que não chegou ao armazenamento é recusada', async () => {
+  await expect(i(b, 'registrar', [ana, 'treino', `${ana}/2026-12-23/nao-existe.jpg`, QUARTA])).rejects.toThrow('foto_invalida');
 });
 
 test('chave que ela não tem e foto em pasta alheia são recusadas', async () => {

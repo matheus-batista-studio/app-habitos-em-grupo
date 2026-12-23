@@ -59,7 +59,7 @@ begin
     'sou_criadora', v_sala.criadora = p_eu);
 end $$;
 
--- É dela, ou é um ponto em algum grupo em que ela participa.
+-- É dela, ou é um ponto, desde que ela entrou, em algum grupo em que ela participa.
 create function interno.ve_registro(p_eu uuid, p_registro uuid) returns boolean
 language sql stable set search_path = ''
 as $$
@@ -67,7 +67,7 @@ as $$
     select 1 from public.registros r where r.id = p_registro and (r.usuaria_id = p_eu or exists (
       select 1 from public.participacoes p join public.salas s on s.id = p.sala_id and s.tipo = 'grupo'
       cross join lateral interno.pontos(s.id, r.dia, r.dia, false) x
-      where p.usuaria_id = p_eu and p.estado = 'ativa' and p.saiu_em is null
+      where p.usuaria_id = p_eu and p.estado = 'ativa' and p.saiu_em is null and interno.dia(p.entrou_em) <= r.dia
         and x.usuaria_id = r.usuaria_id and x.chave = r.chave)))
 $$;
 

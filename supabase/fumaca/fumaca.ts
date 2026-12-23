@@ -23,7 +23,7 @@ async function sessao(apelido: string): Promise<{ c: SupabaseClient; id: string 
 }
 
 let passou = 0;
-const total = 6;
+const total = 7;
 async function confere(nome: string, fn: () => Promise<void>) {
   try {
     await fn();
@@ -65,6 +65,12 @@ await confere('colega de grupo abre a foto; quem é de fora não', async () => {
 await confere('o endereço público da foto não devolve a imagem', async () => {
   const r = await fetch(ana.c.storage.from('fotos').getPublicUrl(caminho).data.publicUrl);
   if (r.ok) throw new Error('a foto abriu sem sessão');
+});
+await confere('toque duplo ao mesmo tempo não duplica hábito', async () => {
+  for (let k = 0; k < 10; k++) {
+    const [h1, h2] = await Promise.all([0, 1].map(() => ok(cami.c.rpc('adicionar_habito_pessoal', { p_item: { nome: `Yoga ${k}` } }))));
+    if (h1.id !== h2.id) throw new Error('criou dois hábitos iguais');
+  }
 });
 await confere('ninguém lê a tabela de registros direto', async () => {
   for (const u of [ana, bia, cami]) await recusado(u.c.from('registros').select(), 'select em registros');

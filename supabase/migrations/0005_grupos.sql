@@ -35,7 +35,7 @@ begin
   end if;
 end $$;
 
--- Valida a lista (1 a 4, sem repetição). Hábito livre que já existe na sala mantém a chave.
+-- Valida a lista (1 a 4, sem repetição). Hábito que já existe na sala mantém a chave e, sem modo informado, o modo.
 create function interno.resolver_lista(p_sala uuid, p_habitos jsonb) returns table (chave text, nome text, modo text)
 language plpgsql stable set search_path = ''
 as $$
@@ -65,6 +65,11 @@ begin
         select h.chave into v_r.chave from public.habitos h
         where h.sala_id = p_sala and h.vale_ate is null and h.chave like 'livre:%' and lower(h.nome) = lower(v_r.nome);
       end if;
+    end if;
+    if v_item ->> 'modo' is null then
+      select h.modo into v_existente.modo from public.habitos h
+      where h.sala_id = p_sala and h.vale_ate is null and h.chave = v_r.chave;
+      v_r.modo := coalesce(v_existente.modo, v_r.modo);
     end if;
     v_marca := coalesce(v_r.chave, lower(v_r.nome));
     if v_marca = any (v_vistos) then
@@ -158,6 +163,26 @@ begin
   end if;
 end $$;
 
+create function interno.sucessora(p_sala uuid, p_eu uuid) returns uuid
+language sql stable set search_path = ''
+as $$
+  select usuaria_id from public.participacoes
+  where sala_id = p_sala and usuaria_id <> p_eu and estado = 'ativa' and saiu_em is null order by entrou_em, id limit 1
+$$;
+
+-- Conta apagada: os grupos dela passam adiante; sem sucessora, somem junto com ela.
+create function interno.passar_grupos_adiante() returns trigger
+language plpgsql security definer set search_path = ''
+as $$
+begin
+  update public.salas s set criadora = interno.sucessora(s.id, old.id)
+  where s.criadora = old.id and s.tipo = 'grupo' and interno.sucessora(s.id, old.id) is not null;
+  return old;
+end $$;
+
+create trigger passar_grupos_adiante before delete on public.perfis
+for each row execute function interno.passar_grupos_adiante();
+
 create function interno.sair_do_grupo(p_eu uuid, p_sala uuid, p_agora timestamptz) returns void
 language plpgsql set search_path = ''
 as $$
@@ -180,8 +205,7 @@ begin
   end if;
   update public.participacoes set saiu_em = p_agora where sala_id = p_sala and usuaria_id = p_eu and saiu_em is null;
   if v_sala.criadora = p_eu then
-    select usuaria_id into v_nova from public.participacoes
-    where sala_id = p_sala and estado = 'ativa' and saiu_em is null order by entrou_em, id limit 1;
+    v_nova := interno.sucessora(p_sala, p_eu);
     if v_nova is null then
       delete from public.salas where id = p_sala;
     else
@@ -232,11 +256,10 @@ declare
 begin
   perform interno.exigir_criadora(p_eu, p_sala);
   perform 1 from public.salas where id = p_sala for update;
-  select jsonb_agg(to_jsonb(l)) into v_nova from interno.resolver_lista(p_sala, p_habitos) l;
-
   -- desfaz a troca já marcada para a próxima segunda e recomeça do que vale hoje
   delete from public.habitos where sala_id = p_sala and vale_desde = v_proxima;
   update public.habitos set vale_ate = null where sala_id = p_sala and vale_ate = v_proxima;
+  select jsonb_agg(to_jsonb(l)) into v_nova from interno.resolver_lista(p_sala, p_habitos) l;
 
   update public.habitos h set vale_ate = v_proxima
   where h.sala_id = p_sala and h.vale_ate is null

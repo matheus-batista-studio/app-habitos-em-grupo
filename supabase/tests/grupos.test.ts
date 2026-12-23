@@ -188,3 +188,28 @@ test('hábito de grupo pendente ou de onde ela saiu não é dela', async () => {
   await i(b, 'sair_do_grupo', [bia, g.id, '2026-12-24T12:00:00-03']);
   expect(await i(b, 'habitos_dela', [bia, '2026-12-24'])).toEqual([]);
 });
+
+test.each(['chave', 'nome'])('voltar atrás na retirada de um hábito livre, pela %s, mantém o mesmo hábito e o modo', async (por) => {
+  const g = await criar('aberta', [{ nome: 'Yoga', modo: 'foto' }, { chave: 'agua' }]);
+  const [yoga] = (await i(b, 'habitos_validos', [g.id, '2026-12-23'])).filter((h) => h.nome === 'Yoga');
+  await definir(ana, g.id, [{ chave: 'agua' }]);
+  await definir(ana, g.id, [{ chave: 'agua' }, por === 'chave' ? { chave: yoga.chave } : { nome: 'yoga' }]);
+  const depois = (await i(b, 'habitos_validos', [g.id, '2026-12-28'])).filter((h) => h.nome === 'Yoga');
+  expect(depois).toEqual([yoga]);
+});
+
+test('sugestão sem modo informado mantém o modo que o grupo já usa', async () => {
+  const g = await criar('aberta', [{ chave: 'treino', modo: 'toque' }]);
+  await definir(ana, g.id, [{ chave: 'treino' }, { chave: 'agua' }]);
+  expect((await i(b, 'habitos_validos', [g.id, '2026-12-28'])).find((h) => h.chave === 'treino').modo).toBe('toque');
+});
+
+test('apagar a conta da criadora passa o grupo adiante; sozinha, o grupo some', async () => {
+  const g = await criar();
+  await entrar(bia, g.codigo, '2026-12-23T13:00:00-03');
+  await sql(b, 'delete from auth.users where id = $1', [ana]);
+  expect(await sql(b, 'select criadora from public.salas where id = $1', [g.id])).toEqual([{ criadora: bia }]);
+  expect(await abertas(g.id)).toMatchObject([{ usuaria_id: bia }]);
+  await sql(b, 'delete from auth.users where id = $1', [bia]);
+  expect(await sql(b, "select 1 from public.salas where tipo = 'grupo'")).toEqual([]);
+});

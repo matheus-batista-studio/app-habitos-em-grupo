@@ -8,7 +8,8 @@ begin
   if not exists (select 1 from interno.habitos_dela(p_eu, v_dia) h where h.chave = p_chave) then
     raise exception 'habito_desconhecido';
   end if;
-  if p_foto_path is not null and not starts_with(p_foto_path, p_eu || '/') then
+  if p_foto_path is not null and not (starts_with(p_foto_path, p_eu || '/')
+    and exists (select 1 from storage.objects o where o.bucket_id = 'fotos' and o.name = p_foto_path)) then
     raise exception 'foto_invalida';
   end if;
   insert into public.registros (usuaria_id, dia, chave, foto_path, criado_em)

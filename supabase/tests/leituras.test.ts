@@ -1,5 +1,5 @@
 import type { PGlite } from '@electric-sql/pglite';
-import { i, novoBanco, sql, usuaria } from './apoio';
+import { enviarFoto, i, novoBanco, sql, usuaria } from './apoio';
 
 const QUARTA = '2026-12-23T12:00:00-03';
 const HOJE = '2026-12-23';
@@ -11,8 +11,10 @@ let bia: string;
 const criar = async (chaves: string[], quando = '2026-12-14T08:00:00-03', entrada = 'aberta') =>
   (await i(b, 'criar_grupo', [ana, 'Turma', 4, JSON.stringify(chaves.map((chave) => ({ chave }))), entrada, quando]))[0];
 const entrar = (u: string, sala: any, quando = '2026-12-14T09:00:00-03') => i(b, 'entrar_por_codigo', [u, sala.codigo, quando]);
-const registrar = async (u: string, chave: string, quando = QUARTA, foto: string | null = null) =>
-  (await i(b, 'registrar', [u, chave, foto, quando]))[0];
+const registrar = async (u: string, chave: string, quando = QUARTA, foto: string | null = null) => {
+  if (foto) await enviarFoto(b, foto);
+  return (await i(b, 'registrar', [u, chave, foto, quando]))[0];
+};
 const meta = async (sala: any, seg: string) => (await i(b, 'meta', [sala.id, seg]))[0].meta;
 const resumo = async (u: string, sala: any) => (await i(b, 'resumo', [u, sala.id, HOJE]))[0].resumo;
 const ranking = async (sala: any, chave: string | null = null) =>
@@ -138,4 +140,13 @@ test('ve_registro: a dona e a colega de grupo veem; de fora e ex-participante n�
   expect([await ve(ana), await ve(bia), await ve(cami)]).toEqual([true, true, false]);
   await i(b, 'sair_do_grupo', [bia, g.id, QUARTA]);
   expect(await ve(bia)).toBe(false);
+});
+
+test('ve_registro: quem entra depois não vê os registros antigos do grupo', async () => {
+  const g = await criar(['agua']);
+  const antigo = await registrar(ana, 'agua', '2026-12-22T12:00:00-03');
+  await entrar(bia, g, QUARTA);
+  const novo = await registrar(ana, 'agua', QUARTA);
+  const ve = async (id: string) => (await i(b, 've_registro', [bia, id]))[0].ve_registro;
+  expect([await ve(antigo.id), await ve(novo.id)]).toEqual([false, true]);
 });
