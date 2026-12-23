@@ -49,3 +49,10 @@ export function rpc<T = any>(b: PGlite, funcao: string, args: Record<string, unk
   const nomes = Object.keys(args);
   return sql<T>(b, `select * from public.${funcao}(${nomes.map((n, k) => `${n} => $${k + 1}`).join(', ')})`, Object.values(args));
 }
+
+/** Cria a usuária e o perfil dela; devolve o id. */
+export async function usuaria(b: PGlite, apelido: string, anonima = false): Promise<string> {
+  const [u] = await sql(b, 'insert into auth.users (is_anonymous) values ($1) returning id', [anonima]);
+  await i(b, 'criar_perfil', [u.id, apelido, '2026-11-01T12:00:00-03']);
+  return u.id;
+}
