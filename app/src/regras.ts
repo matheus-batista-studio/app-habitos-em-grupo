@@ -40,6 +40,8 @@ const ERROS: Record<string, string> = {
   habito_desconhecido: 'Esse hábito não está mais na sua lista.',
   foto_invalida: 'A foto não chegou direito. Tire outra.',
   conta_anonima: 'Falta confirmar o e-mail para guardar a conta.',
+  registro_desfeito: 'Ela desfez esse registro.',
+  sem_resposta: 'Não consegui falar com o Girlies agora. Espere um pouco e tente de novo.',
   sem_sessao: 'Sua sessão terminou. Entre de novo.',
 };
 export function mensagemDeErro(msg: string): string {
@@ -72,4 +74,6 @@ export function semanas(dias: Dia[]): Semana[] {
 const prefixo = (chave: string) => `${chave.replace(/:/g, '_')}.`;
 export const nomeArquivo = (chave: string, sorteio: string) => `${prefixo(chave)}${sorteio}.jpg`;
 export const ehFotoDe = (arquivo: string, chave: string) => arquivo.startsWith(prefixo(chave));
+/** O servidor recusou (o erro tem código nosso), em vez de a resposta ter se perdido no caminho. */
+export const foiRecusado = (msg: string) => msg in ERROS;
 export const plural = (n: number, um: string, varios: string) => `${n} ${n === 1 ? um : varios}`;

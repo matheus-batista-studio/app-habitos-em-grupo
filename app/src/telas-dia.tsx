@@ -36,14 +36,14 @@ export function TrocaDeGrupo() {
   return grupos.length > 1 ? <Escolha classe="chips rola" nome="Trocar de grupo" valor={grupo!.sala_id} mudar={escolher} opcoes={grupos.map((g) => [g.sala_id, g.nome])} /> : null;
 }
 export function Pendente() {
-  const { grupo, recarregar } = useApp();
+  const { grupo, recarregar, esquecer } = useApp();
   const [sair, setSair] = useState(false);
   const [ocupada, rodar] = useAcao();
   return (
     <div className="tela com-abas"><TrocaDeGrupo /><h1>{grupo!.nome}</h1>
       <div className="vazio"><h2>Pedido enviado</h2><p>Quem criou o grupo precisa aprovar a sua entrada. Assim que aprovar, o grupo aparece aqui.</p>
-        <button type="button" className="cheio" disabled={ocupada} onClick={() => rodar(recarregar)}>Ver se já aprovaram</button><button type="button" className="claro" onClick={() => setSair(true)}>Desistir do pedido</button></div>
-      {sair && <Confirmar titulo="Desistir do pedido?" texto="Você pode pedir de novo com o mesmo link." sim="Desistir" ocupada={ocupada} fechar={() => setSair(false)} fazer={() => void rodar(async () => { await banco.sairDoGrupo(grupo!.sala_id); await recarregar(); setSair(false); })} />}
+        <button type="button" className="cheio" disabled={ocupada} onClick={() => rodar(() => recarregar())}>Ver se já aprovaram</button><button type="button" className="claro" onClick={() => setSair(true)}>Desistir do pedido</button></div>
+      {sair && <Confirmar titulo="Desistir do pedido?" texto="Você pode pedir de novo com o mesmo link." sim="Desistir" ocupada={ocupada} fechar={() => setSair(false)} fazer={() => void rodar(async () => { await banco.sairDoGrupo(grupo!.sala_id); esquecer(grupo!.sala_id); setSair(false); await recarregar(true); })} />}
     </div>
   );
 }
@@ -167,6 +167,8 @@ export function Foto({ chave }: { chave: string }) {
   const { dados: h, erro } = useDados(async () => { const x = (await banco.meusHabitos()).find((y) => y.chave === chave); if (!x) throw new Error('habito_desconhecido'); return x; }, [chave]);
   const video = useRef<HTMLVideoElement>(null);
   const fluxo = useRef<MediaStream | null>(null);
+  const arquivo = useRef<HTMLInputElement>(null);
+  const negada = useRef(false);
   const [lado, setLado] = useState<'user' | 'environment'>('environment');
   const [estado, setEstado] = useState<'abrindo' | 'aberta' | 'negada'>('abrindo');
   const [foto, setFoto] = useState<{ blob: Blob; url: string } | null>(null);
@@ -181,15 +183,15 @@ export function Foto({ chave }: { chave: string }) {
       setEstado('abrindo');
       try {
         const s = await navigator.mediaDevices.getUserMedia({ audio: false, video: { facingMode: lado, width: { ideal: 1920 }, height: { ideal: 1440 } } });
-        if (!vale) return s.getTracks().forEach((t) => t.stop());
+        if (!vale || document.visibilityState === 'hidden') return s.getTracks().forEach((t) => t.stop());
         parar();
         fluxo.current = s;
         if (video.current) { video.current.srcObject = s; await video.current.play().catch(() => {}); }
         if (vale) setEstado('aberta');
-      } catch { if (vale) setEstado('negada'); }
+      } catch { if (vale) { negada.current = true; setEstado('negada'); } }
     };
     void abrir();
-    const visto = () => { if (document.visibilityState === 'hidden') parar(); else if (!fluxo.current) void abrir(); };
+    const visto = () => { if (document.visibilityState === 'hidden') parar(); else if (!fluxo.current && !negada.current) void abrir(); };
     document.addEventListener('visibilitychange', visto);
     return () => { vale = false; document.removeEventListener('visibilitychange', visto); parar(); };
   }, [lado, foto, parar]);
@@ -209,13 +211,14 @@ export function Foto({ chave }: { chave: string }) {
         {foto ? <img src={foto.url} alt="A foto que você tirou" /> : <video ref={video} playsInline muted aria-label="Câmera" className={lado === 'user' ? 'espelho' : ''} />}
         {!foto && estado === 'abrindo' && <p>Abrindo a câmera…</p>}
         {!foto && estado === 'negada' && <div className="negada"><Icone n="camera" t={40} g={1.6} /><p><strong>A câmera não abriu</strong></p><p>Libere o acesso à câmera para este site nas permissões do navegador, ou use a câmera do celular por aqui:</p>
-          <label className="botao claro">Abrir a câmera do celular<input className="so-leitor" type="file" accept="image/*" capture="environment" onChange={(e) => { const f = e.target.files?.[0]; if (f) void rodar(async () => guardar(await refazerArquivo(f))); e.target.value = ''; }} /></label></div>}
+          <button type="button" className="claro" onClick={() => arquivo.current!.click()}>Abrir a câmera do celular</button></div>}
+        <input ref={arquivo} hidden type="file" accept="image/*" capture="environment" onChange={(e) => { const f = e.target.files?.[0]; if (f) void rodar(async () => guardar(await refazerArquivo(f))); e.target.value = ''; }} />
         <span className="canto e" aria-hidden="true" /><span className="canto d" aria-hidden="true" />
         {!foto && estado === 'aberta' && <div className="controles"><span /><button type="button" className="disparo" aria-label="Tirar foto" disabled={ocupada} onClick={tirar} /><button type="button" className="icone" aria-label="Trocar de câmera" onClick={() => setLado(lado === 'user' ? 'environment' : 'user')}><Icone n="girar" /></button></div>}
         {foto && <div className="controles"><span /><button type="button" className="claro curto" disabled={ocupada} onClick={() => setFoto(null)}>Tirar outra</button><span /></div>}
       </div>
-      <p className="nota">{h?.conta_em_grupo ? 'Quem está no grupo pode ver e guardar esta foto. Ela vai sem a sua localização.' : 'Só você vê esta foto. Ela vai sem a sua localização.'} Vale 1 ponto por dia.</p>
-      {foto ? <button type="button" className="cheio fim" disabled={ocupada} onClick={() => { if (!navigator.onLine) avisar('Sem internet agora. Confira a conexão e tente de novo.'); else void publicar(); }}>{ocupada ? 'Enviando…' : h?.conta_em_grupo ? 'Publicar no grupo' : 'Guardar'}</button>
+      <p className="nota">{!h ? '' : h.conta_em_grupo ? 'Quem está no grupo pode ver e guardar esta foto. Ela vai sem a sua localização.' : 'Só você vê esta foto. Ela vai sem a sua localização. Se você entrar num grupo depois, ela não aparece lá.'} Vale 1 ponto por dia.</p>
+      {foto ? <button type="button" className="cheio fim" disabled={ocupada || !h} onClick={() => { if (!navigator.onLine) avisar('Sem internet agora. Confira a conexão e tente de novo.'); else void publicar(); }}>{ocupada ? 'Enviando…' : !h ? 'Só um instante…' : h.conta_em_grupo ? 'Publicar no grupo' : 'Guardar'}</button>
         : <span className="tracejado botao fim">Tire a foto para publicar</span>}
     </div>
   );
@@ -223,7 +226,7 @@ export function Foto({ chave }: { chave: string }) {
 
 export function Feito({ chave }: { chave: string }) {
   const { grupo, anonima } = useApp();
-  const { dados } = useDados(async () => {
+  const { dados, erro, recarregar } = useDados(async () => {
     const [hs, dias] = await Promise.all([banco.meusHabitos(), banco.constancia(null)]);
     const h = hs.find((x) => x.chave === chave);
     const r = grupo?.estado === 'ativa' ? await banco.resumo(grupo.sala_id) : null;
@@ -237,7 +240,7 @@ export function Feito({ chave }: { chave: string }) {
       <div aria-hidden="true" className="listras tarja" />
       {Array.from({ length: 9 }, (_, k) => <i key={k} aria-hidden="true" className="confete" style={{ left: `${36 + k * 6.5}%`, top: 34 + ((k * 47) % 100), background: ['#670626', '#FFFFFF', '#C2255C'][k % 3], rotate: `${k * 41}deg`, animationDelay: `${(k * 0.07) % 0.3}s` }} />)}
       <span className="certo pop"><Icone n="feito" t={36} g={2.6} /></span>
-      {!dados ? <Espera /> : <>
+      {!dados ? (erro ? <Falha texto={`Seu registro foi salvo. ${erro}`} tentar={recarregar} /> : <Espera />) : <>
         <div><h1 className="enorme">{dados.h?.nome ?? 'Hábito'} <em>feito</em></h1><p className="apoio forte">{dados.r ? 'Boa! +1 ponto para o grupo.' : 'Boa! Mais um dia na conta.'}</p></div>
         {dados.r && <Meta r={dados.r} />}
         <section className="pilha p8"><h2>{plural(ativos, 'dia ativo', 'dias ativos')} nesta semana</h2>

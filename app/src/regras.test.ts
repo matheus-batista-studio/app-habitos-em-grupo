@@ -1,5 +1,5 @@
 import { expect, test } from 'vitest';
-import { conviteDaUrl, diaSP, diasDecorridos, lerCodigo, linkDoConvite, mensagemDeErro, mostrarCodigo, nomeArquivo, periodo, semanas } from './regras';
+import { conviteDaUrl, diaSP, diasDecorridos, lerCodigo, linkDoConvite, mensagemDeErro, mostrarCodigo, foiRecusado, nomeArquivo, periodo, semanas } from './regras';
 
 test('período do dia no horário de Brasília', () => {
   expect(periodo('2026-12-23T09:10:00Z')).toBe('de manhã'); // 6h10
@@ -30,6 +30,10 @@ test('erros viram português; desconhecido não vaza texto técnico', () => {
   expect(mensagemDeErro('TypeError: Failed to fetch')).toMatch(/internet/i);
   expect(mensagemDeErro('TypeError: Load failed')).toMatch(/internet/i);
   expect(mensagemDeErro('duplicate key value violates')).not.toMatch(/duplicate/);
+});
+test('recusa do servidor é diferente de resposta perdida', () => {
+  expect(foiRecusado('foto_invalida')).toBe(true);
+  expect(foiRecusado('TypeError: Failed to fetch')).toBe(false);
 });
 test('semanas agrupa a constância, da mais nova para a mais antiga, com os dias que faltam', () => {
   const dias = Array.from({ length: 38 }, (_, k) => ({ dia: new Date(Date.UTC(2026, 10, 16 + k)).toISOString().slice(0, 10), pontos: k === 37 ? 2 : k === 0 ? 1 : 0 }));

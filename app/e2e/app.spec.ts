@@ -245,3 +245,111 @@ test('sem internet: avisa em português e volta ao tentar de novo', async ({ bro
   await p.getByRole('button', { name: 'Tentar de novo' }).click();
   await expect(p.getByText('de 2 hoje')).toBeVisible();
 });
+
+// ---- o que a revisão encontrou ----
+const quem = (p: Page) => p.evaluate(() => JSON.parse(localStorage.getItem('girlies.sessao') ?? 'null')?.user?.id ?? null);
+const vencer = (p: Page) => p.evaluate(() => { const s = JSON.parse(localStorage.getItem('girlies.sessao')!); s.expires_at = 1; localStorage.setItem('girlies.sessao', JSON.stringify(s)); });
+
+for (const jeito of ['servidor com erro 503', 'rede caída'] as const) {
+  test(`renovação da sessão falha (${jeito}): não troca a conta dela por outra`, async ({ browser }) => {
+    const p = await celular(browser);
+    const link = await criarGrupo(p, 'Bia', 'Da Bia');
+    const antes = await quem(p);
+    await vencer(p);
+    await p.route('**/auth/v1/token**', (r) => (jeito === 'rede caída' ? r.abort() : r.fulfill({ status: 503, body: '{}' })));
+    await p.goto('./#/grupo'); await p.reload();
+    await expect(p.getByRole('button', { name: 'Tentar de novo' })).toBeVisible({ timeout: 40_000 });
+    await expect(p.getByRole('button', { name: 'Criar meu grupo' })).toHaveCount(0);
+    await p.goto(link);
+    await expect(p.getByRole('button', { name: 'Tentar de novo' })).toBeVisible({ timeout: 40_000 });
+    expect(await quem(p)).toBe(antes);
+    await p.unroute('**/auth/v1/token**');
+    await p.goto('./#/grupo'); await p.reload();
+    await expect(p.getByRole('heading', { name: 'Da Bia' })).toBeVisible();
+    expect(await quem(p)).toBe(antes);
+  });
+}
+
+test('rede cai logo depois de criar o grupo: tenta ler de novo, sem criar outro', async ({ browser }) => {
+  const p = await celular(browser);
+  await p.goto('./#/criar');
+  await p.getByLabel('Nome do grupo').fill('Único');
+  await p.getByLabel('Como o grupo te chama?').fill('Ana');
+  await p.route('**/rpc/meus_grupos', (r) => r.abort());
+  await p.getByRole('button', { name: /e convidar$/ }).click();
+  await p.getByRole('button', { name: 'Tentar de novo' }).waitFor();
+  await p.unroute('**/rpc/meus_grupos');
+  await p.getByRole('button', { name: 'Tentar de novo' }).click();
+  await expect(p.getByRole('heading', { name: 'Convidar amigas' })).toBeVisible();
+  await p.goto('./#/voce');
+  await expect(p.getByRole('button', { name: 'Único' })).toHaveCount(1);
+});
+
+test('removida e recusada entendem o que houve; quem sai por vontade não recebe aviso', async ({ browser }) => {
+  const ana = await celular(browser), bia = await celular(browser), cami = await celular(browser);
+  const link = await criarGrupo(ana, 'Ana', 'Fechado');
+  await entrar(bia, link, 'Bia');
+  await expect(bia.getByText('Seu grupo, 2 pessoas')).toBeVisible();
+  await ana.getByRole('button', { name: /Só com a sua aprovação/ }).click();
+  await expect(ana.getByRole('button', { name: /Só com a sua aprovação/ })).toHaveAttribute('aria-pressed', 'true');
+  await entrar(cami, link, 'Cami');
+  await expect(cami.getByText('Pedido enviado')).toBeVisible();
+  await ana.getByRole('button', { name: 'Ir para o grupo' }).click();
+  await ana.getByRole('button', { name: 'Recusar' }).click();
+  await expect(ana.getByText('Cami quer entrar')).toHaveCount(0);
+  await cami.getByRole('button', { name: 'Ver se já aprovaram' }).click();
+  await expect(cami.getByText('Seu pedido para entrar em Fechado não foi aceito.')).toBeVisible();
+  await ana.goto('./#/gerir');
+  await ana.getByRole('button', { name: 'Remover Bia' }).click();
+  await ana.getByRole('dialog').getByRole('button', { name: 'Remover' }).click();
+  await expect(ana.getByText('1 participante')).toBeVisible();
+  await bia.reload();
+  await expect(bia.getByText('Você não faz mais parte de Fechado.')).toBeVisible();
+  await bia.getByRole('button', { name: 'Entendi' }).click();
+  await expect(bia.getByText('Você não faz mais parte de Fechado.')).toHaveCount(0);
+  await ana.getByRole('button', { name: 'Sair do grupo' }).click();
+  await ana.getByRole('dialog').getByRole('button', { name: 'Sair do grupo' }).click();
+  await expect(ana.getByText('Você ainda não está em nenhum grupo')).toBeVisible();
+  await expect(ana.getByText('Você não faz mais parte')).toHaveCount(0);
+});
+
+test('câmera negada: a página some e volta (app de câmera do Android) e a foto chega', async ({ browser }) => {
+  const p = await celular(browser);
+  await p.addInitScript(() => { navigator.mediaDevices.getUserMedia = () => new Promise((_, no) => setTimeout(() => no(new DOMException('não', 'NotAllowedError')), 150)); });
+  await criarGrupo(p, 'Ana', 'Fotos');
+  await p.goto('./#/foto/treino');
+  await expect(p.getByText('A câmera não abriu')).toBeVisible();
+  const escolha = p.waitForEvent('filechooser');
+  await p.getByText('Abrir a câmera do celular').click();
+  const seletor = await escolha;
+  const visivel = (v: string) => p.evaluate((x) => { Object.defineProperty(document, 'visibilityState', { configurable: true, get: () => x }); document.dispatchEvent(new Event('visibilitychange')); }, v);
+  await visivel('hidden'); await visivel('visible');
+  await p.waitForTimeout(500);
+  const png = Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg==', 'base64');
+  await seletor.setFiles({ name: 'x.png', mimeType: 'image/png', buffer: png });
+  await expect(p.getByAltText('A foto que você tirou')).toBeVisible();
+});
+
+test('a tela da foto não promete privacidade antes de saber se é de grupo', async ({ browser }) => {
+  const p = await celular(browser);
+  await criarGrupo(p, 'Ana', 'Lento');
+  await p.route('**/rpc/meus_habitos', async (r) => { await new Promise((f) => setTimeout(f, 2500)); await r.continue(); });
+  await p.goto('./#/foto/treino');
+  await p.getByRole('button', { name: 'Tirar foto' }).click();
+  await expect(p.getByAltText('A foto que você tirou')).toBeVisible();
+  expect(await p.getByText('Só você vê esta foto').count()).toBe(0);
+  expect(await p.getByRole('button', { name: 'Guardar' }).count()).toBe(0);
+  await expect(p.getByRole('button', { name: 'Publicar no grupo' })).toBeEnabled();
+});
+
+test('código digitado: o voltar do celular sai do convite', async ({ browser }) => {
+  const ana = await celular(browser), p = await celular(browser);
+  const link = await criarGrupo(ana, 'Ana', 'Ida e volta');
+  await p.goto('./');
+  await p.getByRole('button', { name: 'Tenho um código' }).click();
+  await p.getByLabel('Código do grupo').fill(link.slice(-6));
+  await p.getByRole('button', { name: 'Entrar', exact: true }).click();
+  await expect(p.getByRole('heading', { name: 'Ida e volta' })).toBeVisible();
+  await p.goBack();
+  await expect(p.getByRole('button', { name: 'Criar meu grupo' })).toBeVisible();
+});

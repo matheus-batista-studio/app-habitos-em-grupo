@@ -6,7 +6,11 @@ import { conviteDaUrl, mensagemDeErro } from './regras';
 export type App = {
   sessao: Session | null; anonima: boolean; perfil: banco.Perfil | null; grupos: banco.Grupo[]; grupo: banco.Grupo | null;
   convite: string | null; abrirConvite: (codigo: string | null) => void;
-  escolher: (sala: string) => void; recarregar: () => Promise<void>; avisar: (texto: string) => void;
+  escolher: (sala: string) => void; avisar: (texto: string) => void; aviso: string;
+  /** Com `exigir`, se a leitura falhar o app para na tela de "Tentar de novo" em vez de mostrar o estado antigo. */
+  recarregar: (exigir?: boolean) => Promise<void>;
+  /** Ela mesma saiu: não avisar que o grupo sumiu. */
+  esquecer: (sala: string) => void;
 };
 export const Contexto = createContext<App>(null!);
 export const useApp = () => useContext(Contexto);
@@ -14,6 +18,12 @@ export const useApp = () => useContext(Contexto);
 const guardado = {
   ler: () => { try { return localStorage.getItem('girlies.grupo'); } catch { return null; } },
   gravar: (v: string) => { try { localStorage.setItem('girlies.grupo', v); } catch { /* sem armazenamento: só não lembra */ } },
+};
+
+type Lembrado = { id: string; nome: string; estado: string };
+const memoria = {
+  ler: (): Lembrado[] => { try { return JSON.parse(localStorage.getItem('girlies.grupos') ?? '[]'); } catch { return []; } },
+  gravar: (l: Lembrado[]) => { try { localStorage.setItem('girlies.grupos', JSON.stringify(l)); } catch { /* só não avisa */ } },
 };
 
 export const ir = (rota: string) => { location.hash = `#${rota}`; };
@@ -34,6 +44,8 @@ export function useEstado() {
   const [sala, setSala] = useState(guardado.ler);
   const [convite, setConvite] = useState(() => conviteDaUrl(location.href));
   const [aviso, setAviso] = useState('');
+  const [saidas, setSaidas] = useState<string[]>([]);
+  const [travado, setTravado] = useState(false);
   const relogio = useRef(0);
 
   const avisar = useCallback((t: string) => {
@@ -41,21 +53,28 @@ export function useEstado() {
     clearTimeout(relogio.current);
     relogio.current = window.setTimeout(() => setAviso(''), 4500);
   }, []);
-  const recarregar = useCallback(async () => {
+  const recarregar = useCallback(async (exigir = false) => {
+    const vazio = () => { memoria.gravar([]); setSaidas([]); setE({ sessao: null, perfil: null, grupos: [] }); setErro(''); setTravado(false); };
     try {
       const sessao = await banco.sessaoAtual();
-      if (!sessao) return setE({ sessao: null, perfil: null, grupos: [] }), setErro('');
+      if (!sessao) return vazio();
       const [perfil, grupos] = await Promise.all([banco.meuPerfil(), banco.meusGrupos()]);
       if (!perfil && !(await banco.contaExiste())) {
         await banco.sairDoAparelho();
-        return setE({ sessao: null, perfil: null, grupos: [] }), setErro('');
+        return vazio();
       }
+      const sumidos = memoria.ler().filter((m) => !grupos.some((g) => g.sala_id === m.id));
+      if (sumidos.length) setSaidas((s) => [...s, ...sumidos.map((m) => (m.estado === 'pendente' ? `Seu pedido para entrar em ${m.nome} não foi aceito.` : `Você não faz mais parte de ${m.nome}.`))]);
+      memoria.gravar(grupos.map((g) => ({ id: g.sala_id, nome: g.nome, estado: g.estado })));
       setE({ sessao: (await banco.sessaoAtual()) ?? sessao, perfil, grupos });
       setErro('');
+      setTravado(false);
     } catch (x) {
       setErro(mensagemDeErro((x as Error).message));
+      if (exigir) setTravado(true);
     }
   }, []);
+  const esquecer = useCallback((sala: string) => memoria.gravar(memoria.ler().filter((m) => m.id !== sala)), []);
 
   useEffect(() => {
     void recarregar();
@@ -66,8 +85,10 @@ export function useEstado() {
     const volta = () => {
       if (document.visibilityState !== 'visible') return;
       void (async () => {
-        const s = (await banco.sb.auth.getSession()).data.session;
-        if (banco.contaPorEmail && s?.user.is_anonymous && s.user.new_email) await banco.sb.auth.refreshSession();
+        if (banco.contaPorEmail) {
+          const s = (await banco.sb.auth.getSession()).data.session;
+          if (s?.user.is_anonymous && s.user.new_email) await banco.sb.auth.refreshSession();
+        }
         await recarregar();
       })();
     };
@@ -84,9 +105,9 @@ export function useEstado() {
   const app: App = {
     sessao: e?.sessao ?? null, anonima: e?.sessao?.user.is_anonymous ?? true, perfil: e?.perfil ?? null, grupos,
     grupo: grupos.find((g) => g.sala_id === sala) ?? grupos[0] ?? null,
-    convite, abrirConvite, escolher, recarregar, avisar,
+    convite, abrirConvite, escolher, recarregar, esquecer, avisar, aviso,
   };
-  return { app, pronto: !!e, erro, aviso };
+  return { app, pronto: !!e && !travado, erro, saidas, limparSaidas: () => setSaidas([]) };
 }
 
 /** Busca, mantém o que já tinha se a atualização falhar, e atualiza ao voltar para a tela e a cada 30 s. */

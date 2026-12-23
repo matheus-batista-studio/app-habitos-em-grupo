@@ -1,5 +1,5 @@
-import { createClient, type Session } from '@supabase/supabase-js';
-import { baseDoApp, diaSP, ehFotoDe, nomeArquivo, type Dia } from './regras';
+import { createClient, isAuthRetryableFetchError, type Session } from '@supabase/supabase-js';
+import { baseDoApp, diaSP, ehFotoDe, foiRecusado, nomeArquivo, type Dia } from './regras';
 
 const { VITE_SUPABASE_URL: url, VITE_SUPABASE_CHAVE_PUBLICA: chave } = import.meta.env;
 export const contaPorEmail = import.meta.env.VITE_CONTA_POR_EMAIL === 'sim';
@@ -30,22 +30,23 @@ async function ok<T>(p: PromiseLike<{ data: unknown; error: { message: string } 
 }
 const rpc = <T>(nome: string, args: Record<string, unknown> = {}) => ok<T>(sb.rpc(nome, args));
 
+/** Ainda há uma sessão guardada no aparelho, mesmo que não dê para renovar agora? */
+const guardada = () => { try { return !!localStorage.getItem('girlies.sessao'); } catch { return false; } };
+/**
+ * Sessão do aparelho; nula só quando não existe nenhuma.
+ * Se existe e não deu para renovar (rede, servidor fora), lança: tratar como "sem sessão" trocaria a conta dela por uma vazia.
+ */
+export async function sessaoAtual(): Promise<Session | null> {
+  const { data, error } = await sb.auth.getSession();
+  if (data.session) return data.session;
+  if (guardada() || (error && isAuthRetryableFetchError(error))) throw new Error('sem_resposta');
+  return null;
+}
 let abrindo: Promise<Session> | undefined;
 /** Usa a sessão que existe ou abre uma anônima. Chamadas ao mesmo tempo dividem a mesma. */
 export function garantirSessao(): Promise<Session> {
-  abrindo ??= (async () => {
-    const { session } = (await sb.auth.getSession()).data;
-    if (session) return session;
-    return (await ok<{ session: Session }>(sb.auth.signInAnonymously())).session;
-  })().finally(() => { abrindo = undefined; });
+  abrindo ??= (async () => (await sessaoAtual()) ?? (await ok<{ session: Session }>(sb.auth.signInAnonymously())).session)().finally(() => { abrindo = undefined; });
   return abrindo;
-}
-/** Sessão guardada no aparelho, ou nula se a conta não existe mais. */
-export async function sessaoAtual(): Promise<Session | null> {
-  const { data, error } = await sb.auth.getSession();
-  // sem internet a renovação falha, mas a sessão continua guardada: não tratar como saída
-  if (error && /fetch|load failed|network/i.test(error.message)) throw new Error(error.message);
-  return data.session;
 }
 /** O perfil sumiu: a conta foi apagada em outro aparelho, ou ela só ainda não escolheu o apelido? */
 export async function contaExiste(): Promise<boolean> {
@@ -107,7 +108,8 @@ export async function registrarComFoto(chave: string, imagem: Blob) {
   try {
     await rpc('registrar', { p_chave: chave, p_foto_path: caminho });
   } catch (e) {
-    await fotos().remove([caminho]).catch(() => {});
+    // resposta perdida: o registro pode ter sido gravado, então a foto fica
+    if (foiRecusado((e as Error).message)) await fotos().remove([caminho]).catch(() => {});
     throw e;
   }
   await limparFotos(chave, nome).catch(() => {});

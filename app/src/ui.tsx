@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react';
-import { ir } from './app';
+import { ir, useApp } from './app';
 import type { Item, Modo, Sugestao } from './banco';
 
 const DESENHOS = {
@@ -49,9 +49,11 @@ export function Janela({ titulo, fechar, children }: { titulo: string; fechar: (
     </dialog>
   );
 }
+/** O aviso geral fica atrás da janela aberta; aqui ele aparece dentro dela. */
+const Erro = () => { const { aviso } = useApp(); return <div role="alert">{aviso && <p className="ganho">{aviso}</p>}</div>; };
 export const Confirmar = ({ titulo, texto, sim, ocupada, fazer, fechar }: { titulo: string; texto: string; sim: string; ocupada: boolean; fazer: () => void; fechar: () => void }) => (
   <Janela titulo={titulo} fechar={fechar}>
-    <h2>{titulo}</h2><p>{texto}</p>
+    <h2>{titulo}</h2><p>{texto}</p><Erro />
     <button type="button" className="cheio" disabled={ocupada} onClick={fazer}>{sim}</button>
     <button type="button" className="claro" onClick={fechar}>Voltar</button>
   </Janela>

@@ -50,8 +50,8 @@ A tabela `sugestoes` pode ser lida direto.
 
 Bucket privado `fotos`, só JPEG, até 1 MB, no caminho `{id da usuária}/{dia}/{arquivo}.jpg`. Enviar a foto primeiro e chamar `registrar` com o caminho depois. O app precisa refazer a imagem antes do envio, para tirar a localização: o banco não confere isso.
 
-Quem é do grupo vê as fotos dos dias em que já participava. Limite conhecido da fase 1: o link temporário de uma foto é gerado pelo app, com a duração que o app pedir, e continua abrindo até vencer mesmo que a pessoa saia do grupo. Na fase 2 ele passa a ser emitido pelo servidor, com poucos minutos fixos.
+Quem é do grupo vê as fotos dos dias em que já participava, e só as registradas depois que a autora entrou no grupo. Limite conhecido da fase 1: o link temporário de uma foto é gerado pelo app, com a duração que o app pedir, e continua abrindo até vencer mesmo que a pessoa saia do grupo. Na fase 2 ele passa a ser emitido pelo servidor, com poucos minutos fixos.
 
 ## Códigos de erro
 
-Vêm na mensagem do erro: `sem_sessao`, `apelido_invalido`, `conta_anonima`, `nome_invalido`, `modo_invalido`, `dias_invalidos`, `entrada_invalida`, `habito_desconhecido`, `habitos_invalidos`, `limite_de_habitos`, `nao_e_seu`, `codigo_invalido`, `grupo_cheio`, `nao_e_criadora`, `nao_e_grupo`, `nao_participa`, `foto_invalida`, `registro_proprio`, `nao_e_admin`.
+Vêm na mensagem do erro: `sem_sessao`, `apelido_invalido`, `conta_anonima`, `nome_invalido`, `modo_invalido`, `dias_invalidos`, `entrada_invalida`, `habito_desconhecido`, `habitos_invalidos`, `limite_de_habitos`, `nao_e_seu`, `codigo_invalido`, `grupo_cheio`, `nao_e_criadora`, `nao_e_grupo`, `nao_participa`, `foto_invalida`, `registro_proprio`, `registro_desfeito`, `nao_e_admin`.

@@ -9,6 +9,7 @@ import '@fontsource/playfair-display/latin-700-italic.css';
 import './estilo.css';
 import { Contexto, useApp, useEstado, useRota } from './app';
 import { contaPorEmail } from './banco';
+import { lerCodigo } from './regras';
 import { Conta, Convidar, CriarGrupo, Entrada, TelaConvite } from './telas-entrada';
 import { Feito, Foto, Grupo, MeusHabitos, NovoHabito, Pendente, SemGrupo } from './telas-dia';
 import { Ajustes, Gerir, Painel, Ranking, Voce } from './telas-voce';
@@ -18,6 +19,7 @@ function Tela({ rota }: { rota: string }) {
   const { perfil, grupo, convite, anonima } = useApp();
   const [, nome, param] = rota.split('/');
   if (convite) return <TelaConvite codigo={convite} key={convite} />;
+  if (nome === 'convite' && param) return <TelaConvite codigo={lerCodigo(param)} key={param} />;
   if (!perfil) return nome === 'criar' ? <CriarGrupo /> : nome === 'entrar' && contaPorEmail ? <Conta entrada /> : <Entrada />;
   // confirmou o e-mail e ainda não fez a declaração
   if (contaPorEmail && !anonima && !perfil.declarou && nome !== 'ajustes') return <Conta entrada={false} />;
@@ -42,7 +44,7 @@ function Tela({ rota }: { rota: string }) {
 }
 
 function Raiz() {
-  const { app, pronto, erro, aviso } = useEstado();
+  const { app, pronto, erro, saidas, limparSaidas } = useEstado();
   let rota = useRota();
   // abriu o app já com perfil: vai direto para o dia, não para as boas-vindas
   if (pronto && app.perfil && !location.hash.startsWith('#/')) rota = app.grupos.length ? '/grupo' : '/meus';
@@ -50,9 +52,10 @@ function Raiz() {
   return (
     <Contexto value={app}>
       <p className="teste">Versão de teste</p>
-      {pronto ? <Tela rota={rota} /> : <div className="tela">{erro ? <Falha texto={erro} tentar={() => void app.recarregar()} /> : <Espera />}</div>}
+      {pronto && saidas.length > 0 && <div className="pedido saida" role="status"><p>{saidas.join(' ')}</p><button type="button" className="claro curto" onClick={limparSaidas}>Entendi</button></div>}
+      {pronto ? <Tela rota={rota} /> : <div className="tela">{erro ? <Falha texto={erro} tentar={() => void app.recarregar(true)} /> : <Espera />}</div>}
       {comAbas && <Abas rota={rota} />}
-      <div className="aviso" role="status" aria-live="polite">{aviso && <p>{aviso}</p>}</div>
+      <div className="aviso" role="status" aria-live="polite">{app.aviso && <p>{app.aviso}</p>}</div>
     </Contexto>
   );
 }

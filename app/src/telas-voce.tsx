@@ -77,7 +77,7 @@ export function Ajustes() {
       <form className="pilha p8" onSubmit={(e) => { e.preventDefault(); void rodar(async () => { await banco.criarPerfil(apelido); await recarregar(); avisar('Apelido trocado.'); }); }}>
         <label htmlFor="apelido">Seu apelido</label><div className="lado"><input id="apelido" maxLength={24} value={apelido} onChange={(e) => setApelido(e.target.value)} /><button className="cheio curto" disabled={ocupada || !apelido.trim() || apelido.trim() === perfil!.apelido}>Salvar</button></div>
       </form>
-      <section className="bloco"><strong>Sua conta</strong><p className="nota">{anonima ? `Seus pontos estão guardados só neste navegador. Se você limpar os dados dele ou trocar de celular, eles se perdem.${banco.contaPorEmail ? '' : ' Guardar com e-mail chega em breve.'}` : `Guardada com ${sessao?.user.email}.`}</p>{anonima && banco.contaPorEmail && <a className="botao claro" href="#/conta">Guardar com um e-mail</a>}</section>
+      <section className="bloco"><strong>Sua conta</strong><p className="nota">{anonima ? `Seus pontos estão guardados só neste navegador. Se você limpar os dados dele ou trocar de celular, eles se perdem. No iPhone, ficar vários dias sem abrir também pode apagar.${banco.contaPorEmail ? '' : ' Guardar com e-mail chega em breve.'}` : `Guardada com ${sessao?.user.email}.`}</p>{anonima && banco.contaPorEmail && <a className="botao claro" href="#/conta">Guardar com um e-mail</a>}</section>
       <div className="fim pilha p8">
         {!anonima && <button type="button" className="claro" onClick={() => setJanela('sair')}>Sair deste celular</button>}
         <button type="button" className="elo" onClick={() => setJanela('apagar')}>Apagar minha conta e meus dados</button>
@@ -89,7 +89,7 @@ export function Ajustes() {
 }
 
 export function Gerir() {
-  const { grupo, perfil, recarregar: recarregarApp, avisar } = useApp();
+  const { grupo, perfil, recarregar: recarregarApp, avisar, esquecer } = useApp();
   const sala = grupo!.sala_id;
   const { dados, erro, recarregar } = useDados(async () => {
     const [r, gente, proximos, sugestoes] = await Promise.all([banco.resumo(sala), banco.ranking(sala, null), banco.habitosDaProxima(sala), banco.sugestoes()]);
@@ -120,8 +120,8 @@ export function Gerir() {
         <button type="button" className="elo" onClick={() => setJanela('sair')}>Sair do grupo</button>
       </div>
       {janela === 'codigo' && <Confirmar titulo="Trocar o código?" texto="O link e o código atuais param de funcionar. Quem já entrou continua no grupo." sim="Trocar código" ocupada={ocupada} fechar={fechar} fazer={() => void rodar(async () => { await banco.trocarCodigo(sala); fechar(); ir('/convidar'); })} />}
-      {janela === 'sair' && <Confirmar titulo={`Sair de ${r.nome}?`} texto={r.participantes === 1 ? 'Só tem você no grupo, então ele será apagado.' : r.sou_criadora ? 'Seus pontos deixam de contar na meta. A participante mais antiga passa a cuidar do grupo.' : 'Seus pontos deixam de contar na meta do grupo.'} sim="Sair do grupo" ocupada={ocupada} fechar={fechar} fazer={() => void rodar(async () => { await banco.sairDoGrupo(sala); ir('/grupo'); await recarregarApp(); })} />}
-      {janela && typeof janela === 'object' && <Confirmar titulo={`Remover ${janela.apelido}?`} texto="Ela deixa de ver o grupo e os pontos dela saem da meta. Se ainda tiver o link, pode pedir para entrar de novo: troque o código para evitar." sim="Remover" ocupada={ocupada} fechar={fechar} fazer={() => void rodar(async () => { await banco.remover(sala, janela.usuaria_id); fechar(); await recarregar(); })} />}
+      {janela === 'sair' && <Confirmar titulo={`Sair de ${r.nome}?`} texto={r.participantes === 1 ? 'Só tem você no grupo, então ele será apagado.' : r.sou_criadora ? 'Seus pontos deixam de contar na meta. A participante mais antiga passa a cuidar do grupo.' : 'Seus pontos deixam de contar na meta do grupo.'} sim="Sair do grupo" ocupada={ocupada} fechar={fechar} fazer={() => void rodar(async () => { await banco.sairDoGrupo(sala); esquecer(sala); ir('/grupo'); await recarregarApp(true); })} />}
+      {janela && typeof janela === 'object' && <Confirmar titulo={`Remover ${janela.apelido}?`} texto={`Ela deixa de ver o grupo e os pontos dela saem da meta. ${r.entrada === 'aberta' ? 'Com o link atual ela consegue entrar de novo na hora: troque o código depois de remover.' : 'Com o link atual ela pode pedir para entrar de novo, e você decide.'}`} sim="Remover" ocupada={ocupada} fechar={fechar} fazer={() => void rodar(async () => { await banco.remover(sala, janela.usuaria_id); fechar(); await recarregar(); })} />}
     </div>
   );
 }

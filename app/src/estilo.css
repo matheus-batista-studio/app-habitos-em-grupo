@@ -97,3 +97,4 @@ dialog{margin:auto;border:0;border-radius:24px;padding:0;width:min(92vw,390px);m
 @media (prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition:none!important}}
 @media (max-height:720px){.grande{font-size:28px}.capa{height:34dvh}}
 .junto{white-space:nowrap}.medio{font-size:21px}.dois .curto{padding:6px 4px}.topo-faixa{padding-top:0}.topo-faixa>.faixa{margin:0 -20px}
+.saida{margin:14px 20px 0}

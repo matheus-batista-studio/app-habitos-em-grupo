@@ -5,7 +5,7 @@ import { lerCodigo, linkDoConvite, mostrarCodigo, plural } from './regras';
 import { EditorDeHabitos, Escolha, Espera, Falha, Faixa, Topo } from './ui';
 
 export function Entrada() {
-  const { abrirConvite, perfil } = useApp();
+  const { perfil } = useApp();
   const [aberto, setAberto] = useState(false);
   const [codigo, setCodigo] = useState('');
   return (
@@ -17,7 +17,7 @@ export function Entrada() {
         <div className="fim pilha">
           <button type="button" className="cheio" onClick={() => ir('/criar')}>Criar meu grupo</button>
           {aberto ? (
-            <form className="pilha p8" onSubmit={(e) => { e.preventDefault(); const c = lerCodigo(codigo); if (c) abrirConvite(c); }}>
+            <form className="pilha p8" onSubmit={(e) => { e.preventDefault(); const c = lerCodigo(codigo); if (c) ir(`/convite/${c}`); }}>
               <label htmlFor="codigo">Código do grupo</label>
               <div className="lado"><input id="codigo" autoFocus autoComplete="off" autoCapitalize="characters" placeholder="Ex.: ABC 234" value={codigo} onChange={(e) => setCodigo(e.target.value)} /><button className="cheio curto">Entrar</button></div>
             </form>
@@ -40,7 +40,7 @@ export function TelaConvite({ codigo }: { codigo: string }) {
     if (!perfil) await banco.criarPerfil(nome);
     const r = await banco.entrar(codigo);
     escolher(r.sala_id);
-    await recarregar();
+    await recarregar(true);
     abrirConvite(null);
     ir('/grupo');
   });
@@ -49,7 +49,7 @@ export function TelaConvite({ codigo }: { codigo: string }) {
     <div className="tela escura sem-margem">
       <Faixa />
       <div className="convite">
-        <div className="entre"><span className="marca">Girlies</span>{perfil && <button type="button" className="elo-claro" onClick={sair}>Agora não</button>}</div>
+        <div className="entre"><span className="marca">Girlies</span><button type="button" className="elo-claro" onClick={sair}>Agora não</button></div>
         <div><p className="claro-txt">Você foi chamada para</p><h1 className="enorme">{c.nome}</h1></div>
         <div className="lado centro">
           <div className="rostos" aria-hidden="true">{(c.iniciais ?? []).map((x, k) => <span key={k}>{x}</span>)}</div>
@@ -84,7 +84,7 @@ export function CriarGrupo() {
     if (!perfil) await banco.criarPerfil(apelido);
     const g = await banco.criarGrupo(nome, Number(dias), itens);
     escolher(g.id);
-    await recarregar();
+    await recarregar(true);
     ir('/convidar');
   });
   const falta = !nome.trim() ? 'Dê um nome ao grupo' : !perfil && !apelido.trim() ? 'Diga como te chamam' : !itens.length ? 'Escolha um hábito' : '';

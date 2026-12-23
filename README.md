@@ -2,7 +2,7 @@
 
 Protótipo da primeira versão de um app em que grupos de amigas somam treinos e hábitos para bater uma meta semanal juntas. É uma comunidade feminina. Nome nas telas: **Girlies**.
 
-Fase atual: protótipo navegável, sem código de app ainda.
+Fase atual: versão de teste do app, ligada ao banco, em https://matheus-batista-studio.github.io/app-habitos-em-grupo/teste/ (código em `app/`, banco em `supabase/`). O protótipo continua na raiz.
 
 ## Ver o protótipo
 
