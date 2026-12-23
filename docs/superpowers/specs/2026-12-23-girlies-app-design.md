@@ -351,3 +351,25 @@ Nenhuma destas foi pedida por ele. Qualquer uma pode ser trocada antes de começ
 ## 11. O que fica a critério de quem constrói
 
 Estrutura de pastas e componentes, biblioteca de estado e de rotas, nomes de tabelas e colunas, formato das funções do banco, ferramenta de teste, e detalhes de animação, desde que o comportamento da seção 5 e o visual do protótipo sejam respeitados.
+
+## 12. Fases de entrega
+
+Pedido do Mateus em 23/12/2026: colocar o app no ar para mexer nas funcionalidades, com a proteção vindo depois.
+
+**Fase 1: versão de teste**
+
+- Para o Mateus, a Nicolle e quem eles chamarem sabendo que é teste.
+- Entra tudo da seção 5: grupos, hábitos, registro por toque ou foto, meta, ranking, feed, Meus hábitos, constância, convite, conta e painel.
+- Endereço de teste, sem domínio próprio. Login por sessão anônima e por link no e-mail.
+- Quatro proteções entram já, porque são estrutura e não recurso, e colocar depois é arriscado:
+  1. regras de acesso no banco (cada uma só lê o que é dela e dos grupos dela);
+  2. fotos em armazenamento privado;
+  3. foto sem localização embutida;
+  4. nenhum segredo no repositório.
+
+**Fase 2: antes de qualquer grupo real**
+
+- O restante da seção 6: aprovação como padrão, recém-chegada sem fotos, validade do link, cadeia de convite, denúncia e banimento, período do dia no feed, regras de bem-estar revisadas pela Nicolle, verificação em duas etapas nas contas.
+- Lembretes por notificação, login com Google, domínio na Cloudflare, termos de uso e política de privacidade, plano pago do Supabase.
+
+**Regra entre as fases:** enquanto a fase 2 não estiver pronta, o endereço não é divulgado e nenhum grupo real é convidado.
