@@ -16,6 +16,8 @@ Banco Postgres no Supabase. As regras ficam em funções no esquema `interno`, q
 | Função | Parâmetros | Devolve |
 |---|---|---|
 | `criar_perfil` | `p_apelido` | perfil; chamar de novo troca o apelido |
+| `meu_perfil` | | `id, apelido, declarou, admin`; nulo antes de `criar_perfil` |
+| `apagar_conta` | | apaga a usuária e tudo dela; apagar as fotos antes |
 | `confirmar_conta` | | perfil com a declaração e o aceite dos termos |
 | `meus_habitos` | | hábitos de hoje: `chave, nome, modo, conta_em_grupo, feito, com_foto, lembrete_hora, habito_id` (`habito_id` só no que é pessoal) |
 | `adicionar_habito_pessoal` | `p_item` (habito) | hábito |
@@ -31,6 +33,7 @@ Banco Postgres no Supabase. As regras ficam em funções no esquema `interno`, q
 | `definir_entrada` | `p_sala, p_entrada` | |
 | `trocar_codigo` | `p_sala` | código novo |
 | `definir_habitos_do_grupo` | `p_sala, p_habitos` (a lista completa) | vale na próxima segunda |
+| `habitos_da_proxima_semana` | `p_sala` | `chave, nome, modo`, já com a troca marcada |
 | `registrar` | `p_chave, p_foto_path` (opcional) | registro de hoje |
 | `desfazer` | `p_chave` | |
 | `dar_forca` | `p_registro, p_dar` | |
