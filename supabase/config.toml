@@ -1,0 +1,8 @@
+project_id = "girlies"
+
+[db]
+major_version = 17
+
+[auth]
+enable_anonymous_sign_ins = true
+enable_manual_linking = true
