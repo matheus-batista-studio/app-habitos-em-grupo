@@ -31,31 +31,38 @@ O app tem duas portas de entrada. Quem recebe um convite já cai no grupo; quem 
 | A4 | `Feito.dc.html` | Treino registrado |
 | A5 | `CriarConta.dc.html` | Criar conta e escolher o lembrete, depois do primeiro check-in |
 | B1 | `Entrada.dc.html` | Boas-vindas, para quem chega sem convite |
-| B2 | `CriarGrupo.dc.html` | Criar grupo |
+| B2 | `CriarGrupo.dc.html` | Criar grupo e escolher até 4 hábitos, cada um por toque ou foto |
 | B3 | `Convidar.dc.html` | Convidar |
+| Dia a dia | `MeusHabitos.dc.html` | Meus hábitos: a sala só da pessoa, sem ranking |
+| Dia a dia | `NovoHabito.dc.html` | Novo hábito: sugestões ou hábito livre, toque ou foto, lembrete |
 | Dia a dia | `Ranking.dc.html` | Ranking da semana (geral, treino, água) |
-| Dia a dia | `Voce.dc.html` | Constância pessoal |
+| Dia a dia | `Voce.dc.html` | Constância, alternando entre Meus hábitos e o grupo |
 | Fora do app | `Painel.dc.html` | Painel de constância, só para os fundadores |
 | | `canvas.json` | Posição das telas no canvas |
 
 ## Escopo da primeira versão
 
 - Criar grupo e convidar por link
-- Duas categorias separadas: treino e água
-- Check-in com foto no treino e um toque na água
-- 1 ponto por dia ativo em cada categoria, com teto diário
+- Comunidade feminina de wellness: os hábitos vão além do treino
+- Cada grupo escolhe até 4 hábitos, de uma lista de sugestões ou livres
+- Cada hábito é registrado por um toque ou por foto, à escolha
+- Meus hábitos: uma sala só da pessoa, com o mesmo motor do grupo, sem ranking e sem limite de 4
+- Hábito que está nos dois lugares vale nos dois com um registro só
+- 1 ponto por dia ativo em cada hábito, com teto diário
 - Meta semanal do grupo em destaque, ranking em segundo plano
 - Ranking que recomeça toda semana
 - Painel de constância: quantas pessoas continuam ativas por semana
 
-Fica para depois: salas abertas com desconhecidos, alimentação e sono, integração com relógio, pagamento, área para nutricionistas e personal.
+Fica para depois: salas abertas com desconhecidas, integração com relógio, pagamento, área para nutricionistas e personal.
 
 ## Decisões ainda em aberto
 
 - Conferir se o nome Girlies está livre (lojas de app, domínio e registro de marca)
 - Identidade visual: listras cherry `#670626` e blush `#E8B7C2`, Poppins nos textos e Playfair Display itálica nas palavras de destaque
 - Entrada sem senha, com conta criada depois do primeiro check-in
-- Fórmula da meta do grupo: pessoas × dias ativos × categorias
+- Fórmula da meta do grupo: pessoas × dias ativos × hábitos do grupo
+- Regra de entrada da comunidade só de mulheres
+- Se o hábito repetido em Meus hábitos e no grupo vale mesmo nos dois com um registro
 - "Dar força" a outra pessoa, que entrou para deixar as telas mais divertidas
 - Como o app ganha dinheiro
 

@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Meus hábitos</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@1,500;1,600;1,700&display=swap" rel="stylesheet">
+<style>
+body{margin:0;font-family:Poppins,system-ui,sans-serif}
+a{color:#670626;text-decoration:none}a:hover{color:#670626}
+button{font-family:inherit;cursor:pointer}
+a:focus-visible,button:focus-visible{outline:3px solid #670626;outline-offset:2px}
+button:active,a:active{transform:scale(.95)}
+.it{font-family:'Playfair Display',serif;font-style:italic;font-weight:600;letter-spacing:0;font-size:1.06em}
+.listras{background:repeating-linear-gradient(90deg,#670626 0 30px,#E8B7C2 30px 46px,#1A0A0E 46px 48px,#E8B7C2 48px 64px)}
+.listrinhas{background:repeating-linear-gradient(90deg,#670626 0 9px,#E8B7C2 9px 15px)}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; box-sizing: border-box; background: #FCF3F4; color: #670626; display: flex; flex-direction: column">
+<header style="padding: 20px 20px 0; display: flex; align-items: center; justify-content: space-between">
+<div style="display: flex; flex-direction: column; gap: 2px">
+<span style="font-size: 13px; font-weight: 600; color: #7A4A55">Só você vê</span>
+<h1 style="margin: 0; font-family: Poppins, sans-serif; font-weight: 800; letter-spacing: -0.02em; font-size: 26px">Meus <em class="it">hábitos</em></h1>
+</div>
+<a href="NovoHabito.dc.html" aria-label="Novo hábito" style="width: 44px; height: 44px; border-radius: 50%; background: #FFFFFF; display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14M5 12h14"></path></svg></a>
+</header>
+<main style="padding: 12px 20px; display: flex; flex-direction: column; gap: 12px; flex: 1; min-height: 0; overflow-y: auto">
+<section style="background: #670626; color: #FFFFFF; border-radius: 24px; padding: 16px 20px 18px; overflow: hidden; display: flex; flex-direction: column; gap: 10px">
+<div aria-hidden="true" class="listras" style="height: 20px; margin: -16px -20px 0"></div>
+<p style="margin: 0; font-family: Poppins, sans-serif; font-weight: 800; letter-spacing: -0.02em; font-size: 44px; line-height: 1">{{ feitos }} <span style="font-size: 17px; font-weight: 500; letter-spacing: 0; color: #F3CFD6">de {{ total }} hoje</span></p>
+<div role="img" aria-label="{{ feitos }} de {{ total }} hábitos feitos hoje" style="height: 12px; border-radius: 6px; overflow: hidden; background: rgba(255,255,255,0.18)"><div style="width: {{ pct }}; height: 100%; background: #FFFFFF; border-radius: 6px"></div></div>
+<p style="margin: 0; font-size: 13px; line-height: 1.4; color: #F3CFD6">Aqui não tem ranking. O que também é hábito da Turma das 6h vale nos dois lugares.</p>
+</section>
+<ul style="list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px">
+<sc-for list="{{ habitos }}" as="h" hint-placeholder-count="5">
+<li style="background: #FFFFFF; border-radius: 18px; padding: 9px 12px 9px 16px; display: flex; align-items: center; gap: 12px; min-height: 46px">
+<div style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 1px">
+<span style="display: flex; align-items: center; gap: 8px"><strong style="font-size: 15px">{{ h.nome }}</strong><sc-if value="{{ h.grupo }}" hint-placeholder-val="{{ false }}"><span style="font-size: 11px; font-weight: 700; color: #670626; background: #FCE4EC; border-radius: 8px; padding: 2px 8px; white-space: nowrap">conta no grupo</span></sc-if></span>
+<span style="font-size: 12px; color: #7A4A55">{{ h.sub }}</span>
+</div>
+<button type="button" aria-pressed="{{ h.on }}" aria-label="{{ h.rotulo }}" onClick="{{ h.marcar }}" style="width: 46px; height: 46px; flex: none; padding: 0; border-radius: 50%; border: 2px solid {{ h.bd }}; background: {{ h.bg }}; color: {{ h.fg }}; display: flex; align-items: center; justify-content: center">
+<sc-if value="{{ h.on }}" hint-placeholder-val="{{ false }}"><svg class="pop" aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.500l4.500 4.500L19 7.500"></path></svg></sc-if>
+<sc-if value="{{ h.cam }}" hint-placeholder-val="{{ false }}"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h3l1.500-2h7L17 8h3v11H4z"></path><circle cx="12" cy="13" r="3.500"></circle></svg></sc-if>
+</button>
+</li>
+</sc-for>
+</ul>
+<a href="NovoHabito.dc.html" style="display: flex; align-items: center; justify-content: center; min-height: 50px; border-radius: 16px; border: 2px dashed #B88D97; font-size: 15px; font-weight: 700">Novo hábito</a>
+</main>
+<nav aria-label="Principal" style="display: flex; background: #FFFFFF; border-top: 1px solid #F1DDE2; padding: 6px 12px 18px">
+<a href="Home.dc.html" style="flex: 1; display: flex; flex-direction: column; align-items: center; gap: 3px; padding: 6px 0; min-height: 44px; font-size: 12px; font-weight: 600; color: #7A4A55"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"></circle><path d="M2.500 20c0-3.600 2.900-6 6.500-6s6.500 2.400 6.500 6"></path><path d="M16 5a3.500 3.500 0 0 1 0 6.500M18 14.500c2.200.7 3.500 2.600 3.500 5.500"></path></svg>Grupo</a>
+<a href="MeusHabitos.dc.html" aria-current="page" style="flex: 1; display: flex; flex-direction: column; align-items: center; gap: 3px; padding: 6px 0; min-height: 44px; font-size: 12px; font-weight: 700; color: #670626"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"></circle><path d="M8 12.500l3 3 5-6"></path></svg>Meus hábitos</a>
+<a href="Ranking.dc.html" style="flex: 1; display: flex; flex-direction: column; align-items: center; gap: 3px; padding: 6px 0; min-height: 44px; font-size: 12px; font-weight: 600; color: #7A4A55"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 20V11M12 20V4M19 20v-6"></path></svg>Ranking</a>
+<a href="Voce.dc.html" style="flex: 1; display: flex; flex-direction: column; align-items: center; gap: 3px; padding: 6px 0; min-height: 44px; font-size: 12px; font-weight: 600; color: #7A4A55"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"></circle><path d="M4 21c0-4 3.600-7 8-7s8 3 8 7"></path></svg>Você</a>
+</nav>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+state = { f: { agua: true, sup: true } };
+renderVals() {
+const f = (this.state && this.state.f) || {};
+const ext = null;
+const extra = null;
+const base = [['treino', 'Treino', 'foto', '6h', 'treino'], ['agua', 'Água', 'toque', '', 'agua'], ['leitura', 'Leitura, 10 páginas', 'toque', '21h', ''], ['sup', 'Suplementação', 'toque', '8h', ''], ['ingles', 'Estudar inglês', 'toque', '', '']];
+const lista = extra ? base.concat([['novo', extra.nome, extra.modo, extra.hora, '']]) : base;
+const feito = (h) => ext && h[4] ? !!ext[h[4]] : !!f[h[0]];
+const n = lista.filter(feito).length;
+return {
+feitos: n,
+total: lista.length,
+pct: Math.round(n / lista.length * 100) + '%',
+habitos: lista.map((h) => {
+const on = feito(h);
+return {
+nome: h[1],
+sub: (h[2] === 'foto' ? 'Com foto' : 'Um toque') + (h[3] ? ', lembrete às ' + h[3] : ''),
+grupo: !!h[4],
+on: on,
+cam: !on && h[2] === 'foto',
+rotulo: (on ? 'Desmarcar ' : 'Marcar ') + h[1],
+bg: on ? '#670626' : '#FFFFFF',
+fg: on ? '#FFFFFF' : '#670626',
+bd: on ? '#670626' : '#E3C3CA',
+marcar: () => {
+if (ext && h[4]) { ext[h[4]] = !ext[h[4]]; this.setState({ t: Date.now() }); }
+else this.setState({ f: Object.assign({}, f, { [h[0]]: !on }) });
+}
+};
+})
+};
+}
+}
+</script>
+</body>
+</html>

@@ -4,11 +4,11 @@ AQUI = os.path.dirname(os.path.abspath(__file__))
 SRC = os.path.join(AQUI, '..', 'prototipo', '')
 GRUPOS = [('Entrada A: quem recebe um convite', ['Main','Home','CheckinTreino','Feito','CriarConta']),
           ('Entrada B: quem organiza', ['Entrada','CriarGrupo','Convidar']),
-          ('Dia a dia', ['Ranking','Voce']),
+          ('Dia a dia', ['MeusHabitos','NovoHabito','Ranking','Voce']),
           ('Só para vocês, fora do app', ['Painel'])]
 NAMES = [n for _, ns in GRUPOS for n in ns]
-LABEL = {'Main':'Convite','Home':'Grupo','CheckinTreino':'Check-in de treino','Feito':'Treino registrado','Ranking':'Ranking da semana','Voce':'Sua constância','CriarGrupo':'Criar grupo','Convidar':'Convidar','Painel':'Painel de constância','Entrada':'Boas-vindas','CriarConta':'Criar conta e lembrete'}
-HASH = {'Main':'convite','Home':'grupo','CheckinTreino':'checkin','Feito':'feito','Ranking':'ranking','Voce':'voce','CriarGrupo':'criar','Convidar':'convidar','Painel':'painel','Entrada':'boas-vindas','CriarConta':'conta'}
+LABEL = {'Main':'Convite','Home':'Grupo','CheckinTreino':'Check-in de treino','Feito':'Treino registrado','Ranking':'Ranking da semana','Voce':'Sua constância','CriarGrupo':'Criar grupo','Convidar':'Convidar','Painel':'Painel de constância','Entrada':'Boas-vindas','CriarConta':'Criar conta e lembrete','MeusHabitos':'Meus hábitos','NovoHabito':'Novo hábito'}
+HASH = {'Main':'convite','Home':'grupo','CheckinTreino':'checkin','Feito':'feito','Ranking':'ranking','Voce':'voce','CriarGrupo':'criar','Convidar':'convidar','Painel':'painel','Entrada':'boas-vindas','CriarConta':'conta','MeusHabitos':'meus-habitos','NovoHabito':'novo-habito'}
 
 def rep(s, a, b, n=1):
     assert s.count(a) >= 1, ('faltou', a[:60])
@@ -83,8 +83,11 @@ for n in NAMES:
             js = rep(js, "['Você', 2, 2]", "['Você', 2 + (app.treino ? 1 : 0), 2 + (app.agua ? 1 : 0)]")
         if n == 'Voce':
             js = rep(js, "['Esta', 'bb-....']", "['Esta', 'bb-' + (app.treino && app.agua ? 'b' : app.treino ? 't' : app.agua ? 'a' : '.') + '...']")
-            js = rep(js, "return {\nsel: {", "return {\ndiasAtivos: 20 + (app.treino || app.agua ? 1 : 0),\nsel: {")
-            body = rep(body, '">20 <span', '">{{ diasAtivos }} <span')
+        if n == 'MeusHabitos':
+            js = rep(js, 'const ext = null;', 'const ext = app;')
+            js = rep(js, 'const extra = null;', 'const extra = app.novo || null;')
+        if n == 'NovoHabito':
+            js = rep(js, "const final = (s.txt || '').trim() || s.sug || '';", "const final = (s.txt || '').trim() || s.sug || '';\napp.rascunho = final ? { nome: final, modo: s.modo, hora: s.hora } : null;")
     assert '</template>' not in body and '</script>' not in js
     tpls.append('<template id="t-%s">\n%s\n</template>' % (n, body))
     styles[n] = css

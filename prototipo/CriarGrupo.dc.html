@@ -20,7 +20,7 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid #6706
 .listrinhas{background:repeating-linear-gradient(90deg,#670626 0 9px,#E8B7C2 9px 15px)}
 </style>
 </helmet>
-<div style="width: 390px; height: 844px; box-sizing: border-box; background: #FCF3F4; color: #670626; display: flex; flex-direction: column; padding: 12px 20px 28px; gap: 20px">
+<div style="width: 390px; height: 844px; box-sizing: border-box; background: #FCF3F4; color: #670626; display: flex; flex-direction: column; padding: 12px 20px 24px; gap: 14px">
 <header style="display: flex; align-items: center; gap: 8px">
 <a href="Entrada.dc.html" aria-label="Voltar" style="width: 44px; height: 44px; margin-left: -10px; display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"></path></svg></a>
 <h1 style="margin: 0; font-family: Poppins, sans-serif; font-weight: 800; font-size: 24px; letter-spacing: -0.02em">Criar <em class="it">grupo</em></h1>
@@ -30,51 +30,85 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid #6706
 <input id="nome-grupo" type="text" onInput="{{ digitar }}" placeholder="Ex.: Turma das 6h" style="box-sizing: border-box; width: 100%; height: 52px; border: 2px solid #E3C3CA; border-radius: 14px; padding: 0 16px; font-size: 16px; color: #670626; background: #FFFFFF">
 </div>
 <section style="display: flex; flex-direction: column; gap: 8px">
-<h2 style="margin: 0; font-size: 15px; font-weight: 700">O que o grupo vai contar</h2>
-<sc-for list="{{ categorias }}" as="c" hint-placeholder-count="2">
-<button type="button" aria-pressed="{{ c.on }}" onClick="{{ c.toggle }}" style="display: flex; align-items: center; gap: 12px; min-height: 68px; padding: 0 16px; border: 0; border-radius: 18px; background: #FFFFFF; color: #670626; text-align: left">
-<span aria-hidden="true" style="width: 12px; height: 36px; border-radius: 6px; background: {{ c.cor }}"></span>
-<span style="flex: 1; display: flex; flex-direction: column; gap: 2px">
-<strong style="font-size: 16px">{{ c.nome }}</strong>
-<span style="font-size: 13px; color: #7A4A55">{{ c.prova }}</span>
-</span>
-<span aria-hidden="true" style="width: 48px; height: 28px; border-radius: 14px; background: {{ c.trilho }}; display: flex; align-items: center; padding: 3px; box-sizing: border-box; justify-content: {{ c.lado }}"><span style="width: 22px; height: 22px; border-radius: 50%; background: #FFFFFF"></span></span>
-</button>
+<div style="display: flex; align-items: baseline; justify-content: space-between">
+<h2 style="margin: 0; font-size: 15px; font-weight: 700">Hábitos do grupo</h2>
+<span style="font-size: 13px; font-weight: 700; color: #7A4A55">{{ contagem }}</span>
+</div>
+<sc-for list="{{ escolhidos }}" as="h" hint-placeholder-count="2">
+<div style="display: flex; align-items: center; gap: 10px; min-height: 44px; padding: 3px 4px 3px 14px; border-radius: 16px; background: #FFFFFF">
+<strong style="flex: 1; min-width: 0; font-size: 15px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap">{{ h.nome }}</strong>
+<div role="group" aria-label="Como registrar {{ h.nome }}" style="display: flex; border-radius: 12px; overflow: hidden; border: 2px solid #E3C3CA">
+<button type="button" aria-pressed="{{ h.toqueOn }}" onClick="{{ h.toque }}" style="min-height: 40px; padding: 0 12px; border: 0; font-size: 13px; font-weight: 700; background: {{ h.tbg }}; color: {{ h.tfg }}">Toque</button>
+<button type="button" aria-pressed="{{ h.fotoOn }}" onClick="{{ h.foto }}" style="min-height: 40px; padding: 0 12px; border: 0; font-size: 13px; font-weight: 700; background: {{ h.fbg }}; color: {{ h.ffg }}">Foto</button>
+</div>
+<button type="button" aria-label="Tirar {{ h.nome }}" onClick="{{ h.tirar }}" style="width: 44px; height: 44px; flex: none; padding: 0; border: 0; border-radius: 12px; background: transparent; color: #7A4A55; display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"></path></svg></button>
+</div>
 </sc-for>
-<p style="margin: 0; font-size: 13px; color: #7A4A55">Sono e alimentação entram em uma próxima versão.</p>
+<div role="group" aria-label="Sugestões de hábito" style="display: flex; flex-wrap: wrap; gap: 6px; opacity: {{ opaco }}">
+<sc-for list="{{ sugestoes }}" as="c" hint-placeholder-count="6">
+<button type="button" aria-disabled="{{ cheio }}" onClick="{{ c.add }}" style="min-height: 40px; padding: 0 12px; border-radius: 20px; font-size: 13px; font-weight: 600; background: #FFFFFF; color: #670626; border: 2px solid #E3C3CA">{{ c.nome }}</button>
+</sc-for>
+</div>
+<div style="display: flex; gap: 8px">
+<label for="outro-habito" style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">Outro hábito</label>
+<input id="outro-habito" type="text" autocomplete="off" onInput="{{ digitarHabito }}" placeholder="Outro hábito, do jeito de vocês" style="box-sizing: border-box; flex: 1; min-width: 0; height: 46px; border: 2px solid #E3C3CA; border-radius: 14px; padding: 0 14px; font-size: 15px; color: #670626; background: #FFFFFF">
+<button type="button" aria-disabled="{{ cheio }}" onClick="{{ addLivre }}" style="min-height: 46px; padding: 0 16px; border: 0; border-radius: 14px; background: #E8B7C2; color: #670626; font-size: 14px; font-weight: 700">Incluir</button>
+</div>
+<p style="margin: 0; font-size: 12px; color: #7A4A55">Até 4 hábitos por grupo, para a meta continuar simples.</p>
 </section>
 <section style="display: flex; flex-direction: column; gap: 10px">
 <h2 style="margin: 0; font-size: 15px; font-weight: 700">Meta: dias ativos por pessoa na semana</h2>
 <div role="group" aria-label="Dias ativos por pessoa" style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px">
 <sc-for list="{{ opcoes }}" as="o" hint-placeholder-count="4">
-<button type="button" aria-pressed="{{ o.on }}" onClick="{{ o.pick }}" style="min-height: 48px; border-radius: 14px; font-size: 17px; font-weight: 800; background: {{ o.bg }}; color: {{ o.fg }}; border: 2px solid {{ o.bd }}">{{ o.n }}</button>
+<button type="button" aria-pressed="{{ o.on }}" onClick="{{ o.pick }}" style="min-height: 44px; border-radius: 14px; font-size: 17px; font-weight: 800; background: {{ o.bg }}; color: {{ o.fg }}; border: 2px solid {{ o.bd }}">{{ o.n }}</button>
 </sc-for>
 </div>
-<p style="margin: 0; font-size: 13px; line-height: 1.45; color: #7A4A55">Com 6 pessoas, a meta do grupo fica em <strong style="color: #670626">{{ meta }} pontos</strong> por semana. Ela se ajusta sozinha quando alguém entra ou sai.</p>
+<p style="margin: 0; font-size: 12px; line-height: 1.4; color: #7A4A55">Com 6 pessoas, a meta do grupo fica em <strong style="color: #670626">{{ meta }} pontos</strong> por semana. Ela se ajusta sozinha quando alguém entra ou sai.</p>
 </section>
 <a href="Convidar.dc.html" style="margin-top: auto; display: flex; align-items: center; justify-content: center; min-height: 56px; border-radius: 16px; background: #670626; color: #FFFFFF; font-weight: 700; font-size: 17px; text-align: center; padding: 0 16px">{{ rotulo }}</a>
 </div>
 </x-dc>
 <script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
 class Component extends DCLogic {
-state = { treino: true, agua: true, dias: 4, nome: '' };
+state = { sel: [['Treino', 'foto'], ['Água', 'toque']], dias: 4, nome: '', txt: '' };
 renderVals() {
-const s = this.state || { treino: true, agua: true, dias: 4, nome: '' };
+const s = this.state || { sel: [['Treino', 'foto'], ['Água', 'toque']], dias: 4, nome: '', txt: '' };
 const nome = (s.nome || '').trim();
-const cats = [['treino', 'Treino', 'Comprovado com foto tirada na hora', '#670626'], ['agua', 'Água', 'Marcada com um toque, sem foto', '#E0668A']];
-const ligadas = (s.treino ? 1 : 0) + (s.agua ? 1 : 0);
+const sel = s.sel || [];
+const cheio = sel.length >= 4;
+const tem = (n) => sel.some((h) => h[0].toLowerCase() === n.toLowerCase());
+const incluir = (n, modo) => { if (!cheio && n && !tem(n)) this.setState({ sel: sel.concat([[n, modo]]) }); };
+const trocar = (i, modo) => this.setState({ sel: sel.map((h, k) => k === i ? [h[0], modo] : h) });
 return {
-meta: 6 * s.dias * ligadas,
+meta: 6 * s.dias * sel.length,
+contagem: sel.length + ' de 4',
+cheio: cheio,
+opaco: cheio ? '0.45' : '1',
 rotulo: nome ? 'Criar ' + nome.slice(0, 18) + ' e convidar' : 'Criar e convidar',
 digitar: (e) => this.setState({ nome: e.target.value }),
-categorias: cats.map((c) => ({
-nome: c[1],
-prova: c[2],
-cor: c[3],
-on: !!s[c[0]],
-trilho: s[c[0]] ? '#670626' : '#B88D97',
-lado: s[c[0]] ? 'flex-end' : 'flex-start',
-toggle: () => this.setState({ [c[0]]: !s[c[0]] })
+digitarHabito: (e) => this.setState({ txt: e.target.value }),
+addLivre: () => {
+const n = (s.txt || '').trim().slice(0, 24);
+const campo = document.getElementById('outro-habito');
+if (cheio || !n || tem(n)) return;
+if (campo) campo.value = '';
+this.setState({ sel: sel.concat([[n, 'toque']]), txt: '' });
+},
+escolhidos: sel.map((h, i) => ({
+nome: h[0],
+toqueOn: h[1] === 'toque',
+fotoOn: h[1] === 'foto',
+tbg: h[1] === 'toque' ? '#670626' : '#FFFFFF',
+tfg: h[1] === 'toque' ? '#FFFFFF' : '#670626',
+fbg: h[1] === 'foto' ? '#670626' : '#FFFFFF',
+ffg: h[1] === 'foto' ? '#FFFFFF' : '#670626',
+toque: () => trocar(i, 'toque'),
+foto: () => trocar(i, 'foto'),
+tirar: () => this.setState({ sel: sel.filter((x, k) => k !== i) })
+})),
+sugestoes: ['Treino', 'Água', 'Leitura', 'Suplementação', 'Dormir cedo', 'Alongamento', 'Meditação', 'Estudar'].filter((n) => !tem(n)).map((n) => ({
+nome: n,
+add: () => incluir(n, n === 'Treino' ? 'foto' : 'toque')
 })),
 opcoes: [3, 4, 5, 6].map((n) => ({
 n: n,

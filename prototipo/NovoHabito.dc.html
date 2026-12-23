@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Novo hábito</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@1,500;1,600;1,700&display=swap" rel="stylesheet">
+<style>
+body{margin:0;font-family:Poppins,system-ui,sans-serif}
+a{color:#670626;text-decoration:none}a:hover{color:#670626}
+button{font-family:inherit;cursor:pointer}
+a:focus-visible,button:focus-visible{outline:3px solid #670626;outline-offset:2px}
+button:active,a:active{transform:scale(.95)}
+.it{font-family:'Playfair Display',serif;font-style:italic;font-weight:600;letter-spacing:0;font-size:1.06em}
+.listras{background:repeating-linear-gradient(90deg,#670626 0 30px,#E8B7C2 30px 46px,#1A0A0E 46px 48px,#E8B7C2 48px 64px)}
+.listrinhas{background:repeating-linear-gradient(90deg,#670626 0 9px,#E8B7C2 9px 15px)}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; box-sizing: border-box; background: #FCF3F4; color: #670626; display: flex; flex-direction: column; padding: 12px 20px 28px; gap: 18px">
+<header style="display: flex; align-items: center; gap: 8px">
+<a href="MeusHabitos.dc.html" aria-label="Voltar" style="width: 44px; height: 44px; margin-left: -10px; display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"></path></svg></a>
+<h1 style="margin: 0; font-family: Poppins, sans-serif; font-weight: 800; letter-spacing: -0.02em; font-size: 24px">Novo <em class="it">hábito</em></h1>
+</header>
+<section style="display: flex; flex-direction: column; gap: 8px">
+<h2 style="margin: 0; font-size: 15px; font-weight: 700">Sugestões</h2>
+<div role="group" aria-label="Sugestões de hábito" style="display: flex; flex-wrap: wrap; gap: 8px">
+<sc-for list="{{ sugestoes }}" as="c" hint-placeholder-count="7">
+<button type="button" aria-pressed="{{ c.on }}" onClick="{{ c.pick }}" style="min-height: 40px; padding: 0 14px; border-radius: 20px; font-size: 14px; font-weight: 600; background: {{ c.bg }}; color: {{ c.fg }}; border: 2px solid {{ c.bd }}">{{ c.nome }}</button>
+</sc-for>
+</div>
+</section>
+<div style="display: flex; flex-direction: column; gap: 8px">
+<label for="habito" style="font-size: 15px; font-weight: 700">Ou escreva o seu</label>
+<input id="habito" type="text" autocomplete="off" onInput="{{ digitar }}" placeholder="Ex.: Estudar inglês" style="box-sizing: border-box; width: 100%; height: 52px; border: 2px solid #E3C3CA; border-radius: 14px; padding: 0 16px; font-size: 16px; color: #670626; background: #FFFFFF">
+</div>
+<section style="display: flex; flex-direction: column; gap: 8px">
+<h2 style="margin: 0; font-size: 15px; font-weight: 700">Como você registra</h2>
+<div role="group" aria-label="Como registrar" style="display: grid; grid-template-columns: 1fr 1fr; gap: 8px">
+<sc-for list="{{ modos }}" as="m" hint-placeholder-count="2">
+<button type="button" aria-pressed="{{ m.on }}" onClick="{{ m.pick }}" style="min-height: 64px; padding: 8px 12px; border-radius: 16px; text-align: left; display: flex; flex-direction: column; justify-content: center; gap: 2px; background: {{ m.bg }}; color: {{ m.fg }}; border: 2px solid {{ m.bd }}"><strong style="font-size: 15px">{{ m.nome }}</strong><span style="font-size: 12px">{{ m.sub }}</span></button>
+</sc-for>
+</div>
+</section>
+<section style="display: flex; flex-direction: column; gap: 8px">
+<h2 style="margin: 0; font-size: 15px; font-weight: 700">Lembrete</h2>
+<div role="group" aria-label="Horário do lembrete" style="display: flex; flex-wrap: wrap; gap: 8px">
+<sc-for list="{{ horas }}" as="o" hint-placeholder-count="5">
+<button type="button" aria-pressed="{{ o.on }}" onClick="{{ o.pick }}" style="min-height: 40px; padding: 0 14px; border-radius: 20px; font-size: 14px; font-weight: 600; background: {{ o.bg }}; color: {{ o.fg }}; border: 2px solid {{ o.bd }}">{{ o.nome }}</button>
+</sc-for>
+</div>
+</section>
+<p style="margin: 0; font-size: 13px; line-height: 1.45; color: #7A4A55">Este hábito fica só em Meus hábitos. Os hábitos de um grupo são escolhidos por quem cria o grupo.</p>
+<a href="MeusHabitos.dc.html" data-acao="add-habito" style="margin-top: auto; display: flex; align-items: center; justify-content: center; min-height: 56px; border-radius: 16px; background: #670626; color: #FFFFFF; font-weight: 700; font-size: 17px; text-align: center; padding: 0 16px">{{ rotulo }}</a>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+state = { txt: '', sug: '', modo: 'toque', hora: '' };
+renderVals() {
+const s = this.state || { txt: '', sug: '', modo: 'toque', hora: '' };
+const final = (s.txt || '').trim() || s.sug || '';
+const cor = (on) => ({ bg: on ? '#670626' : '#FFFFFF', fg: on ? '#FFFFFF' : '#670626', bd: on ? '#670626' : '#E3C3CA' });
+return {
+rotulo: final ? 'Adicionar ' + final.slice(0, 22) : 'Adicionar hábito',
+digitar: (e) => this.setState({ txt: e.target.value }),
+sugestoes: ['Leitura', 'Suplementação', 'Dormir cedo', 'Alongamento', 'Meditação', 'Skincare', 'Estudar'].map((nome) => {
+const on = !(s.txt || '').trim() && s.sug === nome;
+return Object.assign({ nome: nome, on: on, pick: () => this.setState({ sug: on ? '' : nome }) }, cor(on));
+}),
+modos: [['toque', 'Um toque', 'Marcou, contou'], ['foto', 'Com foto', 'Tirada na hora']].map((m) => {
+const on = s.modo === m[0];
+return Object.assign({ nome: m[1], sub: m[2], on: on, pick: () => this.setState({ modo: m[0] }) }, cor(on));
+}),
+horas: [['', 'Sem lembrete'], ['6h', '6h'], ['8h', '8h'], ['12h', '12h'], ['21h', '21h']].map((h) => {
+const on = s.hora === h[0];
+return Object.assign({ nome: h[1], on: on, pick: () => this.setState({ hora: h[0] }) }, cor(on));
+})
+};
+}
+}
+</script>
+</body>
+</html>

@@ -24,18 +24,27 @@ button:active,a:active{transform:scale(.95)}
 <header style="padding: 20px 20px 0">
 <h1 style="margin: 0; font-family: Poppins, sans-serif; font-weight: 800; font-size: 26px; letter-spacing: -0.02em">Sua <em class="it">constância</em></h1>
 </header>
-<main style="padding: 16px 20px; display: flex; flex-direction: column; gap: 16px; flex: 1">
-<section style="background: #670626; color: #FFFFFF; border-radius: 24px; padding: 20px; display: flex; flex-direction: column; gap: 8px">
-<p style="margin: 0; font-family: Poppins, sans-serif; font-weight: 800; font-size: 48px; line-height: 1; letter-spacing: -0.03em">20 <span style="font-size: 18px; font-weight: 500; letter-spacing: 0; color: #F3CFD6">dias ativos</span></p>
-<p style="margin: 0; font-size: 14px; line-height: 1.4; color: #F3CFD6">nas últimas 6 semanas. Dia ativo é dia com treino, com água ou com os dois.</p>
+<main style="padding: 12px 20px 14px; display: flex; flex-direction: column; gap: 12px; flex: 1">
+<div role="group" aria-label="Ver a constância de" style="display: flex; gap: 4px; padding: 4px; background: #FFFFFF; border-radius: 16px">
+<button type="button" aria-pressed="{{ abaM.on }}" onClick="{{ abaM.pick }}" style="flex: 1; min-height: 40px; border: 0; border-radius: 12px; font-size: 14px; font-weight: 700; background: {{ abaM.bg }}; color: {{ abaM.fg }}">Meus hábitos</button>
+<button type="button" aria-pressed="{{ abaG.on }}" onClick="{{ abaG.pick }}" style="flex: 1; min-height: 40px; border: 0; border-radius: 12px; font-size: 14px; font-weight: 700; background: {{ abaG.bg }}; color: {{ abaG.fg }}">Turma das 6h</button>
+</div>
+<section style="background: #670626; color: #FFFFFF; border-radius: 24px; padding: 16px 20px; display: flex; flex-direction: column; gap: 6px">
+<p style="margin: 0; font-family: Poppins, sans-serif; font-weight: 800; font-size: 42px; line-height: 1; letter-spacing: -0.03em">{{ diasAtivos }} <span style="font-size: 18px; font-weight: 500; letter-spacing: 0; color: #F3CFD6">dias ativos</span></p>
+<p style="margin: 0; font-size: 14px; line-height: 1.4; color: #F3CFD6">nas últimas 6 semanas. {{ regra }}</p>
 </section>
 <section style="display: flex; flex-direction: column; gap: 10px">
 <div style="display: flex; align-items: center; justify-content: space-between">
 <h2 style="margin: 0; font-size: 16px; font-weight: 700">Semana a semana</h2>
+<sc-if value="{{ grupo }}" hint-placeholder-val="{{ true }}">
 <div style="display: flex; align-items: center; gap: 12px; font-size: 12px; font-weight: 600; color: #7A4A55">
 <span style="display: flex; align-items: center; gap: 5px"><span style="width: 9px; height: 9px; border-radius: 2px; background: #670626"></span>treino</span>
 <span style="display: flex; align-items: center; gap: 5px"><span style="width: 9px; height: 9px; border-radius: 50%; background: #E0668A"></span>água</span>
 </div>
+</sc-if>
+<sc-if value="{{ meu }}" hint-placeholder-val="{{ false }}">
+<span style="font-size: 12px; font-weight: 600; color: #7A4A55">hábitos feitos por dia, de 5</span>
+</sc-if>
 </div>
 <div style="display: flex; flex-direction: column; gap: 4px">
 <div aria-hidden="true" style="display: grid; grid-template-columns: 50px repeat(7, 30px) 1fr; gap: 4px; font-size: 11px; font-weight: 700; color: #7A4A55; text-align: center">
@@ -45,9 +54,10 @@ button:active,a:active{transform:scale(.95)}
 <div style="display: grid; grid-template-columns: 50px repeat(7, 30px) 1fr; gap: 4px; align-items: center; padding: 2px 6px; margin: 0 -6px; border-radius: 10px; background: {{ s.faixa }}">
 <span style="font-size: 12px; font-weight: 600; color: #8A1B3D">{{ s.rotulo }}</span>
 <sc-for list="{{ s.dias }}" as="d" hint-placeholder-count="7">
-<span aria-hidden="true" style="width: 30px; height: 30px; box-sizing: border-box; border-radius: 8px; background: {{ d.fundo }}; border: {{ d.borda }}; display: flex; align-items: center; justify-content: center; gap: 3px">
-<span style="width: 8px; height: 8px; border-radius: 2px; background: {{ d.t }}"></span>
-<span style="width: 8px; height: 8px; border-radius: 50%; background: {{ d.a }}"></span>
+<span aria-hidden="true" style="width: 30px; height: 30px; box-sizing: border-box; border-radius: 8px; background: {{ d.fundo }}; border: {{ d.borda }}; color: {{ d.cor }}; font-size: 13px; font-weight: 700; display: flex; align-items: center; justify-content: center; gap: 3px">
+<span style="display: {{ d.gd }}; width: 8px; height: 8px; border-radius: 2px; background: {{ d.t }}"></span>
+<span style="display: {{ d.gd }}; width: 8px; height: 8px; border-radius: 50%; background: {{ d.a }}"></span>
+<span style="display: {{ d.md }}">{{ d.n }}</span>
 </span>
 </sc-for>
 <span style="font-size: 12px; font-weight: 700; text-align: right; white-space: nowrap">{{ s.total }}</span>
@@ -67,6 +77,7 @@ button:active,a:active{transform:scale(.95)}
 </main>
 <nav aria-label="Principal" style="display: flex; background: #FFFFFF; border-top: 1px solid #F1DDE2; padding: 6px 12px 18px">
 <a href="Home.dc.html" style="flex: 1; display: flex; flex-direction: column; align-items: center; gap: 3px; padding: 6px 0; min-height: 44px; font-size: 12px; font-weight: 600; color: #7A4A55"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"></circle><path d="M2.500 20c0-3.600 2.900-6 6.500-6s6.500 2.400 6.500 6"></path><path d="M16 5a3.500 3.500 0 0 1 0 6.500M18 14.500c2.200.7 3.500 2.600 3.500 5.500"></path></svg>Grupo</a>
+<a href="MeusHabitos.dc.html" style="flex: 1; display: flex; flex-direction: column; align-items: center; gap: 3px; padding: 6px 0; min-height: 44px; font-size: 12px; font-weight: 600; color: #7A4A55"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"></circle><path d="M8 12.500l3 3 5-6"></path></svg>Meus hábitos</a>
 <a href="Ranking.dc.html" style="flex: 1; display: flex; flex-direction: column; align-items: center; gap: 3px; padding: 6px 0; min-height: 44px; font-size: 12px; font-weight: 600; color: #7A4A55"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 20V11M12 20V4M19 20v-6"></path></svg>Ranking</a>
 <a href="Voce.dc.html" aria-current="page" style="flex: 1; display: flex; flex-direction: column; align-items: center; gap: 3px; padding: 6px 0; min-height: 44px; font-size: 12px; font-weight: 700; color: #670626"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"></circle><path d="M4 21c0-4 3.600-7 8-7s8 3 8 7"></path></svg>Você</a>
 </nav>
@@ -74,33 +85,55 @@ button:active,a:active{transform:scale(.95)}
 </x-dc>
 <script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
 class Component extends DCLogic {
-state = { sel: 0 };
+state = { sel: 0, onde: 'g' };
 renderVals() {
-const i = (this.state && this.state.sel) || 0;
+const st = this.state || {};
+const i = st.sel || 0;
+const meu = st.onde === 'm';
 const dados = [['Esta', 'bb-....'], ['14 dez', 'tb-ba--'], ['7 dez', 'bbtab--'], ['30 nov', '-t--a--'], ['23 nov', 'b-tab--'], ['16 nov', 't-a-t--']];
+const meus = [['Esta', '342....'], ['14 dez', '5342310'], ['7 dez', '4553200'], ['30 nov', '2130410'], ['23 nov', '3402310'], ['16 nov', '2031200']];
+const fonte = meu ? meus : dados;
+const ativo = (c) => meu ? c >= '1' && c <= '9' : c === 'b' || c === 't' || c === 'a';
 const conta = (txt, ks) => txt.split('').filter((c) => ks.indexOf(c) >= 0).length;
+const soma = (txt) => txt.split('').reduce((t, c) => t + (c >= '1' && c <= '9' ? Number(c) : 0), 0);
 const nt = conta(dados[i][1], 'bt');
 const na = conta(dados[i][1], 'ba');
+const nh = soma(meus[i][1]);
+const fim = i === 0 ? ' até aqui' : i === 2 ? ', sua melhor' : '';
+const aba = (k) => ({ on: st.onde === k || (!st.onde && k === 'g'), bg: (st.onde || 'g') === k ? '#670626' : 'transparent', fg: (st.onde || 'g') === k ? '#FFFFFF' : '#670626', pick: () => this.setState({ onde: k }) });
 return {
+meu: meu,
+grupo: !meu,
+abaM: aba('m'),
+abaG: aba('g'),
+diasAtivos: fonte.reduce((t, w) => t + w[1].split('').filter(ativo).length, 0),
+regra: meu ? 'Dia ativo é dia com pelo menos um hábito seu.' : 'Dia ativo é dia com treino, com água ou com os dois.',
 sel: {
 titulo: i === 0 ? 'Esta semana' : 'Semana de ' + dados[i][0],
-resumo: nt + (nt === 1 ? ' treino e ' : ' treinos e ') + na + (na === 1 ? ' água' : ' águas') + (i === 0 ? ' até aqui' : i === 2 ? ', sua melhor' : '')
+resumo: meu ? nh + ' hábitos marcados' + fim : nt + (nt === 1 ? ' treino e ' : ' treinos e ') + na + (na === 1 ? ' água' : ' águas') + fim
 },
 antes: () => this.setState({ sel: Math.min(i + 1, dados.length - 1) }),
 depois: () => this.setState({ sel: Math.max(i - 1, 0) }),
-semanas: dados.map((w, k) => {
+semanas: fonte.map((w, k) => {
 const dias = w[1].split('');
-const ativos = dias.filter((c) => c === 'b' || c === 't' || c === 'a').length;
+const ativos = dias.filter(ativo).length;
 return {
 rotulo: w[0],
 faixa: k === i ? '#F3D3DA' : 'transparent',
 total: ativos + (ativos === 1 ? ' dia' : ' dias'),
-dias: dias.map((c) => ({
-fundo: c === '.' ? 'transparent' : '#FFFFFF',
+dias: dias.map((c) => {
+const n = meu && c !== '.' ? Number(c) : 0;
+return {
+fundo: c === '.' ? 'transparent' : !meu || n === 0 ? '#FFFFFF' : n === 5 ? '#670626' : n >= 3 ? '#E8B7C2' : '#FCE4EC',
 borda: c === '.' ? '1px dashed #B88D97' : '0',
+cor: n === 5 ? '#FFFFFF' : '#670626',
+gd: meu ? 'none' : 'block',
+md: meu ? 'block' : 'none',
+n: n > 0 ? n : '',
 t: c === 'b' || c === 't' ? '#670626' : c === '.' ? 'transparent' : '#F1DDE2',
 a: c === 'b' || c === 'a' ? '#E0668A' : c === '.' ? 'transparent' : '#F1DDE2'
-}))
+};
+})
 };
 })
 };

@@ -38,7 +38,7 @@ body.pagina #tela{width:auto;height:auto;transform:none!important;border-radius:
 const ESTILOS = /*STYLES*/;
 const HASH = /*HASH*/;
 const NOMES = Object.keys(HASH);
-const app = { agua: false, treino: false, conta: false };
+const app = { agua: false, treino: false, conta: false, novo: null, rascunho: null };
 let pilha = [];
 const comps = {};
 let atual = 'Main';
@@ -158,7 +158,7 @@ abrir.addEventListener('click', () => {
 menu.addEventListener('click', (e) => {
   const b = e.target.closest('button');
   if (!b) return;
-  if (b.id === 'zerar') { app.agua = false; app.treino = false; app.conta = false; pilha = []; criar(); fecharMenu(); ir('Main'); return; }
+  if (b.id === 'zerar') { app.agua = false; app.treino = false; app.conta = false; app.novo = null; app.rascunho = null; pilha = []; criar(); fecharMenu(); ir('Main'); return; }
   fecharMenu(); ir(b.dataset.tela);
 });
 tela.addEventListener('click', (e) => {
@@ -167,6 +167,7 @@ tela.addEventListener('click', (e) => {
   const m = /^\/?([A-Za-z]+)\.dc\.html$/.exec(a.getAttribute('href'));
   if (!m) return;
   e.preventDefault();
+  if (a.dataset.acao === 'add-habito' && app.rascunho) app.novo = app.rascunho;
   if (a.getAttribute('aria-label') === 'Voltar' && pilha.length) ir(pilha.pop(), false, true); else ir(m[1]);
 });
 tela.addEventListener('submit', (e) => e.preventDefault());
