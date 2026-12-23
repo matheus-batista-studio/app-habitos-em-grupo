@@ -6,7 +6,7 @@ Banco Postgres no Supabase. As regras ficam em funções no esquema `interno`, q
 
 - `npm ci && npm test`: testes das regras e do acesso, com um Postgres em memória.
 - `npx supabase start` e depois `npm run fumaca`: teste de ponta a ponta. Precisa de `GIRLIES_URL` e `GIRLIES_CHAVE_PUBLICA` no ambiente. Serve também para o projeto publicado.
-- Publicação: automática quando uma migração chega na `main`, depois dos testes (`.github/workflows/back-publicar.yml`). Usa os segredos `SUPABASE_ACCESS_TOKEN`, `SUPABASE_DB_PASSWORD` e `SUPABASE_PROJECT_REF`.
+- Publicação: automática quando uma migração chega na `main`, depois dos testes (`.github/workflows/back-publicar.yml`). Usa os segredos `SUPABASE_ACCESS_TOKEN` e `SUPABASE_DB_PASSWORD`. No painel do projeto precisam estar ligados "Allow anonymous sign-ins" e "Allow manual linking".
 - Para liberar o painel a uma fundadora, no editor SQL do Supabase: `insert into public.admins values ('<id da usuária>');`
 
 ## Funções públicas
