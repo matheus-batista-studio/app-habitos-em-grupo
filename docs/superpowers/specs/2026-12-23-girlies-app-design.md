@@ -109,7 +109,7 @@ Nas telas, a palavra é "grupo" para a sala compartilhada e "Meus hábitos" para
 
 ### 5.6 Feed do grupo
 
-Mostra os registros do dia das participantes nos hábitos do grupo, com a foto quando houver, e o botão de dar força.
+Mostra os registros do dia das participantes nos hábitos do grupo, com o período do dia, a foto quando houver, e o botão de dar força. Quem vê as fotos está na seção 6.2.
 
 ### 5.7 Constância
 
@@ -118,7 +118,7 @@ Mostra os registros do dia das participantes nos hábitos do grupo, com a foto q
 
 ### 5.8 Convite e entrada
 
-- Cada grupo tem um código e um link. Quem cria escolhe: entra qualquer pessoa com o link, ou só com aprovação dela.
+- Cada grupo tem um código e um link. O padrão é entrar só com aprovação da criadora; ela pode trocar para "qualquer pessoa com o link". Detalhes na seção 6.2.
 - Quem abre o link informa um apelido e já está no grupo, com uma sessão anônima.
 - Quem chega sem convite vê as boas-vindas e pode criar um grupo ou digitar um código. Quem cria um grupo também começa com sessão anônima e informa o apelido.
 - "Já tenho conta" leva ao login por Google ou link no e-mail.
@@ -145,6 +145,7 @@ Mostra os registros do dia das participantes nos hábitos do grupo, com a foto q
 - Na criação da conta, a pessoa declara ser mulher. Não há verificação de documento.
 - Quem criou o grupo pode remover participantes e registros.
 - Qualquer participante pode denunciar um registro ou uma pessoa. A denúncia chega por e-mail aos fundadores.
+- As camadas contra perfil falso estão na seção 6.2.
 
 ### 5.12 Grupo sem dona
 
@@ -159,24 +160,110 @@ Mostra os registros do dia das participantes nos hábitos do grupo, com a foto q
 - Mostra: participantes ativas por semana de vida do grupo, percentual ativo na sexta semana, grupos esfriando (menos da metade ativa na semana) e a lista de grupos.
 - Ativa na semana é quem teve pelo menos um ponto no grupo naquela semana.
 
-## 6. Como é construído
+## 6. Proteção
+
+Seção acrescentada em 23/12/2026, a pedido do Mateus, depois da aprovação do restante.
+
+### 6.1 O que está sendo protegido
+
+1. As fotos das participantes, que são o dado mais sensível do app.
+2. A rotina delas: a que horas treinam, com que frequência.
+3. Os hábitos, que podem revelar algo de saúde.
+4. A experiência de estar só entre mulheres.
+
+### 6.2 Homem se passando por mulher
+
+Nenhuma medida sozinha resolve. O desenho usa camadas, da mais barata para a mais cara.
+
+1. **Estrutura.** Sem salas abertas, sem busca de pessoas e sem mensagem privada. Um impostor só chega a um grupo se alguém lhe entregar o link.
+2. **Entrada com aprovação como padrão.** A criadora pode abrir o grupo para "qualquer pessoa com o link", mas precisa escolher isso.
+3. **Link de convite com validade.** Expira em 7 dias e a criadora pode trocar o código a qualquer momento. Quem já entrou não é afetada.
+4. **Recém-chegada não vê fotos.** Quem entra por link aberto fica marcada como nova. As fotos aparecem borradas para ela até que uma participante confirme que a conhece. Em grupo com aprovação, a aprovação já vale como confirmação.
+5. **Sem conta, sem fotos.** Sessão anônima registra, vê a meta, o ranking e o feed em texto, mas só vê fotos das outras depois de criar a conta e fazer a declaração.
+6. **Cadeia de convite.** O app guarda quem aprovou ou confirmou quem. Quando alguém é removido por perfil falso, os fundadores veem quem confirmou.
+7. **Denúncia e banimento.** Denúncia com um toque. A criadora remove do grupo. Os fundadores banem a conta do app inteiro.
+
+**O que não entra na primeira versão: verificação por selfie ou documento.** Motivos:
+
+- Guardar selfie e documento cria um alvo. Em 2025, o app Tea, voltado a mulheres, teve expostas cerca de 72 mil imagens, entre elas 13 mil selfies e documentos de verificação.
+- Verificação por aparência erra. O app Giggle usava reconhecimento facial para aprovar mulheres e a própria empresa avisava que mulheres trans teriam dificuldade em ser aprovadas.
+- Imagem de rosto usada para identificar é dado biométrico, o tipo mais protegido pela LGPD.
+- Custa por verificação.
+
+Reavaliar quando existirem salas abertas com desconhecidas. Se entrar, usar um fornecedor que confirma e não guarda a imagem.
+
+**Limite honesto:** nada disso impede um homem convidado por uma participante que o confirma como conhecida. As camadas reduzem a chance e o estrago, e deixam rastro de quem confirmou.
+
+### 6.3 Fotos
+
+- Só pela câmera do app. Antes do envio, a foto é refeita no aparelho, o que remove a localização e os outros dados embutidos no arquivo, e reduz o tamanho.
+- Armazenamento privado, entregue por link que vale poucos minutos, só a participantes confirmadas de salas onde o registro conta.
+- Apagada depois de 30 dias. A autora pode apagar antes, a qualquer momento.
+- Quem sai de um grupo deixa de ter as fotos visíveis nele.
+- Sem botão de baixar ou compartilhar. Captura de tela não dá para impedir, então o app avisa na primeira foto: quem está no grupo pode ver e guardar.
+- Foto nunca aparece dentro de notificação.
+- Foto com duas denúncias fica escondida para todas até um fundador revisar.
+
+### 6.4 Rotina e perseguição
+
+- O app nunca pede nem guarda localização.
+- O feed mostra o período do registro ("de manhã", "à noite"), não a hora exata.
+- As outras veem apenas apelido e inicial. Nunca e-mail, sobrenome ou telefone.
+- Não há bloqueio individual na primeira versão, porque não há mensagem privada. A saída é remover a pessoa ou sair do grupo.
+
+### 6.5 Bem-estar
+
+Comunidade feminina de wellness pode empurrar para o extremo sem querer.
+
+- O app não tem peso, medidas, calorias nem jejum, nem nas sugestões nem em recurso nenhum.
+- Não há recurso de foto de antes e depois.
+- A meta é de dias na semana, não de sequência diária. Faltar um dia não zera nada.
+- Os textos do app não falam de corpo nem de emagrecer.
+- A lista de sugestões de hábito e os textos passam pela revisão da Nicolle antes de ir ao ar.
+
+### 6.6 Menores
+
+- 18 anos ou mais, por declaração.
+- Denúncia de menor de idade leva à remoção da conta.
+
+### 6.7 Dados
+
+- Coletar o mínimo: apelido, e-mail ou conta Google, registros e fotos. Sem telefone, sem data de nascimento, sem documento.
+- Consentimento claro na criação da conta. Sem anúncios e sem repasse de dados a terceiros.
+- Apagar a conta apaga fotos e registros. Exportação dos dados a pedido.
+- O painel dos fundadores mostra só números. Eles não navegam fotos. Veem apenas a foto que foi denunciada.
+- Verificação em duas etapas ligada nas contas de GitHub, Cloudflare, Supabase e Google do projeto.
+- Varredura de segredos ligada no repositório, que é público.
+- Cópia de segurança do banco e um roteiro curto do que fazer se houver vazamento: quem avisa quem, e em quanto tempo.
+
+### 6.8 Poder da criadora do grupo
+
+- A criadora remove pessoas e registros do grupo dela.
+- Quem foi removida é avisada e pode contestar por e-mail com os fundadores.
+
+### 6.9 Ponto para advogado
+
+- Restringir a entrada a mulheres: confirmar com advogado a redação da regra e dos termos.
+- Quem a regra inclui (por exemplo, mulheres trans) é decisão do Mateus e da Nicolle, com essa orientação. O desenho funciona com qualquer das respostas, porque usa declaração e remoção por comportamento, não por aparência ou documento.
+
+## 7. Como é construído
 
 Estas escolhas são do Claude, não foram discutidas item a item com o Mateus.
 
-### 6.1 Peças
+### 7.1 Peças
 
 - **GitHub** (`matheus-batista-studio/app-habitos-em-grupo`): código e histórico.
 - **Cloudflare**, em conta própria do projeto: domínio e hospedagem das telas, publicadas a partir do GitHub. Usar o modo que a Cloudflare recomenda hoje para projetos novos (Workers com arquivos estáticos).
 - **Supabase**, projeto novo na região de São Paulo: banco Postgres, login, armazenamento de fotos, funções agendadas.
 
-### 6.2 App
+### 7.2 App
 
 - App web instalável (PWA) em TypeScript, com React e Vite.
 - Visual do protótipo: listras cherry `#670626` e blush `#E8B7C2`, Poppins nos textos, Playfair Display itálica nas palavras de destaque.
 - Pensado para celular. No computador, mostra a mesma tela centralizada.
 - Precisa de internet para registrar. Sem modo offline na primeira versão.
 
-### 6.3 Dados
+### 7.3 Dados
 
 Tabelas principais (nomes a critério de quem constrói):
 
@@ -192,32 +279,32 @@ Tabelas principais (nomes a critério de quem constrói):
 
 Pontos, meta, ranking e constância são calculados no banco a partir dos registros, não gravados. Assim desfazer um registro corrige tudo sozinho.
 
-### 6.4 Segurança e privacidade
+### 7.4 Segurança e privacidade
 
 - Regras de acesso no próprio banco (RLS): cada uma lê e escreve só o que é dela e o que é dos grupos em que está.
 - Sessões anônimas usam o mesmo papel das contas, então as regras precisam distinguir as duas onde importa.
-- Fotos em armazenamento privado, entregues por link temporário, só a participantes de salas onde aquele registro conta.
-- Foto apagada 30 dias depois do registro. O ponto fica.
+- Fotos conforme a seção 6.3. O ponto fica depois que a foto é apagada.
 - Nenhuma chave secreta no código do app nem no repositório, que é público.
 
-### 6.5 Lembretes
+### 7.5 Lembretes
 
 - Notificação web padrão, com o service worker do app.
 - Uma função agendada de hora em hora no Supabase envia os lembretes daquela hora para quem ainda não registrou o hábito no dia.
 
-### 6.6 Repositório
+### 7.6 Repositório
 
 - O protótipo continua na raiz (`index.html`, `prototipo/`, `ferramentas/`) enquanto o link dele estiver em uso.
 - O app novo fica em `app/` e o banco em `supabase/` (migrações e funções).
 
-### 6.7 Testes
+### 7.7 Testes
 
 - As regras da seção 5 (pontos, meta, entrada no meio da semana, registro que vale em várias salas, modo mais exigente, ranking com empate) têm testes automáticos escritos antes do código.
-- As regras de acesso têm testes: uma usuária de fora não lê fotos nem registros de um grupo.
+- As regras de acesso têm testes: uma usuária de fora não lê fotos nem registros de um grupo; sessão anônima e recém-chegada não recebem fotos; o armazenamento não responde a acesso público; link de convite vencido não entra.
+- Um teste confere que a foto enviada não carrega localização.
 - Um teste de ponta a ponta cobre: abrir convite, entrar com apelido, registrar, criar conta, ver ranking.
 - O banco de testes roda localmente, sem tocar no projeto real.
 
-## 7. O que o Mateus precisa fazer
+## 8. O que o Mateus precisa fazer
 
 O Claude não cria contas, não digita senhas e não aceita termos por ele.
 
@@ -227,11 +314,12 @@ O Claude não cria contas, não digita senhas e não aceita termos por ele.
 4. Criar as credenciais de login com Google no Google Cloud.
 5. Autorizar a ligação da Cloudflare com o repositório no GitHub.
 6. Criar a conta de um serviço de envio de e-mail, para o link de login e as denúncias. O envio embutido do Supabase só serve para testes.
-7. Providenciar termos de uso e política de privacidade.
+7. Providenciar termos de uso e política de privacidade, com advogado (seção 6.9).
+8. Ligar a verificação em duas etapas nas contas do projeto.
 
 O plano gratuito do Supabase pausa o projeto depois de uma semana sem uso. Antes de abrir para grupos reais, passar para o plano pago.
 
-## 8. Decisões do Claude para o Mateus conferir
+## 9. Decisões do Claude para o Mateus conferir
 
 Nenhuma destas foi pedida por ele. Qualquer uma pode ser trocada antes de começar.
 
@@ -245,14 +333,21 @@ Nenhuma destas foi pedida por ele. Qualquer uma pode ser trocada antes de começ
 8. Sem modo offline.
 9. Sessão anônima parada por 30 dias é apagada.
 10. Se as salas pedem modos diferentes para o mesmo hábito, vale o mais exigente.
+11. Entrada com aprovação como padrão do grupo.
+12. Recém-chegada e sessão sem conta não veem fotos.
+13. Link de convite vale 7 dias.
+14. Feed mostra o período do dia, não a hora exata.
+15. Sem verificação por selfie ou documento na primeira versão.
+16. Foto com duas denúncias fica escondida até revisão.
 
-## 9. Em aberto
+## 10. Em aberto
 
 - Como o app ganha dinheiro.
 - Conferir se o nome Girlies está livre nas lojas, como domínio e como marca.
 - Divisão societária entre Mateus e Nicolle.
 - Texto dos termos de uso e da política de privacidade.
+- Quem a regra "só mulheres" inclui, e a redação dela, com advogado.
 
-## 10. O que fica a critério de quem constrói
+## 11. O que fica a critério de quem constrói
 
 Estrutura de pastas e componentes, biblioteca de estado e de rotas, nomes de tabelas e colunas, formato das funções do banco, ferramenta de teste, e detalhes de animação, desde que o comportamento da seção 5 e o visual do protótipo sejam respeitados.
