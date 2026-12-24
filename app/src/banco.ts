@@ -64,7 +64,7 @@ export const meusHabitos = () => rpc<Habito[]>('meus_habitos');
 export const adicionarHabito = (i: Item) => rpc<unknown>('adicionar_habito_pessoal', { p_item: i.chave ? { chave: i.chave, modo: i.modo } : { nome: i.nome, modo: i.modo } });
 export const removerHabito = (p_habito: string) => rpc<void>('remover_habito_pessoal', { p_habito });
 const paraEnvio = (l: Item[]) => l.map((i) => (i.chave ? { chave: i.chave, modo: i.modo } : { nome: i.nome, modo: i.modo }));
-export const criarGrupo = (p_nome: string, p_dias_meta: number, l: Item[]) => rpc<{ id: string; codigo: string }>('criar_grupo', { p_nome, p_dias_meta, p_habitos: paraEnvio(l), p_entrada: 'aberta' });
+export const criarGrupo = (p_nome: string, p_dias_meta: number, l: Item[]) => rpc<{ id: string; codigo: string }>('criar_grupo', { p_nome, p_dias_meta, p_habitos: paraEnvio(l), p_entrada: 'aprovacao' });
 export const definirHabitos = (p_sala: string, l: Item[]) => rpc<void>('definir_habitos_do_grupo', { p_sala, p_habitos: paraEnvio(l) });
 export const habitosDaProxima = (p_sala: string) => rpc<Item[]>('habitos_da_proxima_semana', { p_sala });
 export const verConvite = (p_codigo: string) => rpc<Convite>('ver_convite', { p_codigo });

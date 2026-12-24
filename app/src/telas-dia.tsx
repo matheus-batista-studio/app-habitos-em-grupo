@@ -37,6 +37,8 @@ export function TrocaDeGrupo() {
 }
 export function Pendente() {
   const { grupo, recarregar, esquecer } = useApp();
+  // quem espera aprovação vê o grupo abrir sozinho
+  useEffect(() => { const t = setInterval(() => { if (document.visibilityState === 'visible') void recarregar(); }, 15_000); return () => clearInterval(t); }, [recarregar]);
   const [sair, setSair] = useState(false);
   const [ocupada, rodar] = useAcao();
   return (

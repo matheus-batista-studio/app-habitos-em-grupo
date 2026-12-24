@@ -27,6 +27,10 @@ async function entrar(p: Page, link: string, apelido: string) {
   await p.getByLabel('Como o grupo te chama?').fill(apelido);
   await p.getByRole('button', { name: `Entrar como ${apelido}` }).click();
 }
+const abrirPorta = async (p: Page) => {
+  await p.getByRole('button', { name: /Qualquer pessoa com o link/ }).click();
+  await expect(p.getByRole('button', { name: /Qualquer pessoa com o link/ })).toHaveAttribute('aria-pressed', 'true');
+};
 const bloco = (p: Page, h: string) => p.locator('.dois .bloco', { hasText: h });
 const comEmail = async (email: string) => {
   for (let k = 0; k < 40; k++) {
@@ -52,6 +56,7 @@ test('duas amigas: criar, convidar, registrar, ver, dar força, ranking e desfaz
   await ana.getByRole('button', { name: 'Voltar' }).click();
   const link = await criarGrupo(ana, 'Ana', 'Turma das 6h');
   await olhar(ana, 'convidar');
+  await abrirPorta(ana);
   await ana.getByRole('button', { name: 'Copiar link do convite' }).click();
   expect(await ana.evaluate(() => navigator.clipboard.readText())).toBe(link);
   expect(link).toMatch(/\?g=[A-Z2-9]{6}$/);
@@ -165,7 +170,7 @@ test('meus hábitos: criar, marcar, tirar; constância conta o dia', async ({ br
 test('entrada com aprovação, remoção, código trocado e mudança de hábitos para segunda', async ({ browser }) => {
   const ana = await celular(browser), bia = await celular(browser);
   const link = await criarGrupo(ana, 'Ana', 'Com porta');
-  await ana.getByRole('button', { name: /Só com a sua aprovação/ }).click();
+  // aprovação é o padrão, sem tocar em nada
   await expect(ana.getByRole('button', { name: /Só com a sua aprovação/ })).toHaveAttribute('aria-pressed', 'true');
   await entrar(bia, link, 'Bia');
   await expect(bia.getByText('Pedido enviado')).toBeVisible();
@@ -288,6 +293,7 @@ test('rede cai logo depois de criar o grupo: tenta ler de novo, sem criar outro'
 test('removida e recusada entendem o que houve; quem sai por vontade não recebe aviso', async ({ browser }) => {
   const ana = await celular(browser), bia = await celular(browser), cami = await celular(browser);
   const link = await criarGrupo(ana, 'Ana', 'Fechado');
+  await abrirPorta(ana);
   await entrar(bia, link, 'Bia');
   await expect(bia.getByText('Seu grupo, 2 pessoas')).toBeVisible();
   await ana.getByRole('button', { name: /Só com a sua aprovação/ }).click();

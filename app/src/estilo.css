@@ -15,8 +15,8 @@ button:disabled{opacity:.5;cursor:default}
 .sem-margem{padding:0;gap:0}.escura{background:var(--cherry);color:#fff}
 .fim{margin-top:auto}
 h1{font-weight:800;font-size:26px;line-height:1.15;letter-spacing:-.02em;overflow-wrap:anywhere}h2{font-size:16px;font-weight:700}
-h1 em,.marca{font-family:'Playfair Display',Georgia,serif;font-style:italic;font-weight:600;letter-spacing:0}h1 em{font-size:1.06em}
-.marca{font-weight:700;font-size:30px;line-height:1}
+h1 em{font-family:'Playfair Display',Georgia,serif;font-style:italic;font-weight:600;letter-spacing:0}h1 em{font-size:1.06em}
+.marca{font-family:'Great Vibes','Snell Roundhand',cursive;font-weight:400;font-size:40px;line-height:1.1;-webkit-text-stroke:.5px currentColor;padding:0 6px}
 .grande{font-size:34px;line-height:1.08}.enorme{font-size:42px;line-height:1.05}
 .apoio{font-size:15px;line-height:1.45;color:var(--texto2)}.festa .apoio{color:inherit}
 .nota{font-size:13px;line-height:1.4;color:var(--texto2)}.nota strong{color:var(--cherry)}.forte{font-weight:600}.meio{text-align:center}.mini{font-size:13px}
@@ -41,7 +41,7 @@ input::placeholder{color:#9A6E78}
 .marcar{display:flex;gap:12px;align-items:center;min-height:44px;font-weight:600}.marcar input{width:24px;height:24px;accent-color:var(--cherry);flex:none}
 .topo{display:flex;align-items:center;gap:4px;margin-left:-10px}.topo h1{font-size:24px}
 .capa{height:min(46dvh,400px);min-height:210px;display:flex;align-items:center;justify-content:center}
-.selo{background:var(--fundo);border:3px solid var(--cherry);border-radius:22px;padding:14px 28px 18px;display:flex;flex-direction:column;align-items:center;gap:6px}.selo .marca{font-size:60px}
+.selo{background:var(--fundo);border:3px solid var(--cherry);border-radius:22px;padding:14px 28px 18px;display:flex;flex-direction:column;align-items:center;gap:6px}.selo .marca{font-size:82px;line-height:1.05;-webkit-text-stroke-width:.8px}
 .lema{font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;text-align:center}
 .folha{background:var(--fundo);color:var(--cherry);border-radius:28px 28px 0 0;padding:26px 28px calc(24px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:12px}
 .capa+.folha{flex:1;margin-top:-28px}
@@ -98,3 +98,4 @@ dialog{margin:auto;border:0;border-radius:24px;padding:0;width:min(92vw,390px);m
 @media (max-height:720px){.grande{font-size:28px}.capa{height:34dvh}}
 .junto{white-space:nowrap}.medio{font-size:21px}.dois .curto{padding:6px 4px}.topo-faixa{padding-top:0}.topo-faixa>.faixa{margin:0 -20px}
 .saida{margin:14px 20px 0}
+.selo .lema{margin-top:8px}

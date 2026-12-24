@@ -6,6 +6,7 @@ import '@fontsource/poppins/latin-700.css';
 import '@fontsource/poppins/latin-800.css';
 import '@fontsource/playfair-display/latin-600-italic.css';
 import '@fontsource/playfair-display/latin-700-italic.css';
+import '@fontsource/great-vibes/latin-400.css';
 import './estilo.css';
 import { Contexto, useApp, useEstado, useRota } from './app';
 import { contaPorEmail } from './banco';

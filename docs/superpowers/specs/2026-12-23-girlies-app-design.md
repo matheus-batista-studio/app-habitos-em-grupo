@@ -369,7 +369,7 @@ Pedido do Mateus em 23/12/2026: colocar o app no ar para mexer nas funcionalidad
 
 **Fase 2: antes de qualquer grupo real**
 
-- O restante da seção 6: aprovação como padrão, recém-chegada sem fotos, validade do link, cadeia de convite, denúncia e banimento, período do dia no feed, regras de bem-estar revisadas pela Nicolle, verificação em duas etapas nas contas.
+- O restante da seção 6 (aprovação como padrão já entrou em 24/12/2026, a pedido da Nicolle): recém-chegada sem fotos, validade do link, cadeia de convite, denúncia e banimento, período do dia no feed, regras de bem-estar revisadas pela Nicolle, verificação em duas etapas nas contas.
 - Lembretes por notificação, login com Google, domínio na Cloudflare, termos de uso e política de privacidade, plano pago do Supabase.
 
 **Regra entre as fases:** enquanto a fase 2 não estiver pronta, o endereço não é divulgado e nenhum grupo real é convidado.

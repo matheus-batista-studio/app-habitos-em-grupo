@@ -123,7 +123,7 @@ export function Convidar() {
       <a className="botao claro" href={zap} target="_blank" rel="noopener noreferrer">Enviar pelo WhatsApp</a>
       {r.sou_criadora && <section className="pilha p8"><h2>Quem pode entrar</h2>
         <Escolha classe="opcoes" nome="Quem pode entrar" valor={r.entrada} mudar={(v) => { if (!ocupada) void rodar(async () => { await banco.definirEntrada(grupo!.sala_id, v); await recarregar(); }); }}
-          opcoes={[['aberta', <><strong>Qualquer pessoa com o link</strong><span>Entra na hora</span></>], ['aprovacao', <><strong>Só com a sua aprovação</strong><span>Você aceita cada pedido</span></>]]} />
+          opcoes={[['aprovacao', <><strong>Só com a sua aprovação</strong><span>O pedido aparece na tela do grupo e você aceita</span></>], ['aberta', <><strong>Qualquer pessoa com o link</strong><span>Entra na hora</span></>]]} />
       </section>}
       <p className="nota">Versão de teste: convide só quem sabe que é teste.</p>
       <button type="button" className="cheio fim" onClick={() => ir('/grupo')}>Ir para o grupo</button>
